@@ -74,6 +74,43 @@ body.list #panel{display:block}
 .hs{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:10px 12px 12px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
 .hs h2{font-size:15.5px;margin:0 0 8px}
 .hs h2 .sw{font-weight:400}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.cgrid{grid-template-columns:1fr}}
+.cc{border:1px solid #e3e6ea;border-radius:10px;padding:9px 10px 8px;background:#fbfcfd}
+.cc .cn{font-size:14px;font-weight:700;line-height:1.3}
+.cc .cs{font-size:12px;color:#57606a;margin-top:1px}
+.cc .cl{font-size:12px;color:#333;margin-top:2px}
+.ok{color:#006300;font-weight:600}.bad{color:#b42828;font-weight:600}
+.ch{display:block;width:100%;height:auto;margin-top:4px;overflow:visible}
+.ch text{font-family:inherit}
+.ch .cv{font-size:12px;font-weight:700;fill:#24292f;text-anchor:middle}
+.ch .cm{fill:#8c959f;font-weight:400}
+.ch .cx{font-size:10.5px;fill:#57606a;text-anchor:middle}
+.ch .cr{fill:#1a5fb4;font-weight:600}
+.ch .cq{font-size:10.5px;fill:#57606a;text-anchor:end}
+.ch .ce{font-size:12.5px;fill:#57606a;text-anchor:middle}
+.lg{font-size:12px;color:#444;margin:-2px 0 8px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.lg i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.lg i.dash{height:0;border-top:2px dashed #57606a;border-radius:0;vertical-align:3px}
+.lg i.dot{width:8px;height:8px;border-radius:50%;background:#1a5fb4;vertical-align:0}
+.ch .bk{cursor:pointer}
+.pbg{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(20,24,28,.28);z-index:30}
+.pop{position:fixed;z-index:31;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto;
+ background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.22);padding:14px 16px 14px}
+.pop .px{position:absolute;right:8px;top:6px;border:none;background:none;font-size:22px;color:#777;cursor:pointer;line-height:1}
+.pop .pt{font-size:16px;font-weight:700;margin-right:24px}
+.pop .pm{font-size:12.5px;color:#57606a;margin:2px 0 10px}
+.pop .pr{display:block;font-size:14px;margin:7px 0}
+.pop .pr>span:first-child{display:inline-block;min-width:110px;color:#57606a}
+.pop .pcm>span:first-child{display:block;margin-bottom:3px}
+.pop .pct{white-space:pre-wrap;font-size:13.5px;background:#f6f8fa;border-radius:8px;padding:7px 9px}
+.pop input,.pop textarea{font:inherit;font-size:14px;width:100%;padding:6px 8px;border:1px solid #c9ced6;border-radius:8px;margin-top:3px}
+.pop .pb2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:13px}
+.pop .pb2 a{color:#1a5fb4;font-weight:600}
+.pop .psave{margin-left:auto;font:inherit;font-size:14px;font-weight:600;background:#1a5fb4;color:#fff!important;border:none;border-radius:8px;padding:8px 14px;text-decoration:none;cursor:pointer}
+.pop .pmsg{font-size:12.5px;color:#a3240f}
+.lg i.strp{background:repeating-linear-gradient(45deg,#8c959f 0 3px,#fff 3px 6px);border:1px solid #8c959f}
+.hp{max-width:900px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .mc{border:1px solid #e3e6ea;border-radius:10px;padding:7px 9px 8px;cursor:pointer;background:#fbfcfd;-webkit-tap-highlight-color:transparent}
 .mc .mn{font-size:13px;font-weight:600}
@@ -560,45 +597,127 @@ function hildaTasks(tab, today){
  weeks.forEach(function(w){ w.items.sort(function(a,b){ return (b.when||0)-(a.when||0) || a.i-b.i; }); });
  return {current:cur, weeks:weeks, doneCount:done.length};
 }
+/* Hilda metrics tab, long format: Metric | Week (Monday DD.MM.YYYY) | Value | Quota (empty = default) | Comment,
+   plus a small table: Metric (default quota) | Default quota. Sheet row = gviz row + 2 (row 1 = header). */
+var CHART_WEEKS = 8;
+var SAVE_URL = ""; // optional Google Apps Script web app (see apps_script_save.gs); empty = read-only popup with a link to the sheet
 function hildaMetrics(tab, today){
  if (!tab) return null;
- var H = tab.header, mi = colIndex(H, ["Metric"]), qi = colIndex(H, ["Quota (a week)","Quota"]);
- if (mi < 0) mi = 0;
- var now = today != null ? new Date(today*DAY_MS) : new Date();
- var cols = [];
- H.forEach(function(h, i){
-  if (i===mi || i===qi || !h) return;
-  var t = weekStart(h, now); if (t == null) return;
-  var d = new Date(t); cols.push({i:i, label:h, day:ymdToDay(d.getFullYear(), d.getMonth()+1, d.getDate())});
+ var H = tab.header;
+ var ci = {metric:colIndex(H,["Metric"]), week:colIndex(H,["Week (Mon DD.MM.YYYY)","Week"]), value:colIndex(H,["Value"]),
+  quota:colIndex(H,["Quota (empty = default)","Quota"]), comment:colIndex(H,["Comment"]), dm:colIndex(H,["Metric (default quota)"]), dq:colIndex(H,["Default quota"])};
+ var cell = function(r, k){ return ci[k] >= 0 && r[ci[k]] != null ? String(r[ci[k]]).trim() : ""; };
+ var order = [], by = {};
+ function get(name){ var k = norm(name); if (!by[k]){ by[k] = {name:name, quota:"", rows:{}}; order.push(by[k]); } return by[k]; }
+ tab.rows.forEach(function(r){ var n = cell(r,"dm"); if (n) get(n).quota = cell(r,"dq"); });
+ tab.rows.forEach(function(r, i){
+  var n = cell(r,"metric"), d = parseDay(cell(r,"week"), today); if (!n || d == null) return;
+  var m = get(n), mon = mondayOf(d);
+  m.rows[mon] = {value:cell(r,"value"), qo:cell(r,"quota"), comment:cell(r,"comment"), row:i+2};
  });
- cols.sort(function(a,b){ return b.day - a.day; });
- var cur = cols[0] || null, isNow = false;
- cols.forEach(function(c){ if (today != null && c.day <= today && today < c.day+7 && !isNow){ cur = c; isNow = true; } });
- var list = [];
- tab.rows.forEach(function(r){
-  var name = String(r[mi]==null?"":r[mi]).trim(); if (!name) return;
-  var q = qi>=0 ? String(r[qi]==null?"":r[qi]).trim() : "";
-  list.push({name:name, quota:q, weeks:cols.map(function(c){ return {label:c.label, value:String(r[c.i]==null?"":r[c.i]).trim(), cur:c===cur}; })});
+ var end = today != null ? mondayOf(today) : null;
+ if (end == null){ order.forEach(function(m){ Object.keys(m.rows).forEach(function(k){ if (end == null || +k > end) end = +k; }); }); }
+ var list = order.map(function(m){
+  var weeks = [];
+  for (var k = CHART_WEEKS-1; k >= 0 && end != null; k--){
+   var mon = end - 7*k, x = m.rows[mon] || {value:"", qo:"", comment:"", row:null};
+   var hasQo = numOf(x.qo) != null;
+   weeks.push({day:mon, label:weekLabelOf(mon), value:x.value, quota: hasQo ? x.qo : m.quota, qOverride:hasQo, comment:x.comment, row:x.row,
+    running: today != null && mon <= today && today < mon+7});
+  }
+  return {name:m.name, quota:m.quota, weeks:weeks};
  });
- return {metrics:list, cur:cur, isNow:isNow};
+ return {metrics:list};
 }
 function valPct(v, q){ var a = numOf(v), b = numOf(q); return a == null || b == null || b <= 0 ? null : a/b; }
 function showVal(v){ return numOf(v) == null ? (v && !/unknown|to fill/i.test(v) ? v : "to fill") : v; }
-function metricsHTML(M, open){
- if (!M || !M.metrics.length) return '<div class="empty">No weekly numbers yet.</div>';
- return '<div class="mgrid">' + M.metrics.map(function(m){
-  var key = norm(m.name), o = !!(open && open[key]);
-  var c = m.weeks.filter(function(w){ return w.cur; })[0] || {value:""};
-  var p = valPct(c.value, m.quota);
-  var h = '<div class="mc" data-m="'+esc(key)+'"><div class="mn">'+esc(m.name)+'</div>'+
-   '<div class="mv"><b>'+esc(showVal(c.value))+'</b>'+(m.quota ? ' / '+esc(m.quota) : '')+(p!=null ? ' ('+Math.round(p*100)+'%)' : '')+'</div>'+barHTML(p)+
-   '<div class="mw">'+(o ? '▾ by week' : '▸ by week')+'</div>';
-  if (o) h += m.weeks.map(function(w){
-   var wp = valPct(w.value, m.quota);
-   return '<div class="wl2">'+esc(w.label)+': <b>'+esc(showVal(w.value))+'</b>'+(m.quota ? ' / '+esc(m.quota) : '')+(wp!=null ? ' ('+Math.round(wp*100)+'%)' : '')+barHTML(wp)+'</div>';
-  }).join("");
-  return h + '</div>';
+var C_GOOD = "#0ca30c", C_BAD = "#d03b3b", C_NONE = "#8c959f", C_NOTE = "#1a5fb4";
+function dm(n){ var p = dayParts(n); return (p.d<10?"0":"")+p.d+"."+(p.m<10?"0":"")+p.m; }
+function dmy(n){ var p = dayParts(n); return dm(n)+"."+p.y; }
+function verdict(w){ // "met" | "missed" | "running" | "none"
+ var v = numOf(w.value), q = numOf(w.quota);
+ if (v == null || q == null) return "none";
+ if (v >= q) return "met";
+ return w.running ? "running" : "missed";
+}
+function chartSVG(m, mi){
+ var weeks = m.weeks; // oldest left, newest right
+ var vals = weeks.map(function(w){ return numOf(w.value); });
+ var has = vals.some(function(v){ return v != null; });
+ var W = 320, H = 170, top = 26, bot = 24, left = 6, right = 6, ph = H - top - bot;
+ var max = 1; weeks.forEach(function(w, i){ var q = numOf(w.quota); if (q != null && q > max) max = q; if (vals[i] != null && vals[i] > max) max = vals[i]; }); max *= 1.12;
+ var y = function(v){ return top + ph - (v/max)*ph; };
+ var n = Math.max(weeks.length, 1), slot = (W-left-right)/n, bw = Math.min(28, slot*0.58), base = top+ph;
+ var o = '<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(m.name)+' по неделям">'+
+  '<defs><pattern id="st'+mi+'" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="3" height="6" fill="currentColor"/></pattern></defs>'+
+  '<line x1="'+left+'" x2="'+(W-right)+'" y1="'+base+'" y2="'+base+'" stroke="#d0d7de" stroke-width="1"/>';
+ // quota: dashed step line (a week can have its own quota)
+ var qpts = [];
+ weeks.forEach(function(w, i){ var q = numOf(w.quota); if (q == null) return; var x0 = left+slot*i, x1 = x0+slot, yy = y(q).toFixed(1);
+  qpts.push('<line x1="'+x0.toFixed(1)+'" x2="'+x1.toFixed(1)+'" y1="'+yy+'" y2="'+yy+'" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5 4"/>'); });
+ o += qpts.join("");
+ weeks.forEach(function(w, i){
+  var v = vals[i], cx = left + slot*i + slot/2, x = cx - bw/2, vd = verdict(w), q = numOf(w.quota);
+  var tip = 'Период '+dm(w.day)+' – '+dm(w.day+6)+': '+(v == null ? 'нет значения' : v+(q != null ? ' из '+q : ''))+(w.comment ? '\n💬 '+w.comment : '');
+  o += '<g class="bk" data-b="'+mi+':'+i+'"><title>'+esc(tip)+'</title><rect x="'+(left+slot*i).toFixed(1)+'" y="0" width="'+slot.toFixed(1)+'" height="'+H+'" fill="transparent"/>';
+  var labelY;
+  if (v == null){
+   var hh = ph*0.3; labelY = base-hh-5;
+   o += '<rect x="'+x.toFixed(1)+'" y="'+(base-hh).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="4" fill="none" stroke="#c4cbd3" stroke-dasharray="3 3"/>'+
+    (has ? '<text x="'+cx.toFixed(1)+'" y="'+labelY.toFixed(1)+'" class="cv cm">—</text>' : '');
+  } else {
+   var col = vd === "met" ? C_GOOD : vd === "missed" ? C_BAD : C_NONE;
+   var hgt = Math.max(2, base - y(v)), yy = base - hgt, r = Math.min(4, bw/2, hgt); labelY = yy-5;
+   var d = 'M'+x.toFixed(1)+' '+base+' V'+(yy+r).toFixed(1)+' Q'+x.toFixed(1)+' '+yy.toFixed(1)+' '+(x+r).toFixed(1)+' '+yy.toFixed(1)+' H'+(x+bw-r).toFixed(1)+' Q'+(x+bw).toFixed(1)+' '+yy.toFixed(1)+' '+(x+bw).toFixed(1)+' '+(yy+r).toFixed(1)+' V'+base+' Z';
+   o += (w.running ? '<path d="'+d+'" fill="url(#st'+mi+')" style="color:'+col+'" opacity="0.6" stroke="'+col+'" stroke-width="1.2"/>' : '<path d="'+d+'" fill="'+col+'"/>')+
+    '<text x="'+cx.toFixed(1)+'" y="'+labelY.toFixed(1)+'" class="cv">'+esc(String(v))+(vd==="met"?' ✓':vd==="missed"?' ✗':'')+'</text>';
+  }
+  if (w.comment) o += '<circle class="cmt" cx="'+cx.toFixed(1)+'" cy="'+(Math.min(labelY, base-10)-17).toFixed(1)+'" r="4" fill="'+C_NOTE+'" stroke="#fff" stroke-width="1.5"/>';
+  o += '<text x="'+cx.toFixed(1)+'" y="'+(H-11)+'" class="cx'+(w.running?' cr':'')+'">'+dm(w.day)+'</text>';
+  if (w.running) o += '<text x="'+cx.toFixed(1)+'" y="'+(H-1)+'" class="cx cr">идёт</text>';
+  o += '</g>';
+ });
+ if (!has) o += '<rect x="40" y="'+(top+ph/2-15)+'" width="'+(W-80)+'" height="26" rx="13" fill="#fff" stroke="#e3e6ea" pointer-events="none"/><text x="'+(W/2)+'" y="'+(top+ph/2+3)+'" class="ce" pointer-events="none">Добавьте первое значение</text>';
+ return o + '</svg>';
+}
+function lastFullWeek(m){
+ for (var i=m.weeks.length-1;i>=0;i--){ var w = m.weeks[i]; if (w.running) continue; var v = numOf(w.value), q = numOf(w.quota); if (v == null) continue;
+  if (q == null) return 'Последняя неделя ('+esc(w.label)+'): '+v;
+  return 'Последняя полная неделя ('+esc(w.label)+'): '+v+' из '+q+' — '+(v>=q ? '<span class="ok">выполнено ✓</span>' : '<span class="bad">не выполнено ✗</span>');
+ }
+ return 'Пока нет цифр за полную неделю. Нажмите на неделю, чтобы добавить.';
+}
+function metricsHTML(M){
+ if (!M || !M.metrics.length) return '<div class="empty">Добавьте первую метрику в таблицу.</div>';
+ return '<div class="cgrid">' + M.metrics.map(function(m, i){
+  var q = numOf(m.quota);
+  return '<div class="cc"><div class="cn">'+esc(m.name)+'</div><div class="cs">'+(q!=null ? 'квота '+esc(String(q))+' в неделю' : 'квота не задана')+'</div>'+
+   chartSVG(m, i)+'<div class="cl">'+lastFullWeek(m)+'</div></div>';
  }).join("") + '</div>';
+}
+function sheetLink(P, w){ return 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.metricsGid+(w && w.row ? '&range=C'+w.row+':E'+w.row : ''); }
+function popupHTML(P, M, pop, saveUrl, msg){
+ if (!pop || !M) return "";
+ var m = M.metrics[pop.m], w = m && m.weeks[pop.w]; if (!w) return "";
+ var vd = verdict(w), v = numOf(w.value), q = numOf(w.quota);
+ var st = vd==="met" ? '<span class="ok">квота выполнена ✓</span>' : vd==="missed" ? '<span class="bad">ниже квоты ✗</span>' : vd==="running" ? '<span class="sw">неделя идёт</span>' : '';
+ var h = '<div class="pbg" data-x="1"></div><div class="pop" role="dialog" aria-label="Период '+dm(w.day)+' – '+dm(w.day+6)+'">'+
+  '<button type="button" class="px" data-x="1" aria-label="Закрыть">×</button>'+
+  '<div class="pt">Период '+dm(w.day)+' – '+dm(w.day+6)+'</div><div class="pm">'+esc(m.name)+'</div>';
+ if (saveUrl){
+  h += '<label class="pr"><span>Значение</span><input id="pv" inputmode="numeric" value="'+esc(v==null?"":String(v))+'"></label>'+
+   '<label class="pr"><span>Квота</span><input id="pq" inputmode="numeric" value="'+esc(w.qOverride ? w.quota : "")+'" placeholder="'+esc(m.quota ? m.quota+' (по умолчанию)' : '')+'"></label>'+
+   '<label class="pr"><span>Комментарий</span><textarea id="pc" rows="3">'+esc(w.comment||"")+'</textarea></label>'+
+   '<label class="pr"><span>PIN</span><input id="pp" type="password" autocomplete="off"></label>'+
+   (msg ? '<div class="pmsg">'+esc(msg)+'</div>' : '')+
+   '<div class="pb2"><a href="'+esc(sheetLink(P, w))+'" target="_blank" rel="noopener">Открыть в таблице ↗</a><button type="button" class="psave" data-save="1">Сохранить</button></div>';
+ } else {
+  h += '<div class="pr"><span>Значение</span><b>'+(v==null ? '<span class="sw">нет значения</span>' : esc(String(v)))+'</b> '+st+'</div>'+
+   '<div class="pr"><span>Квота</span><b>'+(q==null ? '<span class="sw">не задана</span>' : esc(String(q)))+'</b> <span class="sw">'+(w.qOverride ? 'только для этой недели' : 'по умолчанию')+'</span></div>'+
+   '<div class="pr pcm"><span>Комментарий</span>'+(w.comment ? '<div class="pct">'+esc(w.comment)+'</div>' : '<span class="sw">нет</span>')+'</div>'+
+   '<div class="pb2"><a class="psave" href="'+esc(sheetLink(P, w))+'" target="_blank" rel="noopener">Изменить в таблице ↗</a></div>';
+ }
+ return h + '</div>';
 }
 function dueText(t, today){
  if (t.due == null) return t.dueRaw ? 'due '+esc(t.dueRaw) : 'no deadline';
@@ -616,11 +735,11 @@ function taskHTML(t, today, done){
 }
 function hildaHTML(P, tasks, M, ui, today){
  var wi = Math.max(0, Math.min(ui.week||0, tasks.weeks.length-1)), W = tasks.weeks[wi];
- var mt = M && M.cur ? (M.isNow ? 'this week, ' : 'latest week, ')+esc(M.cur.label) : '';
  var editT = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.tasksGid, editM = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.metricsGid;
  var od = tasks.current.filter(function(t){ return t.overdue; }).length;
  return '<div class="hp">'+
-  '<div class="hs"><h2>📊 Hilda\'s numbers <span class="sw">· '+mt+' · tap one to see every week</span></h2>'+metricsHTML(M, ui.open)+'</div>'+
+  '<div class="hs"><h2>📊 Метрики по неделям <span class="sw">· квоты ставит Алиса</span></h2>'+
+   '<div class="lg"><span><i style="background:'+C_GOOD+'"></i>квота выполнена ✓</span><span><i style="background:'+C_BAD+'"></i>ниже квоты ✗</span><span><i class="dash"></i>квота</span><span><i class="strp"></i>неделя идёт</span><span><i class="dot"></i>есть комментарий</span><span class="sw">Нажмите на неделю, чтобы увидеть или изменить</span></div>'+metricsHTML(M)+'</div>'+
   '<div class="hs"><h2>📝 Current tasks · '+tasks.current.length+(od ? ' <span class="due od">('+od+' overdue)</span>' : '')+'</h2>'+
    (tasks.current.length ? '<ul class="tl">'+tasks.current.map(function(t){ return taskHTML(t, today, false); }).join("")+'</ul>' : '<div class="empty">No open tasks. 🎉</div>')+'</div>'+
   '<div class="hs"><h2>✅ Done</h2>'+
@@ -630,7 +749,7 @@ function hildaHTML(P, tasks, M, ui, today){
     (W.items.length ? '<ul class="tl">'+W.items.map(function(t){ return taskHTML(t, today, true); }).join("")+'</ul>' : '<div class="empty">Nothing ticked done this week yet.</div>')
    : '<div class="empty">Nothing ticked done yet.</div>')+'</div>'+
   '<div class="foot"><a href="'+editT+'" target="_blank" rel="noopener">Add a task or tick Done ↗</a> · <a href="'+editM+'" target="_blank" rel="noopener">Change Hilda\'s numbers ↗</a></div>'+
- '</div>';
+ '</div>' + popupHTML(P, M, ui.pop, ui.saveUrl, ui.msg);
 }
 function todoHTML(P){
  return '<div class="hp"><div class="hs"><h2>'+esc(P.title)+'</h2><div class="empty">Artem\'s part of the map is not set up yet. Alisa will say what goes here (his tasks and weekly numbers).</div></div></div>';
@@ -638,7 +757,7 @@ function todoHTML(P){
 
 if (typeof module !== "undefined" && module.exports){
  module.exports = {PEOPLE:PEOPLE, personFromHash:personFromHash, parseDay:parseDay, ymdToDay:ymdToDay, mondayOf:mondayOf, weekLabelOf:weekLabelOf, hildaTasks:hildaTasks,
-  hildaMetrics:hildaMetrics, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML, parseGviz:parseGviz, tablesToData:tablesToData, buildTree:buildTree, layout:layout, linkPaths:linkPaths, setInitial:setInitial,
+  hildaMetrics:hildaMetrics, popupHTML:popupHTML, verdict:verdict, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML, parseGviz:parseGviz, tablesToData:tablesToData, buildTree:buildTree, layout:layout, linkPaths:linkPaths, setInitial:setInitial,
   saveState:saveState, setAll:setAll, setProblems:setProblems, estimateSize:estimateSize, nodeHTML:nodeHTML, nodeClass:nodeClass, progressOf:progressOf,
   visibleKids:visibleKids, shownKids:shownKids, statusKey:statusKey, weekStart:weekStart, weekPct:weekPct, numOf:numOf, TABS:TABS, SHEET_ID:SHEET_ID};
 }
@@ -699,8 +818,7 @@ if (typeof document !== "undefined") (function(){
  /* ----- person tabs ----- */
  var cur = null, panel = document.getElementById("panel"), ttl = document.getElementById("ttl"), editA = document.getElementById("edit"), hintEl = document.getElementById("hint");
  var MAP_TITLE = ttl.textContent, MAP_DOC_TITLE = document.title, MAP_HINT = hintEl.textContent, MAP_EDIT = editA.href, MAP_EDIT_TEXT = editA.textContent;
- var hState = {raw:null, tasks:null, M:null, ui:{week:0, open:{}}, loading:false};
- try { hState.ui.open = JSON.parse(localStorage.getItem("bubaHildaOpen")||"{}") || {}; } catch(e){ hState.ui.open = {}; }
+ var hState = {raw:null, tasks:null, M:null, ui:{week:0, pop:null, saveUrl:SAVE_URL, msg:""}, loading:false, dirty:false};
  function todayBali(){
   try { var s = new Date().toLocaleDateString("en-CA", {timeZone:TIME_ZONE}); var m = s.match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return ymdToDay(+m[1], +m[2], +m[3]); } catch(e){}
   var d = new Date(); return ymdToDay(d.getFullYear(), d.getMonth()+1, d.getDate());
@@ -708,6 +826,7 @@ if (typeof document !== "undefined") (function(){
  function placePanel(){ panel.style.top = barH()+"px"; }
  function drawHilda(){
   if (cur !== "hilda" || !hState.tasks) return;
+  if (hState.ui.pop && hState.ui.saveUrl && hState.editing){ hState.dirty = true; return; } // don't wipe what is being typed
   var y = panel.scrollTop;
   panel.innerHTML = hildaHTML(PEOPLE.hilda, hState.tasks, hState.M, hState.ui, hState.today);
   panel.scrollTop = y;
@@ -737,15 +856,29 @@ if (typeof document !== "undefined") (function(){
    if (!hState.tasks) panel.innerHTML = '<div class="hp"><div class="empty">Hilda\'s tasks could not be loaded yet.</div></div>';
   }).then(function(){ hState.loading = false; });
  }
+ function closePop(){ hState.ui.pop = null; hState.ui.msg = ""; hState.editing = false; drawHilda(); }
+ function savePop(){
+  var w = hState.M && hState.ui.pop && hState.M.metrics[hState.ui.pop.m];
+  if (!w) return; var wk = w.weeks[hState.ui.pop.w];
+  var val = function(id){ var el = document.getElementById(id); return el ? String(el.value||"").trim() : ""; };
+  var body = {pin:val("pp"), metric:w.name, week:dmy(wk.day), value:val("pv"), quota:val("pq"), comment:val("pc")};
+  fetch(hState.ui.saveUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)})
+   .then(function(r){ return r.json(); })
+   .then(function(j){
+    if (!j || !j.ok) throw new Error(j && j.error ? j.error : "not saved");
+    hState.ui.pop = null; hState.ui.msg = ""; hState.editing = false; hState.raw = null; loadHilda();
+   }).catch(function(e){ hState.editing = false; hState.ui.msg = "Не сохранилось: " + (e && e.message ? e.message : "нет связи"); drawHilda(); });
+ }
+ panel.addEventListener("input", function(){ if (hState.ui.pop) hState.editing = true; });
  panel.addEventListener("click", function(e){
-  var t = e.target, b = t.closest ? t.closest("[data-w]") : null, m = t.closest ? t.closest("[data-m]") : null;
+  var t = e.target, cl = function(sel){ return t && t.closest ? t.closest(sel) : null; };
+  var x = cl("[data-x]"), sv = cl("[data-save]"), bar = cl("[data-b]"), b = cl("[data-w]");
+  if (x){ closePop(); return; }
+  if (sv){ savePop(); return; }
+  if (bar){ var k = bar.getAttribute("data-b").split(":"); hState.ui.pop = {m:+k[0], w:+k[1]}; hState.ui.msg = ""; hState.editing = false; drawHilda(); return; }
   if (b && !b.disabled){ hState.ui.week = +b.getAttribute("data-w") || 0; drawHilda(); return; }
-  if (m){
-   var k = m.getAttribute("data-m"); hState.ui.open[k] = !hState.ui.open[k];
-   try { localStorage.setItem("bubaHildaOpen", JSON.stringify(hState.ui.open)); } catch(err){}
-   drawHilda();
-  }
  });
+ document.addEventListener("keydown", function(e){ if (e.key === "Escape" && hState.ui.pop) closePop(); });
  function setPerson(p, fromHash){
   p = PEOPLE[p] ? p : "alisa";
   if (p === cur) return;
