@@ -606,7 +606,7 @@ var PEOPLE = {
 };
 var PEOPLE_ORDER = ["alisa","hilda","artem"];
 var DAY_MS = 864e5, MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-/* Write access goes through a Google Apps Script web app (apps_script_save.gs) that checks PINs.
+/* Write access goes through a Google Apps Script web app (apps_script_save.gs); only delete needs Alisa's PIN.
    Empty = the Hilda tab is read-only. Never put a PIN or token in this file. */
 var SAVE_URL = "https://script.google.com/macros/s/AKfycbwVD-UUu011agD0L5IrZrBbNhzds6WDuMRqjLh3KZRA57ABSjbq1btKVfY2_w_-Kjkv/exec";
 function personFromHash(h){ h = String(h||"").replace(/^#/,"").toLowerCase(); return PEOPLE[h] ? h : "alisa"; }
@@ -991,26 +991,19 @@ if (typeof document !== "undefined") (function(){
  }
  function reloadSoon(){ hState.raw = null; hState.loading = false; return loadHilda(); }
  /* ----- saving through the Apps Script web app ----- */
- function teamPin(){
-  var p = ""; try { p = localStorage.getItem("bubaTeamPin") || ""; } catch(e){}
-  if (!p){ p = (window.prompt ? window.prompt("Team PIN (ask Alisa). This browser will remember it.") : "") || ""; p = p.trim(); if (p) try { localStorage.setItem("bubaTeamPin", p); } catch(e){} }
-  return p;
- }
  function myName(){
   var n = ""; try { n = localStorage.getItem("bubaName") || ""; } catch(e){}
   if (!n){ n = (window.prompt ? window.prompt("Your name (shown as 'added by'):", "Hilda") : "") || ""; n = n.trim(); if (n) try { localStorage.setItem("bubaName", n); } catch(e){} }
   return n;
  }
  function post(body, owner){
-  var pin = owner ? ownerPin() : (ownerPin() || teamPin());
-  if (!pin) return Promise.reject(new Error("no PIN entered"));
-  body.pin = pin;
+  if (owner){ body.pin = ownerPin(); if (!body.pin) return Promise.reject(new Error("no PIN entered")); }
   return fetch(SAVE_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)})
    .then(function(r){ return r.json(); })
    .then(function(j){
     if (j && j.ok) return j;
     var msg = j && j.error ? j.error : "not saved";
-    if (/PIN/i.test(msg)){ try { if (owner) ss && ss.removeItem("bubaOwnerPin"); else localStorage.removeItem("bubaTeamPin"); } catch(e){} }
+    if (owner && /PIN/i.test(msg)){ try { ss && ss.removeItem("bubaOwnerPin"); } catch(e){} }
     throw new Error(msg);
    });
  }
@@ -1069,14 +1062,14 @@ if (typeof document !== "undefined") (function(){
   }
   if ((el = cl("[data-owner]"))){
    if (el.getAttribute("data-owner") === "off"){ try { ss && ss.removeItem("bubaOwnerPin"); } catch(e){} drawHilda(true); return; }
-   var p = window.prompt ? (window.prompt("Alisa's owner PIN (needed to delete tasks):") || "").trim() : "";
+   var p = window.prompt ? (window.prompt("Alisa's delete PIN:") || "").trim() : "";
    if (!p) return;
    return fetch(SAVE_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"check", role:"owner", pin:p})})
     .then(function(r){ return r.json(); }).then(function(j){
-     if (!j || !j.ok) throw new Error("wrong owner PIN");
+     if (!j || !j.ok) throw new Error("wrong delete PIN");
      try { ss && ss.setItem("bubaOwnerPin", p); } catch(e){}
      hState.ui.err = ""; drawHilda(true);
-    }).catch(function(e){ hState.ui.err = e.message || "wrong owner PIN"; drawHilda(true); });
+    }).catch(function(e){ hState.ui.err = e.message || "wrong delete PIN"; drawHilda(true); });
   }
  }
  panel.addEventListener("input", function(){ if (hState.ui.pop || hState.ui.adding || hState.ui.editing) hState.typing = true; });
