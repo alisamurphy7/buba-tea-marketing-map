@@ -110,7 +110,62 @@ body.list #panel{display:block}
 .pop .psave{margin-left:auto;font:inherit;font-size:14px;font-weight:600;background:#1a5fb4;color:#fff!important;border:none;border-radius:8px;padding:8px 14px;text-decoration:none;cursor:pointer}
 .pop .pmsg{font-size:12.5px;color:#a3240f}
 .lg i.strp{background:repeating-linear-gradient(45deg,#8c959f 0 3px,#fff 3px 6px);border:1px solid #8c959f}
-.hp{max-width:900px}
+.hp{max-width:1120px}
+/* week planner */
+.wsw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.wsw button{font:inherit;font-size:14px;min-width:34px;height:30px;border-radius:15px;border:1px solid #c9ced6;background:#fff;cursor:pointer}
+.wsw .wl{font-weight:700;font-size:15px}
+button.lnk{border:none!important;background:none!important;color:#1a5fb4;font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0 4px;height:auto;min-width:0}
+.ro{font-size:12.5px;color:#57606a;background:#f6f8fa;border-radius:8px;padding:6px 9px;margin-bottom:8px}
+.ro a{color:#1a5fb4;font-weight:600}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;align-items:start}
+@media (max-width:860px){.pl{grid-template-columns:1fr}.plo{order:-1}}
+.sec{margin-bottom:12px}
+.sh{display:flex;justify-content:space-between;align-items:center;background:#dde5ef;border-radius:6px;padding:6px 10px;font-size:14px}
+.sh span{font-size:12px;color:#444}
+.sh.od{background:#f6d9d9}
+.thead{display:grid;grid-template-columns:30px minmax(0,2.2fr) minmax(0,1.4fr) minmax(0,1.4fr) 124px;gap:8px;font-size:11.5px;color:#57606a;padding:4px 8px 0 12px}
+.tr{display:grid;grid-template-columns:30px minmax(0,2.2fr) minmax(0,1.4fr) minmax(0,1.4fr) 124px;gap:8px;align-items:start;padding:7px 8px;margin-top:4px;
+ border-radius:6px;border:1px solid #e3e6ea;border-left:4px solid #c4cbd3;background:#fff;font-size:13.5px;line-height:1.35}
+.tr.st-done{background:#e8f5e8;border-color:#bfe3bf;border-left-color:#0ca30c}
+.tr.st-late{background:#fcebeb;border-color:#f1c4c4;border-left-color:#d03b3b}
+.tr .co,.tr .cr{color:#333;font-size:12.5px}
+.tr .by,.oi .by{font-size:11.5px;color:#6e7781;margin-top:2px}
+.tr .dd{font-size:12.5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:8px;padding:0 6px;margin-top:2px}
+.tag.bad{background:#d03b3b;color:#fff}.tag.ok{background:#0ca30c;color:#fff}
+.tk{width:18px;height:18px;margin:1px 0 0;accent-color:#0ca30c;cursor:pointer}
+.ri{font-size:15px;color:#57606a}
+.ib{border:none;background:none;cursor:pointer;font-size:13px;padding:0 3px;color:#57606a}
+.ib.del{color:#b42828}
+.dys{display:flex;gap:2px}
+.dbx{width:22px;height:22px;border-radius:5px;border:1px solid #c4cbd3;background:#fff;font:inherit;font-size:11px;font-weight:700;color:#57606a;padding:0;cursor:pointer}
+.dbx.done{background:#0ca30c;border-color:#0ca30c;color:#fff}
+.dbx.missed{background:#fff;border-color:#d03b3b;color:#b42828}
+.dbx:disabled{cursor:default;opacity:.85}
+.addb{display:block;width:100%;text-align:left;margin-top:4px;font:inherit;font-size:13px;color:#57606a;background:#fff;border:1px dashed #c9ced6;border-radius:6px;padding:7px 10px;cursor:pointer}
+.addf{display:grid;grid-template-columns:2fr 1.5fr 1.5fr;gap:6px;margin-top:4px;padding:8px;border:1px solid #c9ced6;border-radius:8px;background:#f6f8fa}
+.addf input{font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid #c9ced6;border-radius:6px;width:100%}
+.addf .afd{grid-column:1/2;font-size:12.5px;color:#57606a}
+.addf .afb{grid-column:2/4;display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.addf .psave{font:inherit;font-size:14px;font-weight:600;background:#1a5fb4;color:#fff;border:none;border-radius:8px;padding:7px 14px;cursor:pointer}
+.oi{border:1px solid #f1c4c4;border-left:4px solid #d03b3b;background:#fcebeb;border-radius:6px;padding:6px 8px;margin-top:4px;font-size:13px}
+.oi.st-done{border-color:#bfe3bf;border-left-color:#0ca30c;background:#e8f5e8}
+.oi .oh{display:flex;gap:6px;align-items:flex-start}
+.bang{color:#d03b3b;font-weight:900;font-size:15px;letter-spacing:1px;min-width:14px}
+.own{font-size:12px;color:#57606a;text-align:right;margin-top:4px}
+.pmsg{font-size:12.5px;color:#a3240f;margin:4px 0}
+a.sm{font-size:12px;color:#57606a;font-weight:400}
+@media (max-width:620px){
+ .thead{display:none}
+ .tr{grid-template-columns:26px minmax(0,1fr) 112px}
+ .tr .co,.tr .cr{grid-column:2/4}
+ .tr .co:empty,.tr .cr:empty{display:none}
+ .tr .co:before{content:"Outcome: ";color:#6e7781}
+ .tr .cr:before{content:"Result: ";color:#6e7781}
+ .tr .cd{grid-column:3;grid-row:1}
+ .addf{grid-template-columns:1fr}.addf .afd,.addf .afb{grid-column:1}
+}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .mc{border:1px solid #e3e6ea;border-radius:10px;padding:7px 9px 8px;cursor:pointer;background:#fbfcfd;-webkit-tap-highlight-color:transparent}
 .mc .mn{font-size:13px;font-weight:600}
@@ -543,14 +598,17 @@ function estimateSize(n){
  var maxChars = Math.floor(292/cw), lines = Math.max(1, Math.ceil(plain.length/maxChars)) + (n.weekly ? n.weekly.length : 0);
  return {w: Math.min(300, plain.length*cw+10), h: lines*lh+7};
 }
-/* ---------- people tabs (Alisa = the map above; Hilda = tasks + weekly numbers) ---------- */
+/* ---------- people tabs (Alisa = the map above; Hilda = week planner + weekly numbers, in English) ---------- */
 var PEOPLE = {
  alisa:{name:"Alisa", kind:"map"},
- hilda:{name:"Hilda", kind:"tasks", title:"Hilda — tasks and weekly numbers", tasksTab:"Hilda tasks", tasksGid:5100, metricsTab:"Hilda metrics", metricsGid:5101},
+ hilda:{name:"Hilda", kind:"tasks", title:"Hilda — week plan and weekly numbers", tasksTab:"Hilda tasks", tasksGid:5100, metricsTab:"Hilda metrics", metricsGid:5101},
  artem:{name:"Artem", kind:"todo", title:"Artem — marketing"}
 };
 var PEOPLE_ORDER = ["alisa","hilda","artem"];
 var DAY_MS = 864e5, MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+/* Write access goes through a Google Apps Script web app (apps_script_save.gs) that checks PINs.
+   Empty = the Hilda tab is read-only. Never put a PIN or token in this file. */
+var SAVE_URL = "";
 function personFromHash(h){ h = String(h||"").replace(/^#/,"").toLowerCase(); return PEOPLE[h] ? h : "alisa"; }
 function ymdToDay(y, m, d){ return Date.UTC(y, m-1, d) / DAY_MS; } // whole days since epoch
 function parseDay(s, today){ // "15.12.2026", "15.12.26", "15.12", "2026-12-15" -> day number or null
@@ -570,37 +628,140 @@ function weekLabelOf(mon){
  var a = dayParts(mon), b = dayParts(mon+6);
  return a.m===b.m ? a.d+"–"+b.d+" "+MON[b.m-1] : a.d+" "+MON[a.m-1]+"–"+b.d+" "+MON[b.m-1];
 }
-function shortDay(n){ var p = dayParts(n); return DOW[p.w]+" "+p.d+"."+(p.m<10?"0":"")+p.m; }
+function dm(n){ var p = dayParts(n); return (p.d<10?"0":"")+p.d+"."+(p.m<10?"0":"")+p.m; }
+function dmy(n){ var p = dayParts(n); return dm(n)+"."+p.y; }
+function isoDay(n){ var p = dayParts(n); return p.y+"-"+(p.m<10?"0":"")+p.m+"-"+(p.d<10?"0":"")+p.d; }
+function shortDay(n){ return DOW[dayParts(n).w]+" "+dm(n); }
 function isTicked(s){ return /^(true|yes|y|x|v|✓|✔|☑|done|1)$/i.test(String(s||"").trim()); }
-function hildaTasks(tab, today){
- var rows = pick(tab, {task:["Task"], deadline:["Deadline (DD.MM.YYYY)","Deadline"], repeat:["Repeat (daily / once)","Repeat"], by:["Added by"], on:["Added on"],
-   done:["Done"], doneOn:["Done on (DD.MM.YYYY)","Done on"], note:["Note"]});
- var cur = [], done = [];
+
+/* ----- week planner (sheet "Hilda tasks") ----- */
+var SECTIONS = ["Tasks","Regular actions","Learning"];
+function isRoutine(sec){ return /regular|routine|daily/i.test(String(sec||"")); }
+function parsePlan(tab, today){
+ var rows = pick(tab, {id:["ID"], section:["Section"], task:["Task"], outcome:["Outcome"], result:["Result"],
+  deadline:["Deadline (DD.MM.YYYY)","Deadline"], done:["Done"], doneOn:["Done on (DD.MM.YYYY)","Done on"], by:["Added by"], on:["Added on"], deleted:["Deleted"]});
+ var items = [];
  rows.forEach(function(r, i){
   if (!r.task) return;
-  var t = {task:r.task, note:r.note, by:r.by, i:i, daily:/daily|every/i.test(r.repeat),
-   due:parseDay(r.deadline, today), dueRaw:r.deadline, added:parseDay(r.on, today), doneOn:parseDay(r.doneOn, today)};
-  if (isTicked(r.done)){ t.when = t.doneOn != null ? t.doneOn : t.due != null ? t.due : t.added; done.push(t); }
-  else { t.overdue = t.due != null && today != null && t.due < today; cur.push(t); }
+  var del = r.deleted ? parseDay(r.deleted, today) : null;
+  var it = {id:r.id, row:i+2, section:r.section || "Tasks", routine:isRoutine(r.section), task:r.task, outcome:r.outcome, result:r.result,
+   deadline:parseDay(r.deadline, today), deadlineRaw:r.deadline, by:r.by, added:parseDay(r.on, today),
+   deleted: r.deleted ? (del != null ? del : -1) : null};
+  var anchor = it.deadline != null ? it.deadline : it.added != null ? it.added : today;
+  if (it.routine){
+   it.days = {};
+   (String(r.doneOn).match(/\d{1,2}\.\d{1,2}(?:\.\d{2,4})?/g) || []).forEach(function(s){ var d = parseDay(s, today); if (d != null) it.days[d] = true; });
+   it.start = anchor;
+  } else {
+   it.done = isTicked(r.done); it.doneOn = parseDay(r.doneOn, today); it.due = anchor;
+  }
+  items.push(it);
  });
- cur.sort(function(a,b){
-  if (a.due!=null && b.due!=null && a.due!==b.due) return a.due - b.due;
-  if (a.due==null && b.due!=null) return 1; if (b.due==null && a.due!=null) return -1;
-  return a.i - b.i;
- });
- // done tasks grouped by Mon–Sun week, newest first; the current week is always there
- var by = {}, weeks = [];
- function wk(mon){ var k = mon==null ? "x" : String(mon); if (!by[k]){ by[k] = {mon:mon, label: mon==null ? "No date" : weekLabelOf(mon), items:[]}; weeks.push(by[k]); } return by[k]; }
- if (today != null) wk(mondayOf(today));
- done.forEach(function(t){ wk(t.when==null ? null : mondayOf(t.when)).items.push(t); });
- weeks.sort(function(a,b){ if (a.mon==null) return 1; if (b.mon==null) return -1; return b.mon - a.mon; });
- weeks.forEach(function(w){ w.items.sort(function(a,b){ return (b.when||0)-(a.when||0) || a.i-b.i; }); });
- return {current:cur, weeks:weeks, doneCount:done.length};
+ return items;
 }
-/* Hilda metrics tab, long format: Metric | Week (Monday DD.MM.YYYY) | Value | Quota (empty = default) | Comment,
-   plus a small table: Metric (default quota) | Default quota. Sheet row = gviz row + 2 (row 1 = header). */
+/* One week (Mon W .. Sun W+6) of the plan.
+   - a task shows only in the week of its deadline: green = ticked (in that week), red = not ticked and deadline passed, white = not due yet;
+   - an unticked task past its deadline is carried into every later week (up to this week) in the Overdue column, one "!" per week late;
+     ticked later, it shows green in the Overdue column of the week it was done, then disappears;
+   - a regular action shows in every week from the week of its deadline (= start), with Mon–Fri ticks. */
+function weekPlan(items, W, today){
+ var curW = mondayOf(today), secs = {}, order = [], overdue = [];
+ function sec(name){ var k = norm(name); if (!secs[k]){ secs[k] = {name:name, routine:isRoutine(name), rows:[], done:0}; order.push(secs[k]); } return secs[k]; }
+ SECTIONS.forEach(sec);
+ items.forEach(function(it){
+  if (it.routine){
+   if (it.deleted != null && (it.deleted < 0 || it.deleted < W)) return;
+   if (mondayOf(it.start) > W) return;
+   var days = [], missed = 0, got = 0;
+   for (var k=0;k<5;k++){ var d = W+k, st = it.days[d] ? "done" : d < today ? "missed" : "open"; if (st==="done") got++; if (st==="missed") missed++; days.push({day:d, st:st}); }
+   var s = sec(it.section); var state = got===5 ? "done" : missed ? "late" : "open";
+   s.rows.push({it:it, routine:true, days:days, got:got, state:state}); if (state==="done") s.done++;
+   return;
+  }
+  if (it.deleted != null) return;
+  var dW = mondayOf(it.due);
+  if (dW === W){
+   var inTime = it.done && (it.doneOn == null || it.doneOn <= W+6);
+   var st2 = inTime ? "done" : it.due < today ? "late" : "open";
+   var s2 = sec(it.section); s2.rows.push({it:it, state:st2, lateDone: it.done && !inTime ? it.doneOn : null}); if (st2==="done") s2.done++;
+  } else if (dW < W && W <= curW){
+   if (it.done && (it.doneOn == null || it.doneOn < W)) return; // finished before this week (or date unknown)
+   var here = it.done && it.doneOn <= W+6;
+   overdue.push({it:it, bangs:Math.round((W-dW)/7), state: here ? "done" : "late", doneOn: here ? it.doneOn : null});
+  }
+ });
+ order.forEach(function(s){ s.rows.sort(function(a,b){ return (a.routine ? 0 : a.it.due) - (b.routine ? 0 : b.it.due) || a.it.row - b.it.row; }); });
+ overdue.sort(function(a,b){ return b.bangs - a.bangs || a.it.due - b.it.due || a.it.row - b.it.row; });
+ return {W:W, sections:order, overdue:overdue, isCur: W===curW, isPast: W < curW, isFuture: W > curW};
+}
+function bangs(n){ return n > 5 ? "!!!!!+" : new Array(n+1).join("!"); }
+function rowHTML(r, o, today){
+ var it = r.it, id = esc(it.id), w = o.canWrite;
+ var tick = r.routine ? '<span class="ri" title="Repeats every week">↻</span>' :
+  '<input type="checkbox" class="tk" data-tick="'+id+'" aria-label="Done"'+(it.done ? ' checked' : '')+(w ? '' : ' disabled')+'>';
+ var tools = '';
+ if (w) tools += ' <button type="button" class="ib" data-edit="'+id+'" title="Edit" aria-label="Edit">✎</button>';
+ if (w && o.owner) tools += ' <button type="button" class="ib del" data-del="'+id+'" title="Delete (Alisa only)" aria-label="Delete">🗑</button>';
+ var last;
+ if (r.routine){
+  last = '<div class="dys">' + r.days.map(function(d){
+   var lab = DOW[dayParts(d.day).w].charAt(0);
+   return '<button type="button" class="dbx '+d.st+'" data-rtick="'+id+':'+d.day+'" title="'+shortDay(d.day)+': '+(d.st==="done"?"done":d.st==="missed"?"not done":"to do")+'"'+
+    ((w && d.day <= today) ? '' : ' disabled')+'>'+(d.st==="done" ? '✓' : lab)+'</button>';
+  }).join("") + '</div><div class="dd">'+r.got+' of 5 days</div>';
+ } else {
+  last = '<div class="dd">'+shortDay(it.due)+'</div>'+
+   (r.state==="late" ? '<div class="tag bad">'+(r.lateDone!=null ? 'done late, '+dm(r.lateDone) : 'not done')+'</div>' :
+    r.state==="done" ? '<div class="tag ok">done'+(it.doneOn!=null ? ' '+dm(it.doneOn) : '')+'</div>' : '');
+ }
+ return '<div class="tr st-'+r.state+(r.routine?' rt':'')+'">'+
+  '<div class="c0">'+tick+'</div>'+
+  '<div class="ct">'+esc(it.task)+tools+(it.by ? '<div class="by">added by '+esc(it.by)+(it.added!=null ? ', '+dm(it.added) : '')+'</div>' : '')+'</div>'+
+  '<div class="co">'+esc(it.outcome||"")+'</div><div class="cr">'+esc(it.result||"")+'</div>'+
+  '<div class="cd">'+last+'</div></div>';
+}
+function formHTML(sec, W, today, it){
+ var def = it ? (it.routine ? it.start : it.due) : (mondayOf(today) === W ? today : W+4);
+ var key = it ? 'data-editsave="'+esc(it.id)+'"' : 'data-addsave="'+esc(sec)+'"';
+ return '<div class="addf">'+
+  '<input id="af_t" placeholder="Task" value="'+esc(it ? it.task : "")+'">'+
+  '<input id="af_o" placeholder="Outcome (what should come out of it)" value="'+esc(it ? it.outcome : "")+'">'+
+  '<input id="af_r" placeholder="Result" value="'+esc(it ? it.result : "")+'">'+
+  '<label class="afd">'+(isRoutine(sec) ? 'Starts in the week of' : 'Deadline')+' <input id="af_d" type="date" value="'+isoDay(def)+'"></label>'+
+  '<div class="afb"><button type="button" class="psave" '+key+'>Save</button> <button type="button" class="lnk" data-cancel="1">Cancel</button></div></div>';
+}
+function plannerHTML(P, plan, ui, today, o){
+ var W = plan.W, sheet = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.tasksGid;
+ var h = '<div class="wsw"><button type="button" data-wk="-1" aria-label="Previous week">◀</button><span class="wl">'+dmy(W)+' – '+dmy(W+6)+'</span>'+
+  '<button type="button" data-wk="1" aria-label="Next week">▶</button>'+(plan.isCur ? '<span class="sw">this week</span>' : '<button type="button" class="lnk" data-wk="0">back to this week</button>')+'</div>';
+ if (!o.canWrite) h += '<div class="ro">Adding tasks and ticking boxes will work here once the page is connected to the sheet. Until then Alisa can <a href="'+sheet+'" target="_blank" rel="noopener">edit in the sheet ↗</a></div>';
+ if (ui.err) h += '<div class="pmsg">'+esc(ui.err)+'</div>';
+ h += '<div class="pl"><div class="plm">';
+ plan.sections.forEach(function(s){
+  var tot = s.rows.length;
+  h += '<div class="sec"><div class="sh"><b>'+esc(s.name)+'</b><span>'+(tot ? 'Total '+tot+' · done '+s.done : '')+'</span></div>';
+  if (tot) h += '<div class="thead"><span></span><span>Task</span><span>Outcome</span><span>Result</span><span>'+(s.routine ? 'Mon–Fri' : 'Deadline')+'</span></div>';
+  s.rows.forEach(function(r){ h += (ui.editing && ui.editing === r.it.id) ? formHTML(s.name, W, today, r.it) : rowHTML(r, o, today); });
+  if (o.canWrite) h += ui.adding === s.name ? formHTML(s.name, W, today, null) : '<button type="button" class="addb" data-add="'+esc(s.name)+'">+ add new</button>';
+  else if (!tot) h += '<div class="empty">Nothing here this week.</div>';
+  h += '</div>';
+ });
+ h += '</div><div class="plo"><div class="sh od"><b>Overdue</b><span>'+(plan.overdue.length ? plan.overdue.filter(function(x){ return x.state!=="done"; }).length+' open' : '')+'</span></div>';
+ if (plan.isFuture) h += '<div class="empty">Overdue tasks show up here when this week comes.</div>';
+ else if (!plan.overdue.length) h += '<div class="empty">Nothing overdue. 🎉</div>';
+ plan.overdue.forEach(function(x){
+  var it = x.it;
+  h += '<div class="oi st-'+x.state+'"><div class="oh"><span class="bang" title="'+x.bangs+(x.bangs===1?' week':' weeks')+' late">'+bangs(x.bangs)+'</span>'+
+   '<input type="checkbox" class="tk" data-tick="'+esc(it.id)+'" aria-label="Done"'+(it.done ? ' checked' : '')+(o.canWrite ? '' : ' disabled')+'> '+esc(it.task)+'</div>'+
+   '<div class="by">deadline '+shortDay(it.due)+' · '+esc(it.section)+(x.state==="done" ? ' · <span class="ok">done '+dm(x.doneOn)+'</span>' : '')+'</div></div>';
+ });
+ h += '</div></div>';
+ if (o.canWrite) h += '<div class="own">'+(o.owner ? 'Delete mode is on (Alisa). <button type="button" class="lnk" data-owner="off">Turn off</button>' : '<button type="button" class="lnk" data-owner="on">Alisa: turn on delete mode</button>')+'</div>';
+ return h;
+}
+
+/* ----- weekly numbers (sheet "Hilda metrics", one row per metric per week) ----- */
 var CHART_WEEKS = 8;
-var SAVE_URL = ""; // optional Google Apps Script web app (see apps_script_save.gs); empty = read-only popup with a link to the sheet
 function hildaMetrics(tab, today){
  if (!tab) return null;
  var H = tab.header;
@@ -612,28 +773,21 @@ function hildaMetrics(tab, today){
  tab.rows.forEach(function(r){ var n = cell(r,"dm"); if (n) get(n).quota = cell(r,"dq"); });
  tab.rows.forEach(function(r, i){
   var n = cell(r,"metric"), d = parseDay(cell(r,"week"), today); if (!n || d == null) return;
-  var m = get(n), mon = mondayOf(d);
-  m.rows[mon] = {value:cell(r,"value"), qo:cell(r,"quota"), comment:cell(r,"comment"), row:i+2};
+  get(n).rows[mondayOf(d)] = {value:cell(r,"value"), qo:cell(r,"quota"), comment:cell(r,"comment"), row:i+2};
  });
  var end = today != null ? mondayOf(today) : null;
  if (end == null){ order.forEach(function(m){ Object.keys(m.rows).forEach(function(k){ if (end == null || +k > end) end = +k; }); }); }
- var list = order.map(function(m){
+ return {metrics: order.map(function(m){
   var weeks = [];
   for (var k = CHART_WEEKS-1; k >= 0 && end != null; k--){
-   var mon = end - 7*k, x = m.rows[mon] || {value:"", qo:"", comment:"", row:null};
-   var hasQo = numOf(x.qo) != null;
+   var mon = end - 7*k, x = m.rows[mon] || {value:"", qo:"", comment:"", row:null}, hasQo = numOf(x.qo) != null;
    weeks.push({day:mon, label:weekLabelOf(mon), value:x.value, quota: hasQo ? x.qo : m.quota, qOverride:hasQo, comment:x.comment, row:x.row,
     running: today != null && mon <= today && today < mon+7});
   }
   return {name:m.name, quota:m.quota, weeks:weeks};
- });
- return {metrics:list};
+ })};
 }
-function valPct(v, q){ var a = numOf(v), b = numOf(q); return a == null || b == null || b <= 0 ? null : a/b; }
-function showVal(v){ return numOf(v) == null ? (v && !/unknown|to fill/i.test(v) ? v : "to fill") : v; }
 var C_GOOD = "#0ca30c", C_BAD = "#d03b3b", C_NONE = "#8c959f", C_NOTE = "#1a5fb4";
-function dm(n){ var p = dayParts(n); return (p.d<10?"0":"")+p.d+"."+(p.m<10?"0":"")+p.m; }
-function dmy(n){ var p = dayParts(n); return dm(n)+"."+p.y; }
 function verdict(w){ // "met" | "missed" | "running" | "none"
  var v = numOf(w.value), q = numOf(w.quota);
  if (v == null || q == null) return "none";
@@ -648,19 +802,15 @@ function chartSVG(m, mi){
  var max = 1; weeks.forEach(function(w, i){ var q = numOf(w.quota); if (q != null && q > max) max = q; if (vals[i] != null && vals[i] > max) max = vals[i]; }); max *= 1.12;
  var y = function(v){ return top + ph - (v/max)*ph; };
  var n = Math.max(weeks.length, 1), slot = (W-left-right)/n, bw = Math.min(28, slot*0.58), base = top+ph;
- var o = '<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(m.name)+' по неделям">'+
+ var o = '<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(m.name)+' by week">'+
   '<defs><pattern id="st'+mi+'" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="3" height="6" fill="currentColor"/></pattern></defs>'+
   '<line x1="'+left+'" x2="'+(W-right)+'" y1="'+base+'" y2="'+base+'" stroke="#d0d7de" stroke-width="1"/>';
- // quota: dashed step line (a week can have its own quota)
- var qpts = [];
- weeks.forEach(function(w, i){ var q = numOf(w.quota); if (q == null) return; var x0 = left+slot*i, x1 = x0+slot, yy = y(q).toFixed(1);
-  qpts.push('<line x1="'+x0.toFixed(1)+'" x2="'+x1.toFixed(1)+'" y1="'+yy+'" y2="'+yy+'" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5 4"/>'); });
- o += qpts.join("");
+ weeks.forEach(function(w, i){ var q = numOf(w.quota); if (q == null) return; var x0 = left+slot*i, yy = y(q).toFixed(1);
+  o += '<line x1="'+x0.toFixed(1)+'" x2="'+(x0+slot).toFixed(1)+'" y1="'+yy+'" y2="'+yy+'" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5 4"/>'; });
  weeks.forEach(function(w, i){
-  var v = vals[i], cx = left + slot*i + slot/2, x = cx - bw/2, vd = verdict(w), q = numOf(w.quota);
-  var tip = 'Период '+dm(w.day)+' – '+dm(w.day+6)+': '+(v == null ? 'нет значения' : v+(q != null ? ' из '+q : ''))+(w.comment ? '\n💬 '+w.comment : '');
+  var v = vals[i], cx = left + slot*i + slot/2, x = cx - bw/2, vd = verdict(w), q = numOf(w.quota), labelY;
+  var tip = 'Period '+dm(w.day)+' – '+dm(w.day+6)+': '+(v == null ? 'no value' : v+(q != null ? ' of '+q : ''))+(w.comment ? '\n💬 '+w.comment : '');
   o += '<g class="bk" data-b="'+mi+':'+i+'"><title>'+esc(tip)+'</title><rect x="'+(left+slot*i).toFixed(1)+'" y="0" width="'+slot.toFixed(1)+'" height="'+H+'" fill="transparent"/>';
-  var labelY;
   if (v == null){
    var hh = ph*0.3; labelY = base-hh-5;
    o += '<rect x="'+x.toFixed(1)+'" y="'+(base-hh).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="4" fill="none" stroke="#c4cbd3" stroke-dasharray="3 3"/>'+
@@ -674,90 +824,71 @@ function chartSVG(m, mi){
   }
   if (w.comment) o += '<circle class="cmt" cx="'+cx.toFixed(1)+'" cy="'+(Math.min(labelY, base-10)-17).toFixed(1)+'" r="4" fill="'+C_NOTE+'" stroke="#fff" stroke-width="1.5"/>';
   o += '<text x="'+cx.toFixed(1)+'" y="'+(H-11)+'" class="cx'+(w.running?' cr':'')+'">'+dm(w.day)+'</text>';
-  if (w.running) o += '<text x="'+cx.toFixed(1)+'" y="'+(H-1)+'" class="cx cr">идёт</text>';
+  if (w.running) o += '<text x="'+cx.toFixed(1)+'" y="'+(H-1)+'" class="cx cr">in progress</text>';
   o += '</g>';
  });
- if (!has) o += '<rect x="40" y="'+(top+ph/2-15)+'" width="'+(W-80)+'" height="26" rx="13" fill="#fff" stroke="#e3e6ea" pointer-events="none"/><text x="'+(W/2)+'" y="'+(top+ph/2+3)+'" class="ce" pointer-events="none">Добавьте первое значение</text>';
+ if (!has) o += '<rect x="40" y="'+(top+ph/2-15)+'" width="'+(W-80)+'" height="26" rx="13" fill="#fff" stroke="#e3e6ea" pointer-events="none"/><text x="'+(W/2)+'" y="'+(top+ph/2+3)+'" class="ce" pointer-events="none">Add the first value</text>';
  return o + '</svg>';
 }
 function lastFullWeek(m){
  for (var i=m.weeks.length-1;i>=0;i--){ var w = m.weeks[i]; if (w.running) continue; var v = numOf(w.value), q = numOf(w.quota); if (v == null) continue;
-  if (q == null) return 'Последняя неделя ('+esc(w.label)+'): '+v;
-  return 'Последняя полная неделя ('+esc(w.label)+'): '+v+' из '+q+' — '+(v>=q ? '<span class="ok">выполнено ✓</span>' : '<span class="bad">не выполнено ✗</span>');
+  if (q == null) return 'Last week with a number ('+esc(w.label)+'): '+v;
+  return 'Last full week ('+esc(w.label)+'): '+v+' of '+q+' — '+(v>=q ? '<span class="ok">met ✓</span>' : '<span class="bad">not met ✗</span>');
  }
- return 'Пока нет цифр за полную неделю. Нажмите на неделю, чтобы добавить.';
+ return 'No numbers for a full week yet. Tap a week to see it.';
 }
 function metricsHTML(M){
- if (!M || !M.metrics.length) return '<div class="empty">Добавьте первую метрику в таблицу.</div>';
+ if (!M || !M.metrics.length) return '<div class="empty">Add the first metric in the sheet.</div>';
  return '<div class="cgrid">' + M.metrics.map(function(m, i){
   var q = numOf(m.quota);
-  return '<div class="cc"><div class="cn">'+esc(m.name)+'</div><div class="cs">'+(q!=null ? 'квота '+esc(String(q))+' в неделю' : 'квота не задана')+'</div>'+
+  return '<div class="cc"><div class="cn">'+esc(m.name)+'</div><div class="cs">'+(q!=null ? 'quota '+esc(String(q))+' / week' : 'no quota set')+'</div>'+
    chartSVG(m, i)+'<div class="cl">'+lastFullWeek(m)+'</div></div>';
  }).join("") + '</div>';
 }
 function sheetLink(P, w){ return 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.metricsGid+(w && w.row ? '&range=C'+w.row+':E'+w.row : ''); }
-function popupHTML(P, M, pop, saveUrl, msg){
+function popupHTML(P, M, pop, canWrite, msg){
  if (!pop || !M) return "";
  var m = M.metrics[pop.m], w = m && m.weeks[pop.w]; if (!w) return "";
  var vd = verdict(w), v = numOf(w.value), q = numOf(w.quota);
- var st = vd==="met" ? '<span class="ok">квота выполнена ✓</span>' : vd==="missed" ? '<span class="bad">ниже квоты ✗</span>' : vd==="running" ? '<span class="sw">неделя идёт</span>' : '';
- var h = '<div class="pbg" data-x="1"></div><div class="pop" role="dialog" aria-label="Период '+dm(w.day)+' – '+dm(w.day+6)+'">'+
-  '<button type="button" class="px" data-x="1" aria-label="Закрыть">×</button>'+
-  '<div class="pt">Период '+dm(w.day)+' – '+dm(w.day+6)+'</div><div class="pm">'+esc(m.name)+'</div>';
- if (saveUrl){
-  h += '<label class="pr"><span>Значение</span><input id="pv" inputmode="numeric" value="'+esc(v==null?"":String(v))+'"></label>'+
-   '<label class="pr"><span>Квота</span><input id="pq" inputmode="numeric" value="'+esc(w.qOverride ? w.quota : "")+'" placeholder="'+esc(m.quota ? m.quota+' (по умолчанию)' : '')+'"></label>'+
-   '<label class="pr"><span>Комментарий</span><textarea id="pc" rows="3">'+esc(w.comment||"")+'</textarea></label>'+
-   '<label class="pr"><span>PIN</span><input id="pp" type="password" autocomplete="off"></label>'+
+ var st = vd==="met" ? '<span class="ok">quota met ✓</span>' : vd==="missed" ? '<span class="bad">below quota ✗</span>' : vd==="running" ? '<span class="sw">week in progress</span>' : '';
+ var h = '<div class="pbg" data-x="1"></div><div class="pop" role="dialog" aria-label="Period '+dm(w.day)+' – '+dm(w.day+6)+'">'+
+  '<button type="button" class="px" data-x="1" aria-label="Close">×</button>'+
+  '<div class="pt">Period '+dm(w.day)+' – '+dm(w.day+6)+'</div><div class="pm">'+esc(m.name)+'</div>';
+ if (canWrite){
+  h += '<label class="pr"><span>Value</span><input id="pv" inputmode="numeric" value="'+esc(v==null?"":String(v))+'"></label>'+
+   '<label class="pr"><span>Quota (this week only)</span><input id="pq" inputmode="numeric" value="'+esc(w.qOverride ? w.quota : "")+'" placeholder="'+esc(m.quota ? m.quota+' (default)' : '')+'"></label>'+
+   '<label class="pr"><span>Comment</span><textarea id="pc" rows="3">'+esc(w.comment||"")+'</textarea></label>'+
    (msg ? '<div class="pmsg">'+esc(msg)+'</div>' : '')+
-   '<div class="pb2"><a href="'+esc(sheetLink(P, w))+'" target="_blank" rel="noopener">Открыть в таблице ↗</a><button type="button" class="psave" data-save="1">Сохранить</button></div>';
+   '<div class="pb2"><button type="button" class="lnk" data-x="1">Cancel</button><button type="button" class="psave" data-save="1">Save</button></div>';
  } else {
-  h += '<div class="pr"><span>Значение</span><b>'+(v==null ? '<span class="sw">нет значения</span>' : esc(String(v)))+'</b> '+st+'</div>'+
-   '<div class="pr"><span>Квота</span><b>'+(q==null ? '<span class="sw">не задана</span>' : esc(String(q)))+'</b> <span class="sw">'+(w.qOverride ? 'только для этой недели' : 'по умолчанию')+'</span></div>'+
-   '<div class="pr pcm"><span>Комментарий</span>'+(w.comment ? '<div class="pct">'+esc(w.comment)+'</div>' : '<span class="sw">нет</span>')+'</div>'+
-   '<div class="pb2"><a class="psave" href="'+esc(sheetLink(P, w))+'" target="_blank" rel="noopener">Изменить в таблице ↗</a></div>';
+  h += '<div class="pr"><span>Value</span><b>'+(v==null ? '<span class="sw">no value</span>' : esc(String(v)))+'</b> '+st+'</div>'+
+   '<div class="pr"><span>Quota</span><b>'+(q==null ? '<span class="sw">not set</span>' : esc(String(q)))+'</b> <span class="sw">'+(w.qOverride ? 'this week only' : 'default')+'</span></div>'+
+   '<div class="pr pcm"><span>Comment</span>'+(w.comment ? '<div class="pct">'+esc(w.comment)+'</div>' : '<span class="sw">none</span>')+'</div>'+
+   '<div class="ro">Typing numbers right here will work once the page is connected to the sheet.</div>'+
+   '<div class="pb2"><a class="sm" href="'+esc(sheetLink(P, w))+'" target="_blank" rel="noopener">Alisa: edit in the sheet ↗</a></div>';
  }
  return h + '</div>';
 }
-function dueText(t, today){
- if (t.due == null) return t.dueRaw ? 'due '+esc(t.dueRaw) : 'no deadline';
- if (t.overdue) return '<span class="due od">overdue · was due '+shortDay(t.due)+'</span>';
- if (t.due === today) return '<span class="due">due today</span>';
- if (t.due === today+1) return '<span class="due">due tomorrow</span>';
- return '<span class="due">due '+shortDay(t.due)+'</span>';
-}
-function taskHTML(t, today, done){
- var meta = done ? ['done '+(t.doneOn!=null ? shortDay(t.doneOn) : '(no date)')] : [dueText(t, today)];
- if (t.daily) meta.unshift('<span class="rep">every weekday</span>');
- if (t.by) meta.push('added by '+esc(t.by)+(t.added!=null ? ' '+shortDay(t.added) : ''));
- return '<li class="ti'+(done?' dn':'')+(t.overdue&&!done?' od':'')+'"><div class="tt">'+(done?'✅ ':'')+esc(t.task)+'</div><div class="tm">'+meta.join(' · ')+'</div>'+
-  (t.note ? '<div class="tn">'+esc(t.note)+'</div>' : '')+'</li>';
-}
-function hildaHTML(P, tasks, M, ui, today){
- var wi = Math.max(0, Math.min(ui.week||0, tasks.weeks.length-1)), W = tasks.weeks[wi];
- var editT = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.tasksGid, editM = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.metricsGid;
- var od = tasks.current.filter(function(t){ return t.overdue; }).length;
+function hildaHTML(P, items, M, ui, today, o){
+ var W = ui.wk != null ? ui.wk : mondayOf(today);
+ var plan = weekPlan(items, W, today);
+ var editM = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.metricsGid;
  return '<div class="hp">'+
-  '<div class="hs"><h2>📊 Метрики по неделям <span class="sw">· квоты ставит Алиса</span></h2>'+
-   '<div class="lg"><span><i style="background:'+C_GOOD+'"></i>квота выполнена ✓</span><span><i style="background:'+C_BAD+'"></i>ниже квоты ✗</span><span><i class="dash"></i>квота</span><span><i class="strp"></i>неделя идёт</span><span><i class="dot"></i>есть комментарий</span><span class="sw">Нажмите на неделю, чтобы увидеть или изменить</span></div>'+metricsHTML(M)+'</div>'+
-  '<div class="hs"><h2>📝 Current tasks · '+tasks.current.length+(od ? ' <span class="due od">('+od+' overdue)</span>' : '')+'</h2>'+
-   (tasks.current.length ? '<ul class="tl">'+tasks.current.map(function(t){ return taskHTML(t, today, false); }).join("")+'</ul>' : '<div class="empty">No open tasks. 🎉</div>')+'</div>'+
-  '<div class="hs"><h2>✅ Done</h2>'+
-   (W ? '<div class="wnav"><button type="button" data-w="'+(wi+1)+'"'+(wi>=tasks.weeks.length-1?' disabled':'')+' aria-label="Older week">◀</button>'+
-    '<span>Week '+esc(W.label)+': '+W.items.length+' done</span>'+
-    '<button type="button" data-w="'+(wi-1)+'"'+(wi<=0?' disabled':'')+' aria-label="Newer week">▶</button></div>'+
-    (W.items.length ? '<ul class="tl">'+W.items.map(function(t){ return taskHTML(t, today, true); }).join("")+'</ul>' : '<div class="empty">Nothing ticked done this week yet.</div>')
-   : '<div class="empty">Nothing ticked done yet.</div>')+'</div>'+
-  '<div class="foot"><a href="'+editT+'" target="_blank" rel="noopener">Add a task or tick Done ↗</a> · <a href="'+editM+'" target="_blank" rel="noopener">Change Hilda\'s numbers ↗</a></div>'+
- '</div>' + popupHTML(P, M, ui.pop, ui.saveUrl, ui.msg);
+  '<div class="hs">'+plannerHTML(P, plan, ui, today, o)+'</div>'+
+  '<div class="hs"><h2>📊 Weekly numbers <span class="sw">· quotas are set by Alisa</span></h2>'+
+   '<div class="lg"><span><i style="background:'+C_GOOD+'"></i>quota met ✓</span><span><i style="background:'+C_BAD+'"></i>below quota ✗</span><span><i class="dash"></i>quota</span><span><i class="strp"></i>week in progress</span><span><i class="dot"></i>has a comment</span><span class="sw">Tap a week to see it</span></div>'+
+   metricsHTML(M)+'</div>'+
+  '<div class="foot"><a href="'+editM+'" target="_blank" rel="noopener">Open the weekly numbers in the sheet ↗</a></div>'+
+ '</div>' + popupHTML(P, M, ui.pop, o.canWrite, ui.msg);
 }
 function todoHTML(P){
  return '<div class="hp"><div class="hs"><h2>'+esc(P.title)+'</h2><div class="empty">Artem\'s part of the map is not set up yet. Alisa will say what goes here (his tasks and weekly numbers).</div></div></div>';
 }
 
 if (typeof module !== "undefined" && module.exports){
- module.exports = {PEOPLE:PEOPLE, personFromHash:personFromHash, parseDay:parseDay, ymdToDay:ymdToDay, mondayOf:mondayOf, weekLabelOf:weekLabelOf, hildaTasks:hildaTasks,
-  hildaMetrics:hildaMetrics, popupHTML:popupHTML, verdict:verdict, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML, parseGviz:parseGviz, tablesToData:tablesToData, buildTree:buildTree, layout:layout, linkPaths:linkPaths, setInitial:setInitial,
+ module.exports = {PEOPLE:PEOPLE, personFromHash:personFromHash, parseDay:parseDay, ymdToDay:ymdToDay, mondayOf:mondayOf, weekLabelOf:weekLabelOf, dmy:dmy,
+  parsePlan:parsePlan, weekPlan:weekPlan, plannerHTML:plannerHTML, hildaMetrics:hildaMetrics, popupHTML:popupHTML, verdict:verdict, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML,
+  parseGviz:parseGviz, tablesToData:tablesToData, buildTree:buildTree, layout:layout, linkPaths:linkPaths, setInitial:setInitial,
   saveState:saveState, setAll:setAll, setProblems:setProblems, estimateSize:estimateSize, nodeHTML:nodeHTML, nodeClass:nodeClass, progressOf:progressOf,
   visibleKids:visibleKids, shownKids:shownKids, statusKey:statusKey, weekStart:weekStart, weekPct:weekPct, numOf:numOf, TABS:TABS, SHEET_ID:SHEET_ID};
 }
@@ -818,67 +949,139 @@ if (typeof document !== "undefined") (function(){
  /* ----- person tabs ----- */
  var cur = null, panel = document.getElementById("panel"), ttl = document.getElementById("ttl"), editA = document.getElementById("edit"), hintEl = document.getElementById("hint");
  var MAP_TITLE = ttl.textContent, MAP_DOC_TITLE = document.title, MAP_HINT = hintEl.textContent, MAP_EDIT = editA.href, MAP_EDIT_TEXT = editA.textContent;
- var hState = {raw:null, tasks:null, M:null, ui:{week:0, pop:null, saveUrl:SAVE_URL, msg:""}, loading:false, dirty:false};
+ var hState = {raw:null, items:null, M:null, today:null, ui:{wk:null, pop:null, msg:"", adding:null, editing:null, err:""}, loading:false, typing:false};
+ var ss = null; try { ss = window.sessionStorage || null; } catch(e){ ss = null; }
+ function canWrite(){ return !!SAVE_URL; }
+ function ownerPin(){ try { return ss ? ss.getItem("bubaOwnerPin") || "" : ""; } catch(e){ return ""; } }
+ function opts(){ return {canWrite:canWrite(), owner:canWrite() && !!ownerPin()}; }
  function todayBali(){
   try { var s = new Date().toLocaleDateString("en-CA", {timeZone:TIME_ZONE}); var m = s.match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return ymdToDay(+m[1], +m[2], +m[3]); } catch(e){}
   var d = new Date(); return ymdToDay(d.getFullYear(), d.getMonth()+1, d.getDate());
  }
  function placePanel(){ panel.style.top = barH()+"px"; }
- function drawHilda(){
-  if (cur !== "hilda" || !hState.tasks) return;
-  if (hState.ui.pop && hState.ui.saveUrl && hState.editing){ hState.dirty = true; return; } // don't wipe what is being typed
+ function drawHilda(force){
+  if (cur !== "hilda" || !hState.items) return;
+  if (hState.typing && !force) return; // don't wipe a form someone is typing in
   var y = panel.scrollTop;
-  panel.innerHTML = hildaHTML(PEOPLE.hilda, hState.tasks, hState.M, hState.ui, hState.today);
+  panel.innerHTML = hildaHTML(PEOPLE.hilda, hState.items, hState.M, hState.ui, hState.today, opts());
   panel.scrollTop = y;
   placePanel();
  }
  function loadHilda(){
   if (hState.loading) return; hState.loading = true;
   var P = PEOPLE.hilda;
-  Promise.all([getTab(P.tasksTab, true), getTab(P.metricsTab)]).then(function(res){
+  return Promise.all([getTab(P.tasksTab, true), getTab(P.metricsTab)]).then(function(res){
    var raw = res.map(function(x){ return x ? x.raw.replace(/"(sig|reqId)":"?[^,"}]*"?,?/g,"") : ""; }).join("\u0001");
    var today = todayBali();
    if (cur === "hilda"){
     updEl.textContent = "Last updated: " + timeNow();
-    showErr(res[1] ? "" : "Could not read the tab: " + P.metricsTab + ". The task list is up to date.");
+    showErr(res[1] ? "" : "Could not read the tab: " + P.metricsTab + ". The plan is up to date.");
    }
    if (raw === hState.raw && today === hState.today) return;
-   var first = !hState.tasks;
    hState.raw = raw; hState.today = today;
-   hState.tasks = hildaTasks(res[0].tab, today);
+   hState.items = parsePlan(res[0].tab, today);
    hState.M = hildaMetrics(res[1] && res[1].tab, today);
-   if (first) hState.ui.week = 0;
    drawHilda();
   }).catch(function(e){
    if (cur !== "hilda") return;
-   showErr("Can't read Hilda's tasks right now (" + (e && e.message ? e.message : "no connection") + "). " +
-    (hState.tasks ? "Showing the last loaded version; it will try again in a minute." : "It will try again in a minute."));
-   if (!hState.tasks) panel.innerHTML = '<div class="hp"><div class="empty">Hilda\'s tasks could not be loaded yet.</div></div>';
+   showErr("Can't read Hilda's plan right now (" + (e && e.message ? e.message : "no connection") + "). " +
+    (hState.items ? "Showing the last loaded version; it will try again in a minute." : "It will try again in a minute."));
+   if (!hState.items) panel.innerHTML = '<div class="hp"><div class="empty">Hilda\'s plan could not be loaded yet.</div></div>';
   }).then(function(){ hState.loading = false; });
  }
- function closePop(){ hState.ui.pop = null; hState.ui.msg = ""; hState.editing = false; drawHilda(); }
- function savePop(){
-  var w = hState.M && hState.ui.pop && hState.M.metrics[hState.ui.pop.m];
-  if (!w) return; var wk = w.weeks[hState.ui.pop.w];
-  var val = function(id){ var el = document.getElementById(id); return el ? String(el.value||"").trim() : ""; };
-  var body = {pin:val("pp"), metric:w.name, week:dmy(wk.day), value:val("pv"), quota:val("pq"), comment:val("pc")};
-  fetch(hState.ui.saveUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)})
+ function reloadSoon(){ hState.raw = null; hState.loading = false; return loadHilda(); }
+ /* ----- saving through the Apps Script web app ----- */
+ function teamPin(){
+  var p = ""; try { p = localStorage.getItem("bubaTeamPin") || ""; } catch(e){}
+  if (!p){ p = (window.prompt ? window.prompt("Team PIN (ask Alisa). This browser will remember it.") : "") || ""; p = p.trim(); if (p) try { localStorage.setItem("bubaTeamPin", p); } catch(e){} }
+  return p;
+ }
+ function myName(){
+  var n = ""; try { n = localStorage.getItem("bubaName") || ""; } catch(e){}
+  if (!n){ n = (window.prompt ? window.prompt("Your name (shown as 'added by'):", "Hilda") : "") || ""; n = n.trim(); if (n) try { localStorage.setItem("bubaName", n); } catch(e){} }
+  return n;
+ }
+ function post(body, owner){
+  var pin = owner ? ownerPin() : (ownerPin() || teamPin());
+  if (!pin) return Promise.reject(new Error("no PIN entered"));
+  body.pin = pin;
+  return fetch(SAVE_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)})
    .then(function(r){ return r.json(); })
    .then(function(j){
-    if (!j || !j.ok) throw new Error(j && j.error ? j.error : "not saved");
-    hState.ui.pop = null; hState.ui.msg = ""; hState.editing = false; hState.raw = null; loadHilda();
-   }).catch(function(e){ hState.editing = false; hState.ui.msg = "Не сохранилось: " + (e && e.message ? e.message : "нет связи"); drawHilda(); });
+    if (j && j.ok) return j;
+    var msg = j && j.error ? j.error : "not saved";
+    if (/PIN/i.test(msg)){ try { if (owner) ss && ss.removeItem("bubaOwnerPin"); else localStorage.removeItem("bubaTeamPin"); } catch(e){} }
+    throw new Error(msg);
+   });
  }
- panel.addEventListener("input", function(){ if (hState.ui.pop) hState.editing = true; });
- panel.addEventListener("click", function(e){
-  var t = e.target, cl = function(sel){ return t && t.closest ? t.closest(sel) : null; };
-  var x = cl("[data-x]"), sv = cl("[data-save]"), bar = cl("[data-b]"), b = cl("[data-w]");
-  if (x){ closePop(); return; }
-  if (sv){ savePop(); return; }
-  if (bar){ var k = bar.getAttribute("data-b").split(":"); hState.ui.pop = {m:+k[0], w:+k[1]}; hState.ui.msg = ""; hState.editing = false; drawHilda(); return; }
-  if (b && !b.disabled){ hState.ui.week = +b.getAttribute("data-w") || 0; drawHilda(); return; }
- });
- document.addEventListener("keydown", function(e){ if (e.key === "Escape" && hState.ui.pop) closePop(); });
+ function fail(e){ hState.ui.err = "Not saved: " + (e && e.message ? e.message : "no connection") + ". Please try again."; hState.typing = false; drawHilda(true); return reloadSoon(); }
+ function done(){ hState.ui.err = ""; hState.typing = false; return reloadSoon(); }
+ function val(id){ var el = document.getElementById(id); return el ? String(el.value||"").trim() : ""; }
+ function formData(){
+  var d = parseDay(val("af_d"), hState.today);
+  return {task:val("af_t"), outcome:val("af_o"), result:val("af_r"), deadline: d == null ? "" : dmy(d)};
+ }
+ function findItem(id){ return (hState.items||[]).filter(function(x){ return x.id === id; })[0]; }
+ function savePop(){
+  var pop = hState.ui.pop, m = hState.M && pop && hState.M.metrics[pop.m]; if (!m) return;
+  var wk = m.weeks[pop.w];
+  return post({action:"metric", metric:m.name, week:dmy(wk.day), value:val("pv"), quota:val("pq"), comment:val("pc")})
+   .then(function(){ hState.ui.pop = null; hState.ui.msg = ""; return done(); })
+   .catch(function(e){ hState.typing = false; hState.ui.msg = "Not saved: " + (e && e.message ? e.message : "no connection"); drawHilda(true); });
+ }
+ function act(t){
+  var cl = function(sel){ return t && t.closest ? t.closest(sel) : null; }, a, el;
+  if ((el = cl("[data-x]"))){ hState.ui.pop = null; hState.ui.msg = ""; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-save]"))) return savePop();
+  if ((el = cl("[data-b]"))){ a = el.getAttribute("data-b").split(":"); hState.ui.pop = {m:+a[0], w:+a[1]}; hState.ui.msg = ""; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-wk]"))){
+   var step = +el.getAttribute("data-wk"), W = hState.ui.wk != null ? hState.ui.wk : mondayOf(hState.today);
+   hState.ui.wk = step === 0 ? null : W + 7*step; hState.ui.adding = hState.ui.editing = null; hState.typing = false; drawHilda(true); return;
+  }
+  if (!canWrite()) return;
+  if ((el = cl("[data-tick]"))){
+   var it = findItem(el.getAttribute("data-tick")); if (!it) return;
+   var on = !it.done; it.done = on; it.doneOn = on ? hState.today : null; drawHilda(true); // show it at once
+   return post({action: on ? "tick" : "untick", id:it.id}).then(done, fail);
+  }
+  if ((el = cl("[data-rtick]"))){
+   a = el.getAttribute("data-rtick").split(":"); var r = findItem(a[0]), day = +a[1]; if (!r) return;
+   var on2 = !r.days[day]; if (on2) r.days[day] = true; else delete r.days[day]; drawHilda(true);
+   return post({action: on2 ? "tick" : "untick", id:r.id, day:dmy(day)}).then(done, fail);
+  }
+  if ((el = cl("[data-add]"))){ hState.ui.adding = el.getAttribute("data-add"); hState.ui.editing = null; hState.ui.err = ""; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-edit]"))){ hState.ui.editing = el.getAttribute("data-edit"); hState.ui.adding = null; hState.ui.err = ""; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-cancel]"))){ hState.ui.adding = hState.ui.editing = null; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-addsave]"))){
+   var f = formData(); if (!f.task || !f.deadline){ hState.ui.err = "Please write the task and pick a date."; hState.typing = false; drawHilda(true); return; }
+   f.action = "add"; f.section = el.getAttribute("data-addsave"); f.by = myName();
+   return post(f).then(function(){ hState.ui.adding = null; return done(); }, fail);
+  }
+  if ((el = cl("[data-editsave]"))){
+   var g = formData(); if (!g.task || !g.deadline){ hState.ui.err = "Please write the task and pick a date."; hState.typing = false; drawHilda(true); return; }
+   g.action = "edit"; g.id = el.getAttribute("data-editsave");
+   return post(g).then(function(){ hState.ui.editing = null; return done(); }, fail);
+  }
+  if ((el = cl("[data-del]"))){
+   var d = findItem(el.getAttribute("data-del")); if (!d) return;
+   if (window.confirm && !window.confirm("Delete this task?\n\n" + d.task + "\n\n(It is hidden from the page; the sheet keeps a copy.)")) return;
+   return post({action:"delete", id:d.id}, true).then(done, fail);
+  }
+  if ((el = cl("[data-owner]"))){
+   if (el.getAttribute("data-owner") === "off"){ try { ss && ss.removeItem("bubaOwnerPin"); } catch(e){} drawHilda(true); return; }
+   var p = window.prompt ? (window.prompt("Alisa's owner PIN (needed to delete tasks):") || "").trim() : "";
+   if (!p) return;
+   return fetch(SAVE_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"check", role:"owner", pin:p})})
+    .then(function(r){ return r.json(); }).then(function(j){
+     if (!j || !j.ok) throw new Error("wrong owner PIN");
+     try { ss && ss.setItem("bubaOwnerPin", p); } catch(e){}
+     hState.ui.err = ""; drawHilda(true);
+    }).catch(function(e){ hState.ui.err = e.message || "wrong owner PIN"; drawHilda(true); });
+  }
+ }
+ panel.addEventListener("input", function(){ if (hState.ui.pop || hState.ui.adding || hState.ui.editing) hState.typing = true; });
+ panel.addEventListener("click", function(e){ return act(e.target); });
+ document.addEventListener("keydown", function(e){ if (e.key === "Escape" && hState.ui.pop){ hState.ui.pop = null; hState.typing = false; drawHilda(true); } });
  function setPerson(p, fromHash){
   p = PEOPLE[p] ? p : "alisa";
   if (p === cur) return;
@@ -899,9 +1102,9 @@ if (typeof document !== "undefined") (function(){
    document.getElementById("loading").style.display = "none";
    ttl.textContent = P.title; document.title = "Buba Tea — " + P.title;
    if (P.kind === "tasks"){
-    hintEl.textContent = "Hilda adds tasks and ticks Done in the sheet. This page reloads from the sheet every minute.";
-    editA.href = "https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/edit#gid="+P.tasksGid; editA.textContent = "Add a task or tick Done ↗"; editA.style.display = "";
-    if (hState.tasks) drawHilda(); else panel.innerHTML = '<div class="hp"><div class="empty">Loading Hilda\'s tasks from the sheet…</div></div>';
+    hintEl.textContent = canWrite() ? "Tick boxes, add tasks and type the weekly numbers right here. The page reloads every minute." : "Hilda's week plan and weekly numbers. The page reloads every minute.";
+    editA.href = "https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/edit#gid="+P.tasksGid; editA.textContent = "Open the sheet ↗"; editA.style.display = canWrite() ? "none" : "";
+    if (hState.items) drawHilda(true); else panel.innerHTML = '<div class="hp"><div class="empty">Loading Hilda\'s plan…</div></div>';
     loadHilda();
    } else {
     hintEl.textContent = "Coming soon.";
@@ -996,7 +1199,7 @@ if (typeof document !== "undefined") (function(){
  }
  var bProb = document.getElementById("bProb");
  function setProbBtn(){ bProb.classList.toggle("on", st.problems); bProb.textContent = st.problems ? "Show all" : "Only problems"; }
- document.getElementById("bRef").addEventListener("click", function(){ lastRaw = null; hState.raw = null; load(); });
+ document.getElementById("bRef").addEventListener("click", function(){ lastRaw = null; hState.raw = null; hState.typing = false; load(); });
  document.getElementById("bExp").addEventListener("click", function(){ if (!T) return; st.problems=false; setProbBtn(); setAll(T, true); persist(); render(); fit(); });
  document.getElementById("bCol").addEventListener("click", function(){ if (!T) return; st.problems=false; setProbBtn(); setAll(T, false); persist(); render(); fit(); });
  bProb.addEventListener("click", function(){
@@ -1070,7 +1273,7 @@ if (typeof document !== "undefined") (function(){
 
  setPerson(personFromHash(location.hash), true);
  setInterval(load, REFRESH_MS);
- window.__bubaMap = {setPerson:setPerson, hState:hState, getTree:function(){ return T; }, st:st, render:render, fit:fit, toggle:toggle, view:view, load:load, getLayout:function(){ return L; }};
+ window.__bubaMap = {setPerson:setPerson, hState:hState, act:act, getTree:function(){ return T; }, st:st, render:render, fit:fit, toggle:toggle, view:view, load:load, getLayout:function(){ return L; }};
 })();
 </script>
 </body>
