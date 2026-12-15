@@ -785,11 +785,13 @@ function plannerHTML(P, plan, ui, today, o){
  });
  plan.sections.forEach(function(s){
   if (!s.side) return;
-  var open = s.rows.filter(function(r){ return r.state!=="done"; }).length + sideOver.filter(function(x){ return x.state!=="done"; }).length;
-  h += '<div class="sh sd"><b>'+esc(s.name)+'</b><span>'+(s.rows.length + sideOver.length ? open+' open' : '')+'</span></div>';
-  sideOver.forEach(function(x){ h += (ui.editing && ui.editing === x.it.id) ? formHTML(s.name, W, today, x.it) : sideRowHTML(x.it, x.state, x.bangs, x.doneOn, o); });
-  s.rows.forEach(function(r){ h += (ui.editing && ui.editing === r.it.id) ? formHTML(s.name, W, today, r.it) : sideRowHTML(r.it, r.state, 0, r.it.doneOn, o); });
-  if (!s.rows.length && !sideOver.length && !o.canWrite) h += '<div class="empty">Nothing here this week.</div>';
+  // done items leave the list (Alisa 15.12): only open ones stay
+  var sideOv = sideOver.filter(function(x){ return x.state!=="done"; }), sideRows = s.rows.filter(function(r){ return r.state!=="done"; });
+  var open = sideRows.length + sideOv.length;
+  h += '<div class="sh sd"><b>'+esc(s.name)+'</b><span>'+(open ? open+' open' : '')+'</span></div>';
+  sideOv.forEach(function(x){ h += (ui.editing && ui.editing === x.it.id) ? formHTML(s.name, W, today, x.it) : sideRowHTML(x.it, x.state, x.bangs, x.doneOn, o); });
+  sideRows.forEach(function(r){ h += (ui.editing && ui.editing === r.it.id) ? formHTML(s.name, W, today, r.it) : sideRowHTML(r.it, r.state, 0, r.it.doneOn, o); });
+  if (!open && !o.canWrite) h += '<div class="empty">Nothing here this week.</div>';
   if (o.canWrite) h += ui.adding === s.name ? formHTML(s.name, W, today, null) : '<button type="button" class="addb" data-add="'+esc(s.name)+'">+ add new</button>';
  });
  h += '</div></div>';
