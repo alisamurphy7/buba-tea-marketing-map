@@ -151,7 +151,14 @@ button.lnk{border:none!important;background:none!important;color:#1a5fb4;font:in
 .addf .psave{font:inherit;font-size:14px;font-weight:600;background:#1a5fb4;color:#fff;border:none;border-radius:8px;padding:7px 14px;cursor:pointer}
 .oi{border:1px solid #f1c4c4;border-left:4px solid #d03b3b;background:#fcebeb;border-radius:6px;padding:6px 8px;margin-top:4px;font-size:13px}
 .oi.st-done{border-color:#bfe3bf;border-left-color:#0ca30c;background:#e8f5e8}
-.oi .oh{display:flex;gap:6px;align-items:flex-start}
+.oi .oh,.si .oh{display:flex;gap:6px;align-items:flex-start}
+.sh.sd{background:#dde9f7;margin-top:14px}
+.si{border:1px solid #d6e2f0;border-left:4px solid #8fb3dc;background:#fff;border-radius:6px;padding:6px 8px;margin-top:4px;font-size:13px}
+.si.st-done{border-color:#bfe3bf;border-left-color:#0ca30c;background:#e8f5e8}
+.si.st-late{border-color:#f1c4c4;border-left-color:#d03b3b;background:#fcebeb}
+.si .sr{font-size:12px;color:#333;margin-top:2px}
+.si .by .bad{color:#b42828;font-weight:700}.si .by .ok{color:#0a7d0a;font-weight:700}
+.plo .addf{grid-template-columns:1fr}.plo .addf .afd,.plo .addf .afb{grid-column:1}
 .bang{color:#d03b3b;font-weight:900;font-size:15px;letter-spacing:1px;min-width:14px}
 .own{font-size:12px;color:#57606a;text-align:right;margin-top:4px}
 .dq{font-size:12px;color:#cf222e;white-space:nowrap}
@@ -637,7 +644,9 @@ function isTicked(s){ return /^(true|yes|y|x|v|✓|✔|☑|done|1)$/i.test(Strin
 
 /* ----- week planner (sheet "Hilda tasks") ----- */
 var SECTIONS = ["Tasks","Regular actions","Learning"];
+var SIDE_SECTION = "Bloggers (from Marta)"; // small list on the right: blogger / partner chats Marta passes on
 function isRoutine(sec){ return /regular|routine|daily/i.test(String(sec||"")); }
+function isSide(sec){ return /blogger|from marta/i.test(String(sec||"")) && !isRoutine(sec); }
 function parsePlan(tab, today){
  var rows = pick(tab, {id:["ID"], section:["Section"], task:["Task"], outcome:["Outcome"], result:["Result"],
   deadline:["Deadline (DD.MM.YYYY)","Deadline"], done:["Done"], doneOn:["Done on (DD.MM.YYYY)","Done on"], by:["Added by"], on:["Added on"], deleted:["Deleted"]});
@@ -667,8 +676,8 @@ function parsePlan(tab, today){
    - a regular action shows in every week from the week of its deadline (= start), with Mon–Fri ticks. */
 function weekPlan(items, W, today){
  var curW = mondayOf(today), secs = {}, order = [], overdue = [];
- function sec(name){ var k = norm(name); if (!secs[k]){ secs[k] = {name:name, routine:isRoutine(name), rows:[], done:0}; order.push(secs[k]); } return secs[k]; }
- SECTIONS.forEach(sec);
+ function sec(name){ var k = norm(name); if (!secs[k]){ secs[k] = {name:name, routine:isRoutine(name), side:isSide(name), rows:[], done:0}; order.push(secs[k]); } return secs[k]; }
+ SECTIONS.forEach(sec); sec(SIDE_SECTION);
  items.forEach(function(it){
   if (it.routine){
    if (it.deleted != null && (it.deleted < 0 || it.deleted < W)) return;
@@ -722,6 +731,18 @@ function rowHTML(r, o, today){
   '<div class="co">'+esc(it.outcome||"")+'</div><div class="cr">'+esc(it.result||"")+'</div>'+
   '<div class="cd">'+last+'</div></div>';
 }
+function delTools(id, o){
+ return o.delAsk === id ? ' <span class="dq">Delete? <button type="button" class="lnk" data-delyes="'+esc(id)+'">Yes</button> <button type="button" class="lnk" data-delno="1">No</button></span>' :
+  ' <button type="button" class="ib del" data-del="'+esc(id)+'" title="Delete (Alisa only)" aria-label="Delete">🗑</button>';
+}
+function sideRowHTML(it, state, bangN, doneOn, o){
+ var id = esc(it.id), w = o.canWrite;
+ return '<div class="si st-'+state+'"><div class="oh">'+(bangN ? '<span class="bang" title="'+bangN+(bangN===1?' week':' weeks')+' late">'+bangs(bangN)+'</span>' : '')+
+  '<input type="checkbox" class="tk" data-tick="'+id+'" aria-label="Done"'+(it.done ? ' checked' : '')+(w ? '' : ' disabled')+'> <span>'+esc(it.task)+
+  (w ? ' <button type="button" class="ib" data-edit="'+id+'" title="Edit" aria-label="Edit">✎</button>' : '')+(w && o.owner ? delTools(it.id, o) : '')+'</span></div>'+
+  (it.result ? '<div class="sr">'+esc(it.result)+'</div>' : '')+
+  '<div class="by">'+(state==="done" ? '<span class="ok">done'+(doneOn!=null ? ' '+dm(doneOn) : '')+'</span> · ' : state==="late" ? '<span class="bad">not done</span> · ' : '')+'deadline '+shortDay(it.due)+'</div></div>';
+}
 function formHTML(sec, W, today, it){
  var def = it ? (it.routine ? it.start : it.due) : (mondayOf(today) === W ? today : W+4);
  var key = it ? 'data-editsave="'+esc(it.id)+'"' : 'data-addsave="'+esc(sec)+'"';
@@ -740,6 +761,7 @@ function plannerHTML(P, plan, ui, today, o){
  if (ui.err) h += '<div class="pmsg">'+esc(ui.err)+'</div>';
  h += '<div class="pl"><div class="plm">';
  plan.sections.forEach(function(s){
+  if (s.side) return;
   var tot = s.rows.length;
   h += '<div class="sec"><div class="sh"><b>'+esc(s.name)+'</b><span>'+(tot ? 'Total '+tot+' · done '+s.done : '')+'</span></div>';
   if (tot) h += '<div class="thead"><span></span><span>Task</span><span>Outcome</span><span>Result</span><span>'+(s.routine ? 'Mon–Fri' : 'Deadline')+'</span></div>';
@@ -748,16 +770,27 @@ function plannerHTML(P, plan, ui, today, o){
   else if (!tot) h += '<div class="empty">Nothing here this week.</div>';
   h += '</div>';
  });
- h += '</div><div class="plo"><div class="sh od"><b>Overdue</b><span>'+(plan.overdue.length ? plan.overdue.filter(function(x){ return x.state!=="done"; }).length+' open' : '')+'</span></div>';
+ var mainOver = plan.overdue.filter(function(x){ return !isSide(x.it.section); }),
+  sideOver = plan.overdue.filter(function(x){ return isSide(x.it.section); });
+ h += '</div><div class="plo"><div class="sh od"><b>Overdue</b><span>'+(mainOver.length ? mainOver.filter(function(x){ return x.state!=="done"; }).length+' open' : '')+'</span></div>';
  if (plan.isFuture) h += '<div class="empty">Overdue tasks show up here when this week comes.</div>';
- else if (!plan.overdue.length) h += '<div class="empty">Nothing overdue. 🎉</div>';
- plan.overdue.forEach(function(x){
+ else if (!mainOver.length) h += '<div class="empty">Nothing overdue. 🎉</div>';
+ mainOver.forEach(function(x){
   var it = x.it;
   h += '<div class="oi st-'+x.state+'"><div class="oh"><span class="bang" title="'+x.bangs+(x.bangs===1?' week':' weeks')+' late">'+bangs(x.bangs)+'</span>'+
    '<input type="checkbox" class="tk" data-tick="'+esc(it.id)+'" aria-label="Done"'+(it.done ? ' checked' : '')+(o.canWrite ? '' : ' disabled')+'> '+esc(it.task)+
    (o.owner ? (o.delAsk === it.id ? ' <span class="dq">Delete? <button type="button" class="lnk" data-delyes="'+esc(it.id)+'">Yes</button> <button type="button" class="lnk" data-delno="1">No</button></span>' :
     ' <button type="button" class="ib del" data-del="'+esc(it.id)+'" title="Delete (Alisa only)" aria-label="Delete">🗑</button>') : '')+'</div>'+
    '<div class="by">deadline '+shortDay(it.due)+' · '+esc(it.section)+(x.state==="done" ? ' · <span class="ok">done '+dm(x.doneOn)+'</span>' : '')+'</div></div>';
+ });
+ plan.sections.forEach(function(s){
+  if (!s.side) return;
+  var open = s.rows.filter(function(r){ return r.state!=="done"; }).length + sideOver.filter(function(x){ return x.state!=="done"; }).length;
+  h += '<div class="sh sd"><b>'+esc(s.name)+'</b><span>'+(s.rows.length + sideOver.length ? open+' open' : '')+'</span></div>';
+  sideOver.forEach(function(x){ h += (ui.editing && ui.editing === x.it.id) ? formHTML(s.name, W, today, x.it) : sideRowHTML(x.it, x.state, x.bangs, x.doneOn, o); });
+  s.rows.forEach(function(r){ h += (ui.editing && ui.editing === r.it.id) ? formHTML(s.name, W, today, r.it) : sideRowHTML(r.it, r.state, 0, r.it.doneOn, o); });
+  if (!s.rows.length && !sideOver.length && !o.canWrite) h += '<div class="empty">Nothing here this week.</div>';
+  if (o.canWrite) h += ui.adding === s.name ? formHTML(s.name, W, today, null) : '<button type="button" class="addb" data-add="'+esc(s.name)+'">+ add new</button>';
  });
  h += '</div></div>';
  if (o.canWrite) h += '<div class="own">'+(o.owner ? 'Delete mode is on (Alisa): tap 🗑 next to a task. <button type="button" class="lnk" data-owner="off">Turn off</button>' :
