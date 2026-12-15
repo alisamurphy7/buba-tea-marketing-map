@@ -608,7 +608,7 @@ var PEOPLE_ORDER = ["alisa","hilda","artem"];
 var DAY_MS = 864e5, MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 /* Write access goes through a Google Apps Script web app (apps_script_save.gs) that checks PINs.
    Empty = the Hilda tab is read-only. Never put a PIN or token in this file. */
-var SAVE_URL = "";
+var SAVE_URL = "https://script.google.com/macros/s/AKfycbwVD-UUu011agD0L5IrZrBbNhzds6WDuMRqjLh3KZRA57ABSjbq1btKVfY2_w_-Kjkv/exec";
 function personFromHash(h){ h = String(h||"").replace(/^#/,"").toLowerCase(); return PEOPLE[h] ? h : "alisa"; }
 function ymdToDay(y, m, d){ return Date.UTC(y, m-1, d) / DAY_MS; } // whole days since epoch
 function parseDay(s, today){ // "15.12.2026", "15.12.26", "15.12", "2026-12-15" -> day number or null
