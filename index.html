@@ -154,6 +154,7 @@ button.lnk{border:none!important;background:none!important;color:#1a5fb4;font:in
 .oi .oh{display:flex;gap:6px;align-items:flex-start}
 .bang{color:#d03b3b;font-weight:900;font-size:15px;letter-spacing:1px;min-width:14px}
 .own{font-size:12px;color:#57606a;text-align:right;margin-top:4px}
+.dq{font-size:12px;color:#cf222e;white-space:nowrap}
 .pmsg{font-size:12.5px;color:#a3240f;margin:4px 0}
 a.sm{font-size:12px;color:#57606a;font-weight:400}
 @media (max-width:620px){
@@ -701,7 +702,8 @@ function rowHTML(r, o, today){
   '<input type="checkbox" class="tk" data-tick="'+id+'" aria-label="Done"'+(it.done ? ' checked' : '')+(w ? '' : ' disabled')+'>';
  var tools = '';
  if (w) tools += ' <button type="button" class="ib" data-edit="'+id+'" title="Edit" aria-label="Edit">✎</button>';
- if (w && o.owner) tools += ' <button type="button" class="ib del" data-del="'+id+'" title="Delete (Alisa only)" aria-label="Delete">🗑</button>';
+ if (w && o.owner) tools += o.delAsk === it.id ? ' <span class="dq">Delete? <button type="button" class="lnk" data-delyes="'+id+'">Yes</button> <button type="button" class="lnk" data-delno="1">No</button></span>' :
+  ' <button type="button" class="ib del" data-del="'+id+'" title="Delete (Alisa only)" aria-label="Delete">🗑</button>';
  var last;
  if (r.routine){
   last = '<div class="dys">' + r.days.map(function(d){
@@ -752,11 +754,15 @@ function plannerHTML(P, plan, ui, today, o){
  plan.overdue.forEach(function(x){
   var it = x.it;
   h += '<div class="oi st-'+x.state+'"><div class="oh"><span class="bang" title="'+x.bangs+(x.bangs===1?' week':' weeks')+' late">'+bangs(x.bangs)+'</span>'+
-   '<input type="checkbox" class="tk" data-tick="'+esc(it.id)+'" aria-label="Done"'+(it.done ? ' checked' : '')+(o.canWrite ? '' : ' disabled')+'> '+esc(it.task)+'</div>'+
+   '<input type="checkbox" class="tk" data-tick="'+esc(it.id)+'" aria-label="Done"'+(it.done ? ' checked' : '')+(o.canWrite ? '' : ' disabled')+'> '+esc(it.task)+
+   (o.owner ? (o.delAsk === it.id ? ' <span class="dq">Delete? <button type="button" class="lnk" data-delyes="'+esc(it.id)+'">Yes</button> <button type="button" class="lnk" data-delno="1">No</button></span>' :
+    ' <button type="button" class="ib del" data-del="'+esc(it.id)+'" title="Delete (Alisa only)" aria-label="Delete">🗑</button>') : '')+'</div>'+
    '<div class="by">deadline '+shortDay(it.due)+' · '+esc(it.section)+(x.state==="done" ? ' · <span class="ok">done '+dm(x.doneOn)+'</span>' : '')+'</div></div>';
  });
  h += '</div></div>';
- if (o.canWrite) h += '<div class="own">'+(o.owner ? 'Delete mode is on (Alisa). <button type="button" class="lnk" data-owner="off">Turn off</button>' : '<button type="button" class="lnk" data-owner="on">Alisa: turn on delete mode</button>')+'</div>';
+ if (o.canWrite) h += '<div class="own">'+(o.owner ? 'Delete mode is on (Alisa): tap 🗑 next to a task. <button type="button" class="lnk" data-owner="off">Turn off</button>' :
+  ui.pinAsk ? '<input type="password" id="opin" placeholder="Alisa\'s delete PIN" autocomplete="off" style="width:150px"> <button type="button" class="lnk" data-ownerok="1">OK</button> <button type="button" class="lnk" data-ownerno="1">Cancel</button>'+(ui.ownErr ? '<div class="pmsg">'+esc(ui.ownErr)+'</div>' : '') :
+  '<button type="button" class="lnk" data-owner="on">Alisa: turn on delete mode</button>')+'</div>';
  return h;
 }
 
@@ -952,8 +958,10 @@ if (typeof document !== "undefined") (function(){
  var hState = {raw:null, items:null, M:null, today:null, ui:{wk:null, pop:null, msg:"", adding:null, editing:null, err:""}, loading:false, typing:false};
  var ss = null; try { ss = window.sessionStorage || null; } catch(e){ ss = null; }
  function canWrite(){ return !!SAVE_URL; }
- function ownerPin(){ try { return ss ? ss.getItem("bubaOwnerPin") || "" : ""; } catch(e){ return ""; } }
- function opts(){ return {canWrite:canWrite(), owner:canWrite() && !!ownerPin()}; }
+ var memPin = ""; // fallback when the browser blocks sessionStorage (in-app browsers)
+ function ownerPin(){ try { return (ss ? ss.getItem("bubaOwnerPin") : "") || memPin; } catch(e){ return memPin; } }
+ function setOwnerPin(p){ memPin = p; try { if (ss){ if (p) ss.setItem("bubaOwnerPin", p); else ss.removeItem("bubaOwnerPin"); } } catch(e){} }
+ function opts(){ return {canWrite:canWrite(), owner:canWrite() && !!ownerPin(), delAsk:hState.ui.delAsk}; }
  function todayBali(){
   try { var s = new Date().toLocaleDateString("en-CA", {timeZone:TIME_ZONE}); var m = s.match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return ymdToDay(+m[1], +m[2], +m[3]); } catch(e){}
   var d = new Date(); return ymdToDay(d.getFullYear(), d.getMonth()+1, d.getDate());
@@ -1003,7 +1011,7 @@ if (typeof document !== "undefined") (function(){
    .then(function(j){
     if (j && j.ok) return j;
     var msg = j && j.error ? j.error : "not saved";
-    if (owner && /PIN/i.test(msg)){ try { ss && ss.removeItem("bubaOwnerPin"); } catch(e){} }
+    if (owner && /PIN/i.test(msg)) setOwnerPin("");
     throw new Error(msg);
    });
  }
@@ -1055,26 +1063,33 @@ if (typeof document !== "undefined") (function(){
    g.action = "edit"; g.id = el.getAttribute("data-editsave");
    return post(g).then(function(){ hState.ui.editing = null; return done(); }, fail);
   }
-  if ((el = cl("[data-del]"))){
-   var d = findItem(el.getAttribute("data-del")); if (!d) return;
-   if (window.confirm && !window.confirm("Delete this task?\n\n" + d.task + "\n\n(It is hidden from the page; the sheet keeps a copy.)")) return;
+  if ((el = cl("[data-del]"))){ hState.ui.delAsk = el.getAttribute("data-del"); drawHilda(true); return; }
+  if ((el = cl("[data-delno]"))){ hState.ui.delAsk = null; drawHilda(true); return; }
+  if ((el = cl("[data-delyes]"))){
+   var d = findItem(el.getAttribute("data-delyes")); hState.ui.delAsk = null; if (!d) return;
+   d.deleted = true; hState.items = hState.items.filter(function(x){ return x !== d; }); drawHilda(true); // hide it at once
    return post({action:"delete", id:d.id}, true).then(done, fail);
   }
   if ((el = cl("[data-owner]"))){
-   if (el.getAttribute("data-owner") === "off"){ try { ss && ss.removeItem("bubaOwnerPin"); } catch(e){} drawHilda(true); return; }
-   var p = window.prompt ? (window.prompt("Alisa's delete PIN:") || "").trim() : "";
-   if (!p) return;
-   return fetch(SAVE_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"check", role:"owner", pin:p})})
-    .then(function(r){ return r.json(); }).then(function(j){
-     if (!j || !j.ok) throw new Error("wrong delete PIN");
-     try { ss && ss.setItem("bubaOwnerPin", p); } catch(e){}
-     hState.ui.err = ""; drawHilda(true);
-    }).catch(function(e){ hState.ui.err = e.message || "wrong delete PIN"; drawHilda(true); });
+   if (el.getAttribute("data-owner") === "off"){ setOwnerPin(""); drawHilda(true); return; }
+   hState.ui.pinAsk = true; hState.ui.ownErr = ""; drawHilda(true);
+   var pi = document.getElementById("opin"); if (pi && pi.focus) pi.focus();
+   return;
   }
+  if ((el = cl("[data-ownerno]"))){ hState.ui.pinAsk = false; hState.ui.ownErr = ""; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-ownerok]"))) return ownerOk();
  }
- panel.addEventListener("input", function(){ if (hState.ui.pop || hState.ui.adding || hState.ui.editing) hState.typing = true; });
+ function ownerOk(){
+  var p = val("opin"); if (!p){ hState.ui.ownErr = "Please type your delete PIN."; hState.typing = false; drawHilda(true); return; }
+  return fetch(SAVE_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"check", role:"owner", pin:p})})
+   .then(function(r){ return r.json(); }).then(function(j){
+    if (!j || !j.ok) throw new Error("Wrong delete PIN. Set it in the sheet: menu Map > Set delete PIN.");
+    setOwnerPin(p); hState.ui.pinAsk = false; hState.ui.ownErr = ""; hState.typing = false; drawHilda(true);
+   }).catch(function(e){ hState.ui.ownErr = e.message || "Wrong delete PIN"; hState.typing = false; drawHilda(true); });
+ }
+ panel.addEventListener("input", function(){ if (hState.ui.pop || hState.ui.adding || hState.ui.editing || hState.ui.pinAsk) hState.typing = true; });
  panel.addEventListener("click", function(e){ return act(e.target); });
- document.addEventListener("keydown", function(e){ if (e.key === "Escape" && hState.ui.pop){ hState.ui.pop = null; hState.typing = false; drawHilda(true); } });
+ document.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target && e.target.id === "opin"){ ownerOk(); return; } if (e.key === "Escape" && hState.ui.pop){ hState.ui.pop = null; hState.typing = false; drawHilda(true); } });
  function setPerson(p, fromHash){
   p = PEOPLE[p] ? p : "alisa";
   if (p === cur) return;
