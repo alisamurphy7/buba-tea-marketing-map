@@ -62,22 +62,62 @@ html,body{margin:0;height:100%;overflow:hidden;background:#fbfcfd;color:#24292f;
  font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;pointer-events:none}
 .badge.wide{width:auto;min-width:18px;padding:0 4px}
 .root .badge{display:none}
+/* person tabs */
+#tabs{display:flex;gap:4px;margin:0 0 6px;border-bottom:1px solid #e3e6ea}
+#tabs button{font:inherit;font-size:14px;font-weight:600;padding:5px 14px 6px;border:1px solid transparent;border-bottom:none;border-radius:9px 9px 0 0;
+ background:none;color:#57606a;cursor:pointer;margin-bottom:-1px;-webkit-tap-highlight-color:transparent}
+#tabs button.on{background:#fff;border-color:#e3e6ea;color:#b23a17;box-shadow:inset 0 3px 0 #e4572e}
+body.list #vp, body.list #legend, body.list #btns .mapb{display:none}
+#panel{display:none;position:fixed;left:0;right:0;bottom:0;top:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 40px}
+body.list #panel{display:block}
+.hp{max-width:760px;margin:0 auto}
+.hs{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:10px 12px 12px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.hs h2{font-size:15.5px;margin:0 0 8px}
+.hs h2 .sw{font-weight:400}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.mc{border:1px solid #e3e6ea;border-radius:10px;padding:7px 9px 8px;cursor:pointer;background:#fbfcfd;-webkit-tap-highlight-color:transparent}
+.mc .mn{font-size:13px;font-weight:600}
+.mc .mv{font-size:13px;margin-top:2px}
+.mc .mv b{font-size:17px}
+.mc .bar2{width:100%}
+.mc .mw{font-size:11.5px;color:#1a5fb4;margin-top:4px}
+.mc .wl2{font-size:12px;margin-top:4px;color:#333}
+.mc .wl2 .bar2{height:4px}
+.tl{list-style:none;margin:0;padding:0}
+.ti{border-top:1px solid #eef0f2;padding:7px 2px}
+.ti:first-child{border-top:none}
+.ti .tt{font-size:14px;line-height:1.35}
+.ti .tm{font-size:12px;color:#666;margin-top:2px}
+.ti .tn{font-size:12px;color:#444;margin-top:2px;font-style:italic}
+.ti.od .tt{color:#a3240f}
+.due.od{color:#c0392b;font-weight:700}
+.rep{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;background:#e8f1fb;color:#1a5fb4;font-weight:600}
+.ti.dn .tt{color:#444}
+.wnav{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.wnav button{font:inherit;font-size:14px;width:34px;height:30px;border-radius:15px;border:1px solid #c9ced6;background:#fff;cursor:pointer}
+.wnav button:disabled{opacity:.35;cursor:default}
+.wnav span{font-weight:600;font-size:14px}
+.empty{font-size:13px;color:#777}
+.foot{font-size:13px;text-align:center;margin-top:4px}
+.foot a{color:#1a5fb4;font-weight:600}
 </style>
 </head>
 <body>
 <div id="vp"><div id="stage"><svg id="links" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
 <div id="loading">Loading the map from the sheet…</div>
+<div id="panel"></div>
 <div id="bar">
+ <div id="tabs"><button type="button" data-p="alisa">Alisa</button><button type="button" data-p="hilda">Hilda</button><button type="button" data-p="artem">Artem</button></div>
  <h1 id="ttl">Buba Tea Canggu — marketing map</h1>
  <div id="legend"><span>🟢 working</span><span>🟡 in progress</span><span>🔴 stuck</span><span>⚪ planned</span></div>
  <div id="meta"><span id="upd">Last updated: —</span> · <a id="edit" href="#" target="_blank" rel="noopener">Edit the data ↗</a></div>
  <div id="err"></div>
  <div id="btns">
   <button type="button" id="bRef">Refresh</button>
-  <button type="button" id="bExp">Expand all</button>
-  <button type="button" id="bCol">Collapse all</button>
-  <button type="button" id="bProb">Only problems</button>
-  <button type="button" id="bFit">Fit to screen</button>
+  <button type="button" id="bExp" class="mapb">Expand all</button>
+  <button type="button" id="bCol" class="mapb">Collapse all</button>
+  <button type="button" id="bProb" class="mapb">Only problems</button>
+  <button type="button" id="bFit" class="mapb">Fit to screen</button>
  </div>
  <div id="hint">Tap a topic to open or close it. Drag to move. Pinch or mouse wheel to zoom. The map reloads from the sheet every minute.</div>
 </div>
@@ -466,8 +506,139 @@ function estimateSize(n){
  var maxChars = Math.floor(292/cw), lines = Math.max(1, Math.ceil(plain.length/maxChars)) + (n.weekly ? n.weekly.length : 0);
  return {w: Math.min(300, plain.length*cw+10), h: lines*lh+7};
 }
+/* ---------- people tabs (Alisa = the map above; Hilda = tasks + weekly numbers) ---------- */
+var PEOPLE = {
+ alisa:{name:"Alisa", kind:"map"},
+ hilda:{name:"Hilda", kind:"tasks", title:"Hilda — tasks and weekly numbers", tasksTab:"Hilda tasks", tasksGid:5100, metricsTab:"Hilda metrics", metricsGid:5101},
+ artem:{name:"Artem", kind:"todo", title:"Artem — marketing"}
+};
+var PEOPLE_ORDER = ["alisa","hilda","artem"];
+var DAY_MS = 864e5, MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+function personFromHash(h){ h = String(h||"").replace(/^#/,"").toLowerCase(); return PEOPLE[h] ? h : "alisa"; }
+function ymdToDay(y, m, d){ return Date.UTC(y, m-1, d) / DAY_MS; } // whole days since epoch
+function parseDay(s, today){ // "15.12.2026", "15.12.26", "15.12", "2026-12-15" -> day number or null
+ s = String(s||"").trim(); var m, y;
+ if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return ymdToDay(+m[1], +m[2], +m[3]);
+ if ((m = s.match(/(\d{1,2})[.\/](\d{1,2})(?:[.\/](\d{2,4}))?/))){
+  var d = +m[1], mo = +m[2]; if (mo<1 || mo>12 || d<1 || d>31) return null;
+  if (m[3]) { y = +m[3]; if (y < 100) y += 2000; }
+  else { y = new Date((today||0)*DAY_MS).getUTCFullYear(); var t = ymdToDay(y, mo, d); if (today != null && t - today > 180) y--; }
+  return ymdToDay(y, mo, d);
+ }
+ return null;
+}
+function dayParts(n){ var t = new Date(n*DAY_MS); return {y:t.getUTCFullYear(), m:t.getUTCMonth()+1, d:t.getUTCDate(), w:(t.getUTCDay()+6)%7}; }
+function mondayOf(n){ return n - dayParts(n).w; }
+function weekLabelOf(mon){
+ var a = dayParts(mon), b = dayParts(mon+6);
+ return a.m===b.m ? a.d+"–"+b.d+" "+MON[b.m-1] : a.d+" "+MON[a.m-1]+"–"+b.d+" "+MON[b.m-1];
+}
+function shortDay(n){ var p = dayParts(n); return DOW[p.w]+" "+p.d+"."+(p.m<10?"0":"")+p.m; }
+function isTicked(s){ return /^(true|yes|y|x|v|✓|✔|☑|done|1)$/i.test(String(s||"").trim()); }
+function hildaTasks(tab, today){
+ var rows = pick(tab, {task:["Task"], deadline:["Deadline (DD.MM.YYYY)","Deadline"], repeat:["Repeat (daily / once)","Repeat"], by:["Added by"], on:["Added on"],
+   done:["Done"], doneOn:["Done on (DD.MM.YYYY)","Done on"], note:["Note"]});
+ var cur = [], done = [];
+ rows.forEach(function(r, i){
+  if (!r.task) return;
+  var t = {task:r.task, note:r.note, by:r.by, i:i, daily:/daily|every/i.test(r.repeat),
+   due:parseDay(r.deadline, today), dueRaw:r.deadline, added:parseDay(r.on, today), doneOn:parseDay(r.doneOn, today)};
+  if (isTicked(r.done)){ t.when = t.doneOn != null ? t.doneOn : t.due != null ? t.due : t.added; done.push(t); }
+  else { t.overdue = t.due != null && today != null && t.due < today; cur.push(t); }
+ });
+ cur.sort(function(a,b){
+  if (a.due!=null && b.due!=null && a.due!==b.due) return a.due - b.due;
+  if (a.due==null && b.due!=null) return 1; if (b.due==null && a.due!=null) return -1;
+  return a.i - b.i;
+ });
+ // done tasks grouped by Mon–Sun week, newest first; the current week is always there
+ var by = {}, weeks = [];
+ function wk(mon){ var k = mon==null ? "x" : String(mon); if (!by[k]){ by[k] = {mon:mon, label: mon==null ? "No date" : weekLabelOf(mon), items:[]}; weeks.push(by[k]); } return by[k]; }
+ if (today != null) wk(mondayOf(today));
+ done.forEach(function(t){ wk(t.when==null ? null : mondayOf(t.when)).items.push(t); });
+ weeks.sort(function(a,b){ if (a.mon==null) return 1; if (b.mon==null) return -1; return b.mon - a.mon; });
+ weeks.forEach(function(w){ w.items.sort(function(a,b){ return (b.when||0)-(a.when||0) || a.i-b.i; }); });
+ return {current:cur, weeks:weeks, doneCount:done.length};
+}
+function hildaMetrics(tab, today){
+ if (!tab) return null;
+ var H = tab.header, mi = colIndex(H, ["Metric"]), qi = colIndex(H, ["Quota (a week)","Quota"]);
+ if (mi < 0) mi = 0;
+ var now = today != null ? new Date(today*DAY_MS) : new Date();
+ var cols = [];
+ H.forEach(function(h, i){
+  if (i===mi || i===qi || !h) return;
+  var t = weekStart(h, now); if (t == null) return;
+  var d = new Date(t); cols.push({i:i, label:h, day:ymdToDay(d.getFullYear(), d.getMonth()+1, d.getDate())});
+ });
+ cols.sort(function(a,b){ return b.day - a.day; });
+ var cur = cols[0] || null, isNow = false;
+ cols.forEach(function(c){ if (today != null && c.day <= today && today < c.day+7 && !isNow){ cur = c; isNow = true; } });
+ var list = [];
+ tab.rows.forEach(function(r){
+  var name = String(r[mi]==null?"":r[mi]).trim(); if (!name) return;
+  var q = qi>=0 ? String(r[qi]==null?"":r[qi]).trim() : "";
+  list.push({name:name, quota:q, weeks:cols.map(function(c){ return {label:c.label, value:String(r[c.i]==null?"":r[c.i]).trim(), cur:c===cur}; })});
+ });
+ return {metrics:list, cur:cur, isNow:isNow};
+}
+function valPct(v, q){ var a = numOf(v), b = numOf(q); return a == null || b == null || b <= 0 ? null : a/b; }
+function showVal(v){ return numOf(v) == null ? (v && !/unknown|to fill/i.test(v) ? v : "to fill") : v; }
+function metricsHTML(M, open){
+ if (!M || !M.metrics.length) return '<div class="empty">No weekly numbers yet.</div>';
+ return '<div class="mgrid">' + M.metrics.map(function(m){
+  var key = norm(m.name), o = !!(open && open[key]);
+  var c = m.weeks.filter(function(w){ return w.cur; })[0] || {value:""};
+  var p = valPct(c.value, m.quota);
+  var h = '<div class="mc" data-m="'+esc(key)+'"><div class="mn">'+esc(m.name)+'</div>'+
+   '<div class="mv"><b>'+esc(showVal(c.value))+'</b>'+(m.quota ? ' / '+esc(m.quota) : '')+(p!=null ? ' ('+Math.round(p*100)+'%)' : '')+'</div>'+barHTML(p)+
+   '<div class="mw">'+(o ? '▾ by week' : '▸ by week')+'</div>';
+  if (o) h += m.weeks.map(function(w){
+   var wp = valPct(w.value, m.quota);
+   return '<div class="wl2">'+esc(w.label)+': <b>'+esc(showVal(w.value))+'</b>'+(m.quota ? ' / '+esc(m.quota) : '')+(wp!=null ? ' ('+Math.round(wp*100)+'%)' : '')+barHTML(wp)+'</div>';
+  }).join("");
+  return h + '</div>';
+ }).join("") + '</div>';
+}
+function dueText(t, today){
+ if (t.due == null) return t.dueRaw ? 'due '+esc(t.dueRaw) : 'no deadline';
+ if (t.overdue) return '<span class="due od">overdue · was due '+shortDay(t.due)+'</span>';
+ if (t.due === today) return '<span class="due">due today</span>';
+ if (t.due === today+1) return '<span class="due">due tomorrow</span>';
+ return '<span class="due">due '+shortDay(t.due)+'</span>';
+}
+function taskHTML(t, today, done){
+ var meta = done ? ['done '+(t.doneOn!=null ? shortDay(t.doneOn) : '(no date)')] : [dueText(t, today)];
+ if (t.daily) meta.unshift('<span class="rep">every weekday</span>');
+ if (t.by) meta.push('added by '+esc(t.by)+(t.added!=null ? ' '+shortDay(t.added) : ''));
+ return '<li class="ti'+(done?' dn':'')+(t.overdue&&!done?' od':'')+'"><div class="tt">'+(done?'✅ ':'')+esc(t.task)+'</div><div class="tm">'+meta.join(' · ')+'</div>'+
+  (t.note ? '<div class="tn">'+esc(t.note)+'</div>' : '')+'</li>';
+}
+function hildaHTML(P, tasks, M, ui, today){
+ var wi = Math.max(0, Math.min(ui.week||0, tasks.weeks.length-1)), W = tasks.weeks[wi];
+ var mt = M && M.cur ? (M.isNow ? 'this week, ' : 'latest week, ')+esc(M.cur.label) : '';
+ var editT = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.tasksGid, editM = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.metricsGid;
+ var od = tasks.current.filter(function(t){ return t.overdue; }).length;
+ return '<div class="hp">'+
+  '<div class="hs"><h2>📊 Hilda\'s numbers <span class="sw">· '+mt+' · tap one to see every week</span></h2>'+metricsHTML(M, ui.open)+'</div>'+
+  '<div class="hs"><h2>📝 Current tasks · '+tasks.current.length+(od ? ' <span class="due od">('+od+' overdue)</span>' : '')+'</h2>'+
+   (tasks.current.length ? '<ul class="tl">'+tasks.current.map(function(t){ return taskHTML(t, today, false); }).join("")+'</ul>' : '<div class="empty">No open tasks. 🎉</div>')+'</div>'+
+  '<div class="hs"><h2>✅ Done</h2>'+
+   (W ? '<div class="wnav"><button type="button" data-w="'+(wi+1)+'"'+(wi>=tasks.weeks.length-1?' disabled':'')+' aria-label="Older week">◀</button>'+
+    '<span>Week '+esc(W.label)+': '+W.items.length+' done</span>'+
+    '<button type="button" data-w="'+(wi-1)+'"'+(wi<=0?' disabled':'')+' aria-label="Newer week">▶</button></div>'+
+    (W.items.length ? '<ul class="tl">'+W.items.map(function(t){ return taskHTML(t, today, true); }).join("")+'</ul>' : '<div class="empty">Nothing ticked done this week yet.</div>')
+   : '<div class="empty">Nothing ticked done yet.</div>')+'</div>'+
+  '<div class="foot"><a href="'+editT+'" target="_blank" rel="noopener">Add a task or tick Done ↗</a> · <a href="'+editM+'" target="_blank" rel="noopener">Change Hilda\'s numbers ↗</a></div>'+
+ '</div>';
+}
+function todoHTML(P){
+ return '<div class="hp"><div class="hs"><h2>'+esc(P.title)+'</h2><div class="empty">Artem\'s part of the map is not set up yet. Alisa will say what goes here (his tasks and weekly numbers).</div></div></div>';
+}
+
 if (typeof module !== "undefined" && module.exports){
- module.exports = {parseGviz:parseGviz, tablesToData:tablesToData, buildTree:buildTree, layout:layout, linkPaths:linkPaths, setInitial:setInitial,
+ module.exports = {PEOPLE:PEOPLE, personFromHash:personFromHash, parseDay:parseDay, ymdToDay:ymdToDay, mondayOf:mondayOf, weekLabelOf:weekLabelOf, hildaTasks:hildaTasks,
+  hildaMetrics:hildaMetrics, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML, parseGviz:parseGviz, tablesToData:tablesToData, buildTree:buildTree, layout:layout, linkPaths:linkPaths, setInitial:setInitial,
   saveState:saveState, setAll:setAll, setProblems:setProblems, estimateSize:estimateSize, nodeHTML:nodeHTML, nodeClass:nodeClass, progressOf:progressOf,
   visibleKids:visibleKids, shownKids:shownKids, statusKey:statusKey, weekStart:weekStart, weekPct:weekPct, numOf:numOf, TABS:TABS, SHEET_ID:SHEET_ID};
 }
@@ -499,9 +670,10 @@ if (typeof document !== "undefined") (function(){
  }
  function showErr(msg){ errEl.style.display = msg ? "block" : "none"; errEl.textContent = msg || ""; }
 
- function load(){
+ function loadMap(){
   if (loading) return; loading = true;
   Promise.all([getTab(TABS.map, true), getTab(TABS.metrics), getTab(TABS.weekly), getTab(TABS.focus)]).then(function(res){
+   if (cur !== "alisa") return; // switched to another person's tab meanwhile; reloads when Alisa's tab opens again
    var raw = res.map(function(x){ return x ? x.raw.replace(/"(sig|reqId)":"?[^,"}]*"?,?/g,"") : ""; }).join("\u0001");
    var missing = [TABS.metrics, TABS.weekly, TABS.focus].filter(function(_, i){ return !res[i+1]; });
    updEl.textContent = "Last updated: " + timeNow();
@@ -517,11 +689,100 @@ if (typeof document !== "undefined") (function(){
    if (!fitted){ fit(); fitted = true; }
    document.getElementById("loading").style.display = "none";
   }).catch(function(e){
+   if (cur !== "alisa") return;
    showErr("Can't read the sheet right now (" + (e && e.message ? e.message : "no connection") + "). " +
     (T ? "Showing the last loaded version; it will try again in a minute." : "Check that the sheet is shared as 'anyone with the link can view'."));
-   if (!T) document.getElementById("loading").textContent = "The map could not be loaded yet.";
+   if (!T && cur === "alisa") document.getElementById("loading").textContent = "The map could not be loaded yet.";
   }).then(function(){ loading = false; });
  }
+
+ /* ----- person tabs ----- */
+ var cur = null, panel = document.getElementById("panel"), ttl = document.getElementById("ttl"), editA = document.getElementById("edit"), hintEl = document.getElementById("hint");
+ var MAP_TITLE = ttl.textContent, MAP_DOC_TITLE = document.title, MAP_HINT = hintEl.textContent, MAP_EDIT = editA.href, MAP_EDIT_TEXT = editA.textContent;
+ var hState = {raw:null, tasks:null, M:null, ui:{week:0, open:{}}, loading:false};
+ try { hState.ui.open = JSON.parse(localStorage.getItem("bubaHildaOpen")||"{}") || {}; } catch(e){ hState.ui.open = {}; }
+ function todayBali(){
+  try { var s = new Date().toLocaleDateString("en-CA", {timeZone:TIME_ZONE}); var m = s.match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return ymdToDay(+m[1], +m[2], +m[3]); } catch(e){}
+  var d = new Date(); return ymdToDay(d.getFullYear(), d.getMonth()+1, d.getDate());
+ }
+ function placePanel(){ panel.style.top = barH()+"px"; }
+ function drawHilda(){
+  if (cur !== "hilda" || !hState.tasks) return;
+  var y = panel.scrollTop;
+  panel.innerHTML = hildaHTML(PEOPLE.hilda, hState.tasks, hState.M, hState.ui, hState.today);
+  panel.scrollTop = y;
+  placePanel();
+ }
+ function loadHilda(){
+  if (hState.loading) return; hState.loading = true;
+  var P = PEOPLE.hilda;
+  Promise.all([getTab(P.tasksTab, true), getTab(P.metricsTab)]).then(function(res){
+   var raw = res.map(function(x){ return x ? x.raw.replace(/"(sig|reqId)":"?[^,"}]*"?,?/g,"") : ""; }).join("\u0001");
+   var today = todayBali();
+   if (cur === "hilda"){
+    updEl.textContent = "Last updated: " + timeNow();
+    showErr(res[1] ? "" : "Could not read the tab: " + P.metricsTab + ". The task list is up to date.");
+   }
+   if (raw === hState.raw && today === hState.today) return;
+   var first = !hState.tasks;
+   hState.raw = raw; hState.today = today;
+   hState.tasks = hildaTasks(res[0].tab, today);
+   hState.M = hildaMetrics(res[1] && res[1].tab, today);
+   if (first) hState.ui.week = 0;
+   drawHilda();
+  }).catch(function(e){
+   if (cur !== "hilda") return;
+   showErr("Can't read Hilda's tasks right now (" + (e && e.message ? e.message : "no connection") + "). " +
+    (hState.tasks ? "Showing the last loaded version; it will try again in a minute." : "It will try again in a minute."));
+   if (!hState.tasks) panel.innerHTML = '<div class="hp"><div class="empty">Hilda\'s tasks could not be loaded yet.</div></div>';
+  }).then(function(){ hState.loading = false; });
+ }
+ panel.addEventListener("click", function(e){
+  var t = e.target, b = t.closest ? t.closest("[data-w]") : null, m = t.closest ? t.closest("[data-m]") : null;
+  if (b && !b.disabled){ hState.ui.week = +b.getAttribute("data-w") || 0; drawHilda(); return; }
+  if (m){
+   var k = m.getAttribute("data-m"); hState.ui.open[k] = !hState.ui.open[k];
+   try { localStorage.setItem("bubaHildaOpen", JSON.stringify(hState.ui.open)); } catch(err){}
+   drawHilda();
+  }
+ });
+ function setPerson(p, fromHash){
+  p = PEOPLE[p] ? p : "alisa";
+  if (p === cur) return;
+  cur = p; var P = PEOPLE[p];
+  Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function(b){ b.classList.toggle("on", b.getAttribute("data-p") === p); });
+  if (!fromHash){ try { history.replaceState(null, "", "#"+p); } catch(e){ location.hash = p; } }
+  showErr("");
+  if (P.kind === "map"){
+   document.body.classList.remove("list");
+   ttl.textContent = MAP_TITLE; document.title = MAP_DOC_TITLE; hintEl.textContent = MAP_HINT;
+   editA.href = MAP_EDIT; editA.textContent = MAP_EDIT_TEXT; editA.style.display = "";
+   panel.innerHTML = "";
+   document.getElementById("loading").style.display = T ? "none" : "";
+   if (T){ render(); fit(); }
+   loadMap();
+  } else {
+   document.body.classList.add("list");
+   document.getElementById("loading").style.display = "none";
+   ttl.textContent = P.title; document.title = "Buba Tea — " + P.title;
+   if (P.kind === "tasks"){
+    hintEl.textContent = "Hilda adds tasks and ticks Done in the sheet. This page reloads from the sheet every minute.";
+    editA.href = "https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/edit#gid="+P.tasksGid; editA.textContent = "Add a task or tick Done ↗"; editA.style.display = "";
+    if (hState.tasks) drawHilda(); else panel.innerHTML = '<div class="hp"><div class="empty">Loading Hilda\'s tasks from the sheet…</div></div>';
+    loadHilda();
+   } else {
+    hintEl.textContent = "Coming soon.";
+    editA.style.display = "none"; updEl.textContent = "";
+    panel.innerHTML = todoHTML(P);
+   }
+  }
+  placePanel();
+ }
+ function load(){ if (cur === "hilda") loadHilda(); else if (cur === "alisa") loadMap(); }
+ Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function(b){
+  b.addEventListener("click", function(){ setPerson(b.getAttribute("data-p")); });
+ });
+ window.addEventListener("hashchange", function(){ setPerson(personFromHash(location.hash), true); });
 
  function buildDom(){
   Object.keys(els).forEach(function(k){ els[k].remove(); });
@@ -602,7 +863,7 @@ if (typeof document !== "undefined") (function(){
  }
  var bProb = document.getElementById("bProb");
  function setProbBtn(){ bProb.classList.toggle("on", st.problems); bProb.textContent = st.problems ? "Show all" : "Only problems"; }
- document.getElementById("bRef").addEventListener("click", function(){ lastRaw = null; load(); });
+ document.getElementById("bRef").addEventListener("click", function(){ lastRaw = null; hState.raw = null; load(); });
  document.getElementById("bExp").addEventListener("click", function(){ if (!T) return; st.problems=false; setProbBtn(); setAll(T, true); persist(); render(); fit(); });
  document.getElementById("bCol").addEventListener("click", function(){ if (!T) return; st.problems=false; setProbBtn(); setAll(T, false); persist(); render(); fit(); });
  bProb.addEventListener("click", function(){
@@ -671,12 +932,12 @@ if (typeof document !== "undefined") (function(){
  ["gesturestart","gesturechange"].forEach(function(t){ document.addEventListener(t, function(e){ e.preventDefault(); }); });
  document.addEventListener("dblclick", function(e){ e.preventDefault(); });
  var rt = null;
- window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(fit, 150); });
+ window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ placePanel(); if (cur === "alisa") fit(); }, 150); });
  document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(); });
 
- load();
+ setPerson(personFromHash(location.hash), true);
  setInterval(load, REFRESH_MS);
- window.__bubaMap = {getTree:function(){ return T; }, st:st, render:render, fit:fit, toggle:toggle, view:view, load:load, getLayout:function(){ return L; }};
+ window.__bubaMap = {setPerson:setPerson, hState:hState, getTree:function(){ return T; }, st:st, render:render, fit:fit, toggle:toggle, view:view, load:load, getLayout:function(){ return L; }};
 })();
 </script>
 </body>
