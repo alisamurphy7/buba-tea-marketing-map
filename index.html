@@ -110,7 +110,7 @@ body.list #panel{display:block}
 .pop .psave{margin-left:auto;font:inherit;font-size:14px;font-weight:600;background:#1a5fb4;color:#fff!important;border:none;border-radius:8px;padding:8px 14px;text-decoration:none;cursor:pointer}
 .pop .pmsg{font-size:12.5px;color:#a3240f}
 .lg i.strp{background:repeating-linear-gradient(45deg,#8c959f 0 3px,#fff 3px 6px);border:1px solid #8c959f}
-.hp{max-width:1120px}
+.hp{max-width:1400px}
 /* week planner */
 .wsw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .wsw button{font:inherit;font-size:14px;min-width:34px;height:30px;border-radius:15px;border:1px solid #c9ced6;background:#fff;cursor:pointer}
@@ -118,8 +118,23 @@ body.list #panel{display:block}
 button.lnk{border:none!important;background:none!important;color:#1a5fb4;font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0 4px;height:auto;min-width:0}
 .ro{font-size:12.5px;color:#57606a;background:#f6f8fa;border-radius:8px;padding:6px 9px;margin-bottom:8px}
 .ro a{color:#1a5fb4;font-weight:600}
-.pl{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;align-items:start}
-@media (max-width:860px){.pl{grid-template-columns:1fr}.plo{order:-1}}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) 270px 260px;gap:12px;align-items:start}
+@media (max-width:1180px){.pl{grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto 1fr}.plm{grid-row:1/3}.plo{grid-column:2;grid-row:1}.plv{grid-column:2;grid-row:2}}
+@media (max-width:860px){.pl{grid-template-columns:1fr;grid-template-rows:none}.plm,.plo,.plv{grid-column:auto;grid-row:auto}.plo{order:-2}.plv{order:-1}}
+/* "came, no post yet" column (sheet tab "Visited, no post", rebuilt daily by Marta) */
+.sh.nv{background:#f8d7c9}
+.plv .vs{font-size:11.5px;color:#57606a;margin:4px 2px 2px}
+.vi{border:1px solid #f1d0c4;border-left:4px solid #e4572e;background:#fff;border-radius:6px;padding:6px 8px;margin-top:4px;font-size:13px}
+.vi.st-late{background:#fcefea}
+.vi.st-win{border-left-color:#e5b72b}
+.vi .vh{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.vi .vh a{font-weight:700;color:#1a5fb4;word-break:break-all}
+.vi .pf{font-size:11px;color:#57606a;white-space:nowrap}
+.vi .vd{font-size:11.5px;color:#6e7781;margin-top:1px}
+.vi .vd b{color:#b42828}
+.vi .vn{font-size:11.5px;color:#333;margin-top:2px}
+a.nk{color:#1a5fb4;font-weight:600;text-decoration:underline}
+a.nkc{font-size:11.5px;color:#1a5fb4;margin-left:4px;white-space:nowrap}
 .sec{margin-bottom:12px}
 .sh{display:flex;justify-content:space-between;align-items:center;background:#dde5ef;border-radius:6px;padding:6px 10px;font-size:14px}
 .sh span{font-size:12px;color:#444}
@@ -609,7 +624,7 @@ function estimateSize(n){
 /* ---------- people tabs (Alisa = the map above; Hilda = week planner + weekly numbers, in English) ---------- */
 var PEOPLE = {
  alisa:{name:"Alisa", kind:"map"},
- hilda:{name:"Hilda", kind:"tasks", title:"Hilda — week plan and weekly numbers", tasksTab:"Hilda tasks", tasksGid:5100, metricsTab:"Hilda metrics", metricsGid:5101},
+ hilda:{name:"Hilda", kind:"tasks", title:"Hilda — week plan and weekly numbers", tasksTab:"Hilda tasks", tasksGid:5100, metricsTab:"Hilda metrics", metricsGid:5101, nopostTab:"Visited, no post", nopostGid:5102},
  artem:{name:"Artem", kind:"todo", title:"Artem — marketing"}
 };
 var PEOPLE_ORDER = ["alisa","hilda","artem"];
@@ -649,13 +664,13 @@ function isRoutine(sec){ return /regular|routine|daily/i.test(String(sec||"")); 
 function isSide(sec){ return /blogger|from marta/i.test(String(sec||"")) && !isRoutine(sec); }
 function parsePlan(tab, today){
  var rows = pick(tab, {id:["ID"], section:["Section"], task:["Task"], outcome:["Outcome"], result:["Result"],
-  deadline:["Deadline (DD.MM.YYYY)","Deadline"], done:["Done"], doneOn:["Done on (DD.MM.YYYY)","Done on"], by:["Added by"], on:["Added on"], deleted:["Deleted"]});
+  deadline:["Deadline (DD.MM.YYYY)","Deadline"], done:["Done"], doneOn:["Done on (DD.MM.YYYY)","Done on"], by:["Added by"], on:["Added on"], deleted:["Deleted"], links:["Links","Link"]});
  var items = [];
  rows.forEach(function(r, i){
   if (!r.task) return;
   var del = r.deleted ? parseDay(r.deleted, today) : null;
   var it = {id:r.id, row:i+2, section:r.section || "Tasks", routine:isRoutine(r.section), task:r.task, outcome:r.outcome, result:r.result,
-   deadline:parseDay(r.deadline, today), deadlineRaw:r.deadline, by:r.by, added:parseDay(r.on, today),
+   deadline:parseDay(r.deadline, today), deadlineRaw:r.deadline, by:r.by, added:parseDay(r.on, today), links:r.links,
    deleted: r.deleted ? (del != null ? del : -1) : null};
   var anchor = it.deadline != null ? it.deadline : it.added != null ? it.added : today;
   if (it.routine){
@@ -704,6 +719,92 @@ function weekPlan(items, W, today){
  overdue.sort(function(a,b){ return b.bangs - a.bangs || a.it.due - b.it.due || a.it.row - b.it.row; });
  return {W:W, sections:order, overdue:overdue, isCur: W===curW, isPast: W < curW, isFuture: W > curW};
 }
+/* ----- blogger nick links (Bloggers (from Marta) tickets) -----
+   The sheet column "Links" lists the nicks of a ticket: "ig:nick, tt:nick" (or a full profile link).
+   Without it the page guesses: @nick, a nick right after IG / TT / TikTok / Instagram, or a nick-looking word (has . _ or a digit). */
+function profileUrl(nick, plat){ return plat === "tt" ? "https://www.tiktok.com/@"+nick : "https://www.instagram.com/"+nick+"/"; }
+function platKey(s){ s = String(s||"").toLowerCase(); return /^(tt|tiktok)$/.test(s) ? "tt" : /^(ig|insta|instagram)$/.test(s) ? "ig" : ""; }
+function parseLinks(s){
+ var out = [];
+ String(s||"").split(/[\s,;]+/).forEach(function(t){
+  if (!t) return; var m;
+  if ((m = t.match(/tiktok\.com\/@([A-Za-z0-9._]+)/i))) out.push({nick:m[1], plat:"tt"});
+  else if ((m = t.match(/instagram\.com\/([A-Za-z0-9._]+)/i))) out.push({nick:m[1], plat:"ig"});
+  else if ((m = t.match(/^(ig|tt|tiktok|instagram|insta):@?([A-Za-z0-9._]+)$/i))) out.push({nick:m[2], plat:platKey(m[1])});
+  else if ((m = t.match(/^@?([A-Za-z0-9._]{2,40})$/))) out.push({nick:m[1], plat:"ig"});
+ });
+ out.forEach(function(x){ x.nick = x.nick.replace(/\.+$/,""); x.url = profileUrl(x.nick, x.plat); });
+ return out;
+}
+var NOT_NICK = /^(ig|tt|tiktok|instagram|insta|story|stories|video|videos|reel|reels|drip|matcha|set|draft|already|thanked|finished|the|a|an|and|or|her|his|their|our|we|us|no|not|yes|ok|only|but|asks?|wants?|said|says|sent|check|reshare|repost|comments?|offer|past|window|app|team|marta|alisa|hilda|google|maps|tripadvisor|whatsapp|email|drive|partner|blogger|bloggers)$/i;
+function guessLinks(text){
+ var out = [], seen = {}, plat = "", re = /(https?:\/\/\S+)|(@?)([A-Za-z0-9][A-Za-z0-9._]*[A-Za-z0-9_]|[A-Za-z0-9])/g, m, prevPlat = false, lastNick = false, lastEnd = 0;
+ text = String(text||"");
+ while ((m = re.exec(text))){
+  var sep = text.slice(lastEnd, m.index); lastEnd = re.lastIndex;
+  if (m[1]){ prevPlat = lastNick = false; continue; }
+  var w = m[3], at = m[2] === "@", pk = platKey(w), next = text.slice(re.lastIndex, re.lastIndex+12);
+  if (pk && !at){ plat = pk; prevPlat = true; continue; }
+  var np = /^\s*\((tiktok|tt)\b|^'s tiktok/i.test(next) ? "tt" : /^\s*\((instagram|ig)\b|^'s (instagram|ig)\b/i.test(next) ? "ig" : "";
+  if (np) plat = np;
+  var looks = /[._]/.test(w) || (/\d/.test(w) && /[a-z]/i.test(w) && w.length >= 4);
+  var inList = (lastNick && /^\s*(,|and)\s*$|^\s*\([^)]*\)\s*,?\s*(and\s*)?$/.test(sep)) || (/:\s*$/.test(sep) && /^\s*,/.test(next));
+  var isNick = at || looks || !!np || (w.length >= 3 && (inList || (prevPlat && /^\s*[:,(]|^\s+and\b/.test(next))));
+  prevPlat = false;
+  if (!isNick || NOT_NICK.test(w) || (!at && /^\d/.test(w)) || /^(kb|bub|t)-?\d+$/i.test(w) || /^(e\.g|i\.e|etc)$/i.test(w) || w.length < 3){ lastNick = false; continue; }
+  lastNick = true;
+  var k = w.toLowerCase(); if (seen[k]) continue; seen[k] = 1;
+  out.push({nick:w, plat:plat || "ig", url:profileUrl(w, plat || "ig")});
+ }
+ return out;
+}
+function taskHTML(it){ // task text with every blogger nick linked to the profile
+ var text = String(it.task||""), links = it.links ? parseLinks(it.links) : guessLinks(text);
+ if (!links.length) return esc(text);
+ var byKey = {}; links.forEach(function(l){ byKey[l.nick.toLowerCase()] = l; });
+ var alt = links.map(function(l){ return l.nick.replace(/[.]/g,"\\."); }).sort(function(a,b){ return b.length - a.length; }).join("|");
+ var re = new RegExp("(^|[^A-Za-z0-9._@])(@?)(" + alt + ")(?![A-Za-z0-9_]|\\.[A-Za-z0-9])", "gi");
+ var h = "", last = 0, used = {}, m;
+ while ((m = re.exec(text))){
+  var st = m.index + m[1].length, l = byKey[m[3].toLowerCase()];
+  h += esc(text.slice(last, st)) + '<a class="nk" href="'+esc(l.url)+'" target="_blank" rel="noopener" title="Open '+(l.plat==="tt"?"TikTok":"Instagram")+' profile">'+esc(m[2]+m[3])+'</a>';
+  last = st + m[2].length + m[3].length; used[m[3].toLowerCase()] = 1; re.lastIndex = last;
+ }
+ h += esc(text.slice(last));
+ links.forEach(function(l){ if (!used[l.nick.toLowerCase()]) h += ' <a class="nkc" href="'+esc(l.url)+'" target="_blank" rel="noopener">↗ @'+esc(l.nick)+'</a>'; });
+ return h;
+}
+/* ----- "Came, no post yet" (sheet tab "Visited, no post") ----- */
+function parseNopost(tab, today){
+ if (!tab) return null;
+ var rows = pick(tab, {nick:["Nick"], plat:["Platform"], link:["Link"], visit:["Visit date"], days:["Days since visit"], note:["Note"], upd:["Updated (Bali)","Updated"]});
+ var out = [], upd = "";
+ rows.forEach(function(r){
+  if (r.upd) upd = r.upd;
+  var nick = String(r.nick||"").replace(/^@/,"").trim(); if (!nick) return;
+  var pk = platKey(r.plat) || (/tiktok/i.test(r.link) ? "tt" : "ig"), v = parseDay(r.visit, today);
+  var days = v != null ? today - v : (r.days !== "" && !isNaN(+r.days) ? +r.days : null);
+  out.push({nick:nick, plat:pk, url:/^https?:\/\//.test(r.link) ? r.link : profileUrl(nick, pk), visit:v, days:days, note:r.note});
+ });
+ out.sort(function(a,b){ return (a.days==null?9999:a.days) - (b.days==null?9999:b.days); });
+ return {list:out, upd:upd};
+}
+function nopostHTML(N){
+ var h = '<div class="sh nv"><b>Came, no post yet — write today</b><span>'+(N && N.list.length ? N.list.length+' bloggers' : '')+'</span></div>';
+ if (N === undefined) return h + '<div class="empty">Loading…</div>';
+ if (!N) return h + '<div class="empty">Could not read the list (sheet tab "Visited, no post").</div>';
+ h += '<div class="vs">Had their free drink, but no post found yet. Tap a name to open the profile and write to them. Newest visits first.</div>';
+ if (!N.list.length) h += '<div class="empty">Everyone who came has posted. 🎉</div>';
+ N.list.forEach(function(x){
+  var late = x.days != null && x.days > 7;
+  h += '<div class="vi '+(late ? 'st-late' : 'st-win')+'"><div class="vh"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">@'+esc(x.nick)+'</a><span class="pf">'+(x.plat==="tt" ? "TikTok" : "Instagram")+'</span></div>'+
+   '<div class="vd">'+(x.visit != null ? 'visited '+dm(x.visit)+(x.days != null ? ' · '+(x.days === 0 ? 'today' : x.days === 1 ? '1 day ago' : x.days+' days ago') : '') : 'visit date not known')+
+   (late ? ' · <b>'+(x.days-7)+(x.days-7 === 1 ? ' day' : ' days')+' past the 7-day post time</b>' : x.days != null ? ' · posting time ends in '+(7-x.days)+(7-x.days === 1 ? ' day' : ' days') : '')+'</div>'+
+   (x.note ? '<div class="vn">'+esc(String(x.note).replace(/^(7-day window still open|\d+ days late);\s*/,""))+'</div>' : '')+'</div>';
+ });
+ if (N.upd) h += '<div class="vs">List rebuilt from the blogger sheet: '+esc(N.upd)+' Bali time</div>';
+ return h;
+}
 function bangs(n){ return n > 5 ? "!!!!!+" : new Array(n+1).join("!"); }
 function rowHTML(r, o, today){
  var it = r.it, id = esc(it.id), w = o.canWrite;
@@ -738,7 +839,7 @@ function delTools(id, o){
 function sideRowHTML(it, state, bangN, doneOn, o){
  var id = esc(it.id), w = o.canWrite;
  return '<div class="si st-'+state+'"><div class="oh">'+(bangN ? '<span class="bang" title="'+bangN+(bangN===1?' week':' weeks')+' late">'+bangs(bangN)+'</span>' : '')+
-  '<input type="checkbox" class="tk" data-tick="'+id+'" aria-label="Done"'+(it.done ? ' checked' : '')+(w ? '' : ' disabled')+'> <span>'+esc(it.task)+
+  '<input type="checkbox" class="tk" data-tick="'+id+'" aria-label="Done"'+(it.done ? ' checked' : '')+(w ? '' : ' disabled')+'> <span>'+taskHTML(it)+
   (w ? ' <button type="button" class="ib" data-edit="'+id+'" title="Edit" aria-label="Edit">✎</button>' : '')+(w && o.owner ? delTools(it.id, o) : '')+'</span></div>'+
   (it.result ? '<div class="sr">'+esc(it.result)+'</div>' : '')+
   '<div class="by">'+(state==="done" ? '<span class="ok">done'+(doneOn!=null ? ' '+dm(doneOn) : '')+'</span> · ' : state==="late" ? '<span class="bad">not done</span> · ' : '')+'deadline '+shortDay(it.due)+'</div></div>';
@@ -753,7 +854,7 @@ function formHTML(sec, W, today, it){
   '<label class="afd">'+(isRoutine(sec) ? 'Starts in the week of' : 'Deadline')+' <input id="af_d" type="date" value="'+isoDay(def)+'"></label>'+
   '<div class="afb"><button type="button" class="psave" '+key+'>Save</button> <button type="button" class="lnk" data-cancel="1">Cancel</button></div></div>';
 }
-function plannerHTML(P, plan, ui, today, o){
+function plannerHTML(P, plan, ui, today, o, nop){
  var W = plan.W, sheet = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.tasksGid;
  var h = '<div class="wsw"><button type="button" data-wk="-1" aria-label="Previous week">◀</button><span class="wl">'+dmy(W)+' – '+dmy(W+6)+'</span>'+
   '<button type="button" data-wk="1" aria-label="Next week">▶</button>'+(plan.isCur ? '<span class="sw">this week</span>' : '<button type="button" class="lnk" data-wk="0">back to this week</button>')+'</div>';
@@ -786,7 +887,7 @@ function plannerHTML(P, plan, ui, today, o){
  plan.sections.forEach(function(s){
   if (!s.side) return;
   // done items leave the list (Alisa 15.12): only open ones stay
-  var sideOv = sideOver.filter(function(x){ return x.state!=="done"; }), sideRows = s.rows.filter(function(r){ return r.state!=="done"; });
+  var sideOv = sideOver.filter(function(x){ return x.state!=="done" && !x.it.done; }), sideRows = s.rows.filter(function(r){ return r.state!=="done" && !r.it.done; });
   var open = sideRows.length + sideOv.length;
   h += '<div class="sh sd"><b>'+esc(s.name)+'</b><span>'+(open ? open+' open' : '')+'</span></div>';
   sideOv.forEach(function(x){ h += (ui.editing && ui.editing === x.it.id) ? formHTML(s.name, W, today, x.it) : sideRowHTML(x.it, x.state, x.bangs, x.doneOn, o); });
@@ -794,7 +895,7 @@ function plannerHTML(P, plan, ui, today, o){
   if (!open && !o.canWrite) h += '<div class="empty">Nothing here this week.</div>';
   if (o.canWrite) h += ui.adding === s.name ? formHTML(s.name, W, today, null) : '<button type="button" class="addb" data-add="'+esc(s.name)+'">+ add new</button>';
  });
- h += '</div></div>';
+ h += '</div><div class="plv">'+nopostHTML(nop)+'</div></div>';
  if (o.canWrite) h += '<div class="own">'+(o.owner ? 'Delete mode is on (Alisa): tap 🗑 next to a task. <button type="button" class="lnk" data-owner="off">Turn off</button>' :
   ui.pinAsk ? '<input type="password" id="opin" placeholder="Alisa\'s delete PIN" autocomplete="off" style="width:150px"> <button type="button" class="lnk" data-ownerok="1">OK</button> <button type="button" class="lnk" data-ownerno="1">Cancel</button>'+(ui.ownErr ? '<div class="pmsg">'+esc(ui.ownErr)+'</div>' : '') :
   '<button type="button" class="lnk" data-owner="on">Alisa: turn on delete mode</button>')+'</div>';
@@ -910,12 +1011,12 @@ function popupHTML(P, M, pop, canWrite, msg){
  }
  return h + '</div>';
 }
-function hildaHTML(P, items, M, ui, today, o){
+function hildaHTML(P, items, M, ui, today, o, nop){
  var W = ui.wk != null ? ui.wk : mondayOf(today);
  var plan = weekPlan(items, W, today);
  var editM = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.metricsGid;
  return '<div class="hp">'+
-  '<div class="hs">'+plannerHTML(P, plan, ui, today, o)+'</div>'+
+  '<div class="hs">'+plannerHTML(P, plan, ui, today, o, nop)+'</div>'+
   '<div class="hs"><h2>📊 Weekly numbers <span class="sw">· quotas are set by Alisa</span></h2>'+
    '<div class="lg"><span><i style="background:'+C_GOOD+'"></i>quota met ✓</span><span><i style="background:'+C_BAD+'"></i>below quota ✗</span><span><i class="dash"></i>quota</span><span><i class="strp"></i>week in progress</span><span><i class="dot"></i>has a comment</span><span class="sw">Tap a week to see it</span></div>'+
    metricsHTML(M)+'</div>'+
@@ -928,7 +1029,7 @@ function todoHTML(P){
 
 if (typeof module !== "undefined" && module.exports){
  module.exports = {PEOPLE:PEOPLE, personFromHash:personFromHash, parseDay:parseDay, ymdToDay:ymdToDay, mondayOf:mondayOf, weekLabelOf:weekLabelOf, dmy:dmy,
-  parsePlan:parsePlan, weekPlan:weekPlan, plannerHTML:plannerHTML, hildaMetrics:hildaMetrics, popupHTML:popupHTML, verdict:verdict, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML,
+  parsePlan:parsePlan, weekPlan:weekPlan, parseLinks:parseLinks, guessLinks:guessLinks, taskHTML:taskHTML, parseNopost:parseNopost, nopostHTML:nopostHTML, plannerHTML:plannerHTML, hildaMetrics:hildaMetrics, popupHTML:popupHTML, verdict:verdict, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML,
   parseGviz:parseGviz, tablesToData:tablesToData, buildTree:buildTree, layout:layout, linkPaths:linkPaths, setInitial:setInitial,
   saveState:saveState, setAll:setAll, setProblems:setProblems, estimateSize:estimateSize, nodeHTML:nodeHTML, nodeClass:nodeClass, progressOf:progressOf,
   visibleKids:visibleKids, shownKids:shownKids, statusKey:statusKey, weekStart:weekStart, weekPct:weekPct, numOf:numOf, TABS:TABS, SHEET_ID:SHEET_ID};
@@ -1006,14 +1107,14 @@ if (typeof document !== "undefined") (function(){
   if (cur !== "hilda" || !hState.items) return;
   if (hState.typing && !force) return; // don't wipe a form someone is typing in
   var y = panel.scrollTop;
-  panel.innerHTML = hildaHTML(PEOPLE.hilda, hState.items, hState.M, hState.ui, hState.today, opts());
+  panel.innerHTML = hildaHTML(PEOPLE.hilda, hState.items, hState.M, hState.ui, hState.today, opts(), hState.nop);
   panel.scrollTop = y;
   placePanel();
  }
  function loadHilda(){
   if (hState.loading) return; hState.loading = true;
   var P = PEOPLE.hilda;
-  return Promise.all([getTab(P.tasksTab, true), getTab(P.metricsTab)]).then(function(res){
+  return Promise.all([getTab(P.tasksTab, true), getTab(P.metricsTab), getTab(P.nopostTab)]).then(function(res){
    var raw = res.map(function(x){ return x ? x.raw.replace(/"(sig|reqId)":"?[^,"}]*"?,?/g,"") : ""; }).join("\u0001");
    var today = todayBali();
    if (cur === "hilda"){
@@ -1024,6 +1125,7 @@ if (typeof document !== "undefined") (function(){
    hState.raw = raw; hState.today = today;
    hState.items = parsePlan(res[0].tab, today);
    hState.M = hildaMetrics(res[1] && res[1].tab, today);
+   hState.nop = parseNopost(res[2] && res[2].tab, today);
    drawHilda();
   }).catch(function(e){
    if (cur !== "hilda") return;
