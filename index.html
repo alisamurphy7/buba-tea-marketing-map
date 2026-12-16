@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Buba Tea Canggu — marketing map (live)</title>
+<title>Buba Tea Чангу — схема маркетинга (live)</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#fbfcfd;color:#24292f;
@@ -225,19 +225,21 @@ a.sm{font-size:12px;color:#57606a;font-weight:400}
 #proj button.on{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
 #proj .soon{font-weight:400;font-size:11px;color:#8c959f}
 #proj button.on .soon{color:#d8f0df}
-/* Alisa: 3 top metrics (sheet tab "Alisa metrics") */
-#am{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 6px}
+/* Alisa: 3 top metrics (sheet tab "Alisa metrics") = weekly charts in the style of Hilda's (16.12) */
+#am{margin:0 0 6px}
 #am:empty{display:none}
 body.list #am{display:none}
-.amc{border:1px solid #d5e8da;border-radius:10px;background:#f5fbf6;padding:5px 8px 6px;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent}
-.amc:active{background:#e6f4e9}
-.amc .amn{font-size:12px;font-weight:600;color:#2d4a35;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.amc .amv{font-size:21px;font-weight:800;line-height:1.15;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.amc .amw{font-size:11px;color:#57606a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.amc .amd{font-size:11.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.amc .amm{font-size:11px;color:#1a5fb4;margin-top:1px}
+.amh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px;margin:0 0 3px}
+.amh .lnk{margin-left:auto;font-size:12.5px}
+#am .lg{margin:0 0 5px;font-size:11.5px;gap:2px 10px}
+.amg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.amg .cc{padding:6px 8px 6px;min-width:0}
+.amg .cn{font-size:13.5px}
+.amg .cs,.amg .cl{font-size:11.5px}
+.amg .ch{max-height:170px;margin-top:2px}
+@media (max-width:760px){.amg{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding-bottom:2px}.amg .cc{flex:0 0 84%;scroll-snap-align:start}.amg .ch{max-height:135px}
+ body:not(.list) #hint{display:none}} /* phones: charts take the room of the hint line; "Скрыть графики" gives the map more room */
 .amup{color:#0a7d0a;font-weight:700}.amdn{color:#b42828;font-weight:700}.ameq{color:#57606a;font-weight:700}
-@media (max-width:520px){.amc{padding:4px 6px 5px}.amc .amv{font-size:17px}.amc .amn{font-size:11px;white-space:normal}.amc .amd,.amc .amw{font-size:10.5px;white-space:normal}.amc .amm{display:none}}
 .pop.amp{width:min(560px,calc(100vw - 24px))}
 .amr{border-top:1px solid #eef0f2;padding:8px 0 6px}
 .amr .amrh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14px}
@@ -248,38 +250,38 @@ body.list #am{display:none}
 </head>
 <body>
 <div id="vp"><div id="stage"><svg id="links" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
-<div id="loading">Loading the map from the sheet…</div>
+<div id="loading">Загружаем схему из таблицы…</div>
 <div id="panel"></div>
 <div id="amPop"></div>
 <div id="bar">
- <div id="tabs"><button type="button" data-p="alisa">Alisa</button><button type="button" data-p="hilda">Hilda</button><button type="button" data-p="artem">Artem</button></div>
+ <div id="tabs"><button type="button" data-p="alisa">Алиса</button><button type="button" data-p="hilda">Hilda</button><button type="button" data-p="artem">Artem</button></div>
  <div id="am"></div>
  <div id="proj"></div>
- <h1 id="ttl">Buba Tea Canggu — marketing map</h1>
- <div id="legend"><span>🟢 working</span><span>🟡 in progress</span><span>🔴 stuck</span><span>⚪ planned</span></div>
- <div id="meta"><span id="upd">Last updated: —</span> · <a id="edit" href="#" target="_blank" rel="noopener">Edit the data ↗</a></div>
+ <h1 id="ttl">Buba Tea Чангу — схема маркетинга</h1>
+ <div id="legend"><span>🟢 работает</span><span>🟡 в процессе</span><span>🔴 застряло</span><span>⚪ в планах</span></div>
+ <div id="meta"><span id="upd">Обновлено: —</span> · <a id="edit" href="#" target="_blank" rel="noopener">Изменить данные ↗</a></div>
  <div id="err"></div>
  <div id="btns">
-  <button type="button" id="bRef">Refresh</button>
-  <button type="button" id="bExp" class="mapb">Expand all</button>
-  <button type="button" id="bCol" class="mapb">Collapse all</button>
-  <button type="button" id="bProb" class="mapb">Only problems</button>
-  <button type="button" id="bFit" class="mapb">Fit to screen</button>
+  <button type="button" id="bRef">Обновить</button>
+  <button type="button" id="bExp" class="mapb">Раскрыть всё</button>
+  <button type="button" id="bCol" class="mapb">Свернуть всё</button>
+  <button type="button" id="bProb" class="mapb">Только проблемы</button>
+  <button type="button" id="bFit" class="mapb">Вписать в экран</button>
  </div>
- <div id="hint">Tap a topic to open or close it. Drag to move. Pinch or mouse wheel to zoom. The map reloads from the sheet every minute.</div>
+ <div id="hint">Нажмите на тему, чтобы открыть или закрыть её. Перетаскивайте, чтобы двигать. Щипок или колесо мыши — масштаб. Схема обновляется из таблицы каждую минуту.</div>
 </div>
 <script>
 "use strict";
 /* ---------- settings ---------- */
 var SHEET_ID = "1x_hVou_2zFN-nK6HHp8DlVqhDIN3nuiOvzuvjve9jec";
-var ROOT_TEXT = "Buba Tea Canggu — marketing (Marta)";
+var ROOT_TEXT = "Buba Tea Чангу — маркетинг";
 var TABS = {map:"Map", metrics:"Metrics", weekly:"Weekly metrics", focus:"Focus"};
 /* Projects on Alisa's tab (sheet column "Project"; an empty cell = Canggu). A project with no rows shows "скоро". */
 var PROJECTS = {
- canggu:{name:"Чангу", title:"Buba Tea Canggu — marketing map", root:"Buba Tea Canggu — marketing", alias:["canggu","чангу"]},
- ubud:{name:"Убуд", title:"Buba Tea Ubud — marketing map", root:"Buba Tea Ubud — marketing", alias:["ubud","убуд"]},
- uluwatu:{name:"Улувату", title:"Buba Tea Uluwatu — marketing map", root:"Buba Tea Uluwatu — marketing", alias:["uluwatu","улувату"]},
- diy:{name:"DIY Journals", title:"DIY Journals — marketing map", root:"DIY Journals — marketing", alias:["diy journals","diy journal","diy"]}
+ canggu:{name:"Чангу", title:"Buba Tea Чангу — схема маркетинга", root:"Buba Tea Чангу — маркетинг", alias:["canggu","чангу"]},
+ ubud:{name:"Убуд", title:"Buba Tea Убуд — схема маркетинга", root:"Buba Tea Убуд — маркетинг", alias:["ubud","убуд"]},
+ uluwatu:{name:"Улувату", title:"Buba Tea Улувату — схема маркетинга", root:"Buba Tea Улувату — маркетинг", alias:["uluwatu","улувату"]},
+ diy:{name:"DIY Journals", title:"DIY Journals — схема маркетинга", root:"DIY Journals — маркетинг", alias:["diy journals","diy journal","diy"]}
 };
 var PROJECT_ORDER = ["canggu","ubud","uluwatu","diy"];
 function projectOf(s){
@@ -289,12 +291,14 @@ function projectOf(s){
 }
 function projectRows(D, proj){ return (D.map||[]).filter(function(r){ return projectOf(r.project) === proj; }); }
 var REFRESH_MS = 60000;
-var TIME_ZONE = "Asia/Makassar", TIME_ZONE_NAME = "Bali time";
+var TIME_ZONE = "Asia/Makassar", TIME_ZONE_NAME = "Bali time", TIME_ZONE_NAME_RU = "по Бали";
 
 /* ---------- pure logic (also run in node for testing) ---------- */
 var STATUS_ORDER = ["g","y","r","w"];
 var STATUS_EMO = {g:"🟢", y:"🟡", r:"🔴", w:"⚪"};
-var STATUS_WORDS = {g:["working","done","ok"], y:["in progress","weak","waiting","paused"], r:["stuck","not started","stopped","unknown","blocked"], w:["planned","idea"]};
+/* Alisa's map is in Russian since 16.12; English status words still work */
+var STATUS_WORDS = {g:["working","done","ok","работает","готово","сделано"], y:["in progress","weak","waiting","paused","в процессе","в работе","слабо","ждём","ждем","пауза","на паузе"],
+ r:["stuck","not started","stopped","unknown","blocked","застряло","не начато","остановлено","неизвестно","заблокировано"], w:["planned","idea","в планах","запланировано","план","идея"]};
 var PALETTE = ["#2b7bd6","#16a085","#8e44ad","#d35400","#607d8b","#c0392b","#2c3e50","#7f8c8d"];
 var METRICS_COLOR = "#1f8a4c", FOCUS_COLOR = "#e4572e", WEEK_COLOR = "#6c757d";
 
@@ -366,17 +370,18 @@ function emptyCounts(){ return {g:0,y:0,r:0,w:0}; }
 function progressOf(c){ var t=c.g+c.y+c.r+c.w; return t ? (c.g + 0.5*c.y)/t : 0; }
 function numOf(s){
  s = String(s||"");
- if (/unknown|to fill|^\s*\?\s*$/i.test(s) && !/\d/.test(s.replace(/unknown.*$/i,""))) return null;
+ if (/unknown|to fill|неизвестно|заполнить|нет данных|^\s*\?\s*$/i.test(s) && !/\d/.test(s.replace(/(unknown|неизвестно|заполнить|нет данных).*$/i,""))) return null;
  var m = s.replace(/(\d),(?=\d{3}(?!\d))/g,"$1").match(/-?\d+(?:\.\d+)?/);
  return m ? parseFloat(m[0]) : null;
 }
-var MONTHS = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+var MONTHS = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11,
+ "янв":0,"фев":1,"мар":2,"апр":3,"май":4,"мая":4,"июн":5,"июл":6,"авг":7,"сен":8,"окт":9,"ноя":10,"дек":11};
 function weekStart(label, now){
  label = String(label||""); now = now || new Date();
  var d = null, mo = null, m;
  if ((m = label.match(/(\d{1,2})\.(\d{1,2})/))){ d = +m[1]; mo = +m[2]-1; }
  else {
-  var dm = label.match(/\d{1,2}/), mm = label.toLowerCase().match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/);
+  var dm = label.match(/\d{1,2}/), mm = label.toLowerCase().match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|янв|фев|мар|апр|май|мая|июн|июл|авг|сен|окт|ноя|дек)/);
   if (dm && mm){ d = +dm[0]; mo = MONTHS[mm[1]]; }
  }
  if (d == null) return null;
@@ -384,7 +389,7 @@ function weekStart(label, now){
  if (t.getTime() - now.getTime() > 45*864e5) t = new Date(now.getFullYear()-1, mo, d);
  return t.getTime();
 }
-function isInverse(metric){ return /lower is better/i.test(metric||""); }
+function isInverse(metric){ return /lower is better|чем меньше|меньше\s*[—–-]\s*лучше/i.test(metric||""); }
 function weekPct(row){
  var g = numOf(row.goal), r = numOf(row.result);
  if (g == null || r == null) return null;
@@ -392,8 +397,9 @@ function weekPct(row){
  return g > 0 ? r / g : null;
 }
 function pctColor(p){ return p == null ? "#c8cdd3" : p >= 1 ? "#3fae5a" : p >= 0.5 ? "#e5b72b" : "#d9534f"; }
-function shortVal(s){ return numOf(s) == null ? "?" : String(s).replace(/^about\s+/i,"≈"); }
-function metricName(row){ return String(row.metric||"").replace(/\s*\((goal|lower)[^)]*\)\s*/ig," ").trim() || "Result"; }
+function shortVal(s){ return numOf(s) == null ? "?" : String(s).replace(/^(about|около|примерно)\s+/i,"≈"); }
+function metricName(row){ return String(row.metric||"").replace(/\s*\((goal|lower|цель|чем меньше|меньше)[^)]*\)\s*/ig," ").trim() || "Результат"; }
+function ruPlural(n, one, few, many){ var a = Math.abs(n) % 100, b = a % 10; return (a > 10 && a < 20) ? many : b === 1 ? one : (b >= 2 && b <= 4) ? few : many; }
 
 /* weekly rows grouped: channelKey -> {metric -> rows newest first}, plus week list newest first */
 function groupWeekly(weekly, now){
@@ -424,8 +430,8 @@ function latestByMetric(g){ // [{metric, cur, prev}]
 function weeksOf(g){ // [{week, rows:[]}] newest first
  var order = [], by = {};
  g.rows.forEach(function(x){
-  var k = norm(x.r.week) || "(no week)";
-  if (!by[k]){ by[k] = {week:x.r.week || "(no week)", rows:[]}; order.push(by[k]); }
+  var k = norm(x.r.week) || "(без недели)";
+  if (!by[k]){ by[k] = {week:x.r.week || "(без недели)", rows:[]}; order.push(by[k]); }
   by[k].rows.push(x.r);
  });
  return order;
@@ -442,7 +448,7 @@ function buildTree(D, now, proj){
   var g = W[norm(n.text)]; if (!g) return;
   g.used = true;
   n.weekly = latestByMetric(g);
-  var bw = mk({kind:"byweek", text:"📅 By week", depth:n.depth+1, color:WEEK_COLOR, key:n.key.slice(kp.length)+"/byweek"});
+  var bw = mk({kind:"byweek", text:"📅 По неделям", depth:n.depth+1, color:WEEK_COLOR, key:n.key.slice(kp.length)+"/byweek"});
   weeksOf(g).forEach(function(w){
    bw.children.push(mk({kind:"week", text:w.week, rows:w.rows, depth:n.depth+2, color:WEEK_COLOR, key:bw.key.slice(kp.length)+"/"+norm(w.week)}));
   });
@@ -453,7 +459,7 @@ function buildTree(D, now, proj){
  var bIndex = {}, bOrder = [];
  projectRows(D, proj).forEach(function(r){
   var idx = D.map.indexOf(r);
-  var bname = r.branch || "Other", bk = norm(bname);
+  var bname = r.branch || "Другое", bk = norm(bname);
   var b = bIndex[bk];
   if (!b){
    b = bIndex[bk] = mk({kind:"br", text:bname, depth:1, color:PALETTE[bOrder.length % PALETTE.length], counts:emptyCounts(), subs:{}, key:"b:"+bk});
@@ -467,8 +473,8 @@ function buildTree(D, now, proj){
    parent = s; chain.push(s);
   });
   var k = statusKey(r.status);
-  var src = mk({kind:"src", text:r.item || "(no name)", depth:parent.depth+1, color:b.color, st:k, stWord:statusWord(r.status), row:idx, key:parent.key.slice(kp.length)+"/i:"+norm(r.item)+":"+idx});
-  [["Now",r.now],["Weak spot",r.weak],["Next",r.next],["Owner",r.owner],["Due",r.due]].forEach(function(p){
+  var src = mk({kind:"src", text:r.item || "(без названия)", depth:parent.depth+1, color:b.color, st:k, stWord:statusWord(r.status), row:idx, key:parent.key.slice(kp.length)+"/i:"+norm(r.item)+":"+idx});
+  [["Сейчас",r.now],["Слабое место",r.weak],["Следующий шаг",r.next],["Ответственный",r.owner],["Срок",r.due]].forEach(function(p){
    if (p[1]) src.children.push(mk({kind:"det", label:p[0], text:p[1], depth:src.depth+1, color:b.color, key:src.key.slice(kp.length)+"/"+norm(p[0])}));
   });
   parent.children.push(src);
@@ -483,7 +489,7 @@ function buildTree(D, now, proj){
  var mainNums = {}; (D.metrics||[]).forEach(function(m){ mainNums[norm(m.name)] = 1; });
  var orphan = proj === "canggu" ? Object.keys(W).filter(function(k){ return !W[k].used && !mainNums[k]; }) : [];
  if (orphan.length){
-  var ob = mk({kind:"br", text:"📅 Weekly numbers (no match on the map)", depth:1, color:WEEK_COLOR, counts:emptyCounts(), key:"b:orphanweekly"});
+  var ob = mk({kind:"br", text:"📅 Недельные числа (нет на схеме)", depth:1, color:WEEK_COLOR, counts:emptyCounts(), key:"b:orphanweekly"});
   orphan.forEach(function(k){
    var on = mk({kind:"sub", text:W[k].name, depth:2, color:WEEK_COLOR, counts:emptyCounts(), key:"b:orphanweekly/"+k});
    attachWeekly(on); ob.children.push(on);
@@ -508,7 +514,7 @@ function buildTree(D, now, proj){
 }
 function defaultOpen(n){
  if (n.depth===0) return true;
- if (n.depth===1) return !/other sources|no match/i.test(n.text);
+ if (n.depth===1) return !/other sources|no match|нет на схеме/i.test(n.text);
  return false;
 }
 
@@ -606,10 +612,10 @@ function weeklyHTML(n){
  if (!n.weekly) return "";
  return n.weekly.map(function(x){
   var c = x.cur, p = weekPct(c), g = numOf(c.goal);
-  var t = 'Week ' + esc(c.week) + ' · ' + esc(x.metric) + ': <b>' + esc(shortVal(c.result)) + '</b>' +
-   (g != null ? ' / goal ' + esc(c.goal) : '') +
+  var t = 'Неделя ' + esc(c.week) + ' · ' + esc(x.metric) + ': <b>' + esc(shortVal(c.result)) + '</b>' +
+   (g != null ? ' / цель ' + esc(c.goal) : '') +
    (p != null ? ' (' + Math.round(p*100) + '%)' : '') +
-   (x.prev ? ' · last week ' + esc(shortVal(x.prev.result)) : '');
+   (x.prev ? ' · прошлая неделя ' + esc(shortVal(x.prev.result)) : '');
   return '<div class="wm"><span class="wl">' + t + '</span>' + barHTML(p) + '</div>';
  }).join("");
 }
@@ -621,19 +627,19 @@ function nodeHTML(n){
    return '<div class="t"><span class="num">'+esc(n.num)+'</span>'+esc(n.text)+'</div>'+
     '<div class="cnt">'+countsText(c, true)+'</div>'+
     '<div class="pb"><i style="width:'+p+'%"></i></div>'+
-    '<div class="pl">progress '+p+'% · '+tot+(tot===1?' item':' items')+'</div>'+weeklyHTML(n);
+    '<div class="pl">прогресс '+p+'% · '+tot+' '+ruPlural(tot,'пункт','пункта','пунктов')+'</div>'+weeklyHTML(n);
   case "met":
-   return '<div class="t"><span class="num">'+esc(n.num)+'</span>'+esc(n.text)+'</div><div class="pl">'+n.children.length+' main numbers, weekly</div>';
+   return '<div class="t"><span class="num">'+esc(n.num)+'</span>'+esc(n.text)+'</div><div class="pl">'+n.children.length+' '+ruPlural(n.children.length,'главное число','главных числа','главных чисел')+', по неделям</div>';
   case "focus": return '<div class="t">'+esc(n.text)+'</div>';
   case "sub": return esc(n.text)+'<span class="mini">'+countsText(n.counts, false)+'</span>'+weeklyHTML(n);
   case "src": case "metric":
    return STATUS_EMO[n.st]+' '+esc(n.text)+(n.stWord ? ' <span class="sw">· '+esc(n.stWord)+'</span>' : '')+weeklyHTML(n);
   case "det": return '<b>'+esc(n.label)+':</b> '+esc(n.text);
-  case "byweek": return esc(n.text)+' <span class="sw">· '+n.children.length+(n.children.length===1?' week':' weeks')+'</span>';
+  case "byweek": return esc(n.text)+' <span class="sw">· '+n.children.length+' '+ruPlural(n.children.length,'неделя','недели','недель')+'</span>';
   case "week":
    return '<span class="wkh">'+esc(n.text)+'</span>' + n.rows.map(function(r){
     var p = weekPct(r), g = numOf(r.goal);
-    return '<span class="ln">'+esc(metricName(r))+': <b>'+esc(r.result||"?")+'</b>'+(g!=null?' / goal '+esc(r.goal):'')+(p!=null?' ('+Math.round(p*100)+'%)':'')+'</span>'+
+    return '<span class="ln">'+esc(metricName(r))+': <b>'+esc(r.result||"?")+'</b>'+(g!=null?' / цель '+esc(r.goal):'')+(p!=null?' ('+Math.round(p*100)+'%)':'')+'</span>'+
       barHTML(p) + (r.done ? '<span class="dn">'+esc(r.done)+(r.owner?' — '+esc(r.owner):'')+'</span>' : '');
    }).join("");
   default: return esc(n.text);
@@ -650,9 +656,11 @@ function estimateSize(n){
  var maxChars = Math.floor(292/cw), lines = Math.max(1, Math.ceil(plain.length/maxChars)) + (n.weekly ? n.weekly.length : 0);
  return {w: Math.min(300, plain.length*cw+10), h: lines*lh+7};
 }
-/* ---------- Alisa: 3 metrics at the very top of her tab (sheet tab "Alisa metrics", Russian labels) ----------
-   One row per metric per week: Metric | Week (Mon DD.MM.YYYY) | Period | Result | Comment | Owner. Newest first; any order works. */
-var AM = {tab:"Alisa metrics", gid:5103};
+/* ---------- Alisa: 3 metrics at the very top of her tab (sheet tab "Alisa metrics", Russian) ----------
+   One row per metric per week: Metric | Week (Mon DD.MM.YYYY) | Period | Result | Comment | Owner (+ optional Quota). Any row order works.
+   Drawn like Hilda's weekly numbers (16.12): one chart per metric, a bar per week, tap a bar = that week's comment.
+   No quota: a bar is green when the week is better than the week before (orders / reach up; budget down), red when worse. */
+var AM = {tab:"Alisa metrics", gid:5103, weeks:6};
 var AM_MON = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
 function amKind(name){
  var n = String(name||"").toLowerCase();
@@ -663,10 +671,14 @@ function amWeek(mon){
  var a = dayParts(mon), b = dayParts(mon+6);
  return a.m===b.m ? a.d+"–"+b.d+" "+AM_MON[b.m-1] : a.d+" "+AM_MON[a.m-1]+" – "+b.d+" "+AM_MON[b.m-1];
 }
-function amFmt(n){ return n == null ? "—" : String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+function amFmt(n){ return n == null ? "—" : String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
 function amVal(kind, w){
  if (!w || w.num == null) return "нет данных";
- return (w.approx ? "≈ " : "") + (kind === "budget" ? "Rp " : "") + amFmt(w.num);
+ return (w.approx ? "≈ " : "") + (kind === "budget" ? "Rp " : "") + amFmt(w.num);
+}
+function amShort(w){ // short number on a bar: 356, 47 тыс, 1,2 млн
+ var v = w.num, a = Math.abs(v), t = a >= 1e6 ? (v/1e6).toFixed(1).replace(".", ",").replace(/,0$/, "")+" млн" : a >= 1e4 ? Math.round(v/1000)+" тыс" : amFmt(v);
+ return (w.approx ? "≈" : "") + t;
 }
 function amPct(cur, prev){
  if (cur == null || prev == null || prev === 0) return null;
@@ -677,64 +689,102 @@ function amChange(kind, p){ // html, colour: budget up = red (less spend is bett
  var a = Math.abs(p)*100, txt = (a >= 10 ? a.toFixed(0) : a.toFixed(1)).replace(".", ",");
  if (a < 0.05) return '<span class="ameq">= 0 %</span>';
  var good = kind === "budget" ? p < 0 : p > 0;
- return '<span class="'+(good ? "amup" : "amdn")+'">'+(p > 0 ? "▲ +" : "▼ −")+txt+' %</span>';
+ return '<span class="'+(good ? "amup" : "amdn")+'">'+(p > 0 ? "▲ +" : "▼ −")+txt+' %</span>';
+}
+/* colour of one week's bar: "good" | "bad" | "same" | "none" (grey: no number, nothing to compare, or the week is still running and can change) */
+function amVerdict(kind, w){
+ if (!w || w.num == null) return "none";
+ var q = numOf(w.quota), low = kind === "budget";
+ if (q != null){
+  if (low) return w.num > q ? "bad" : w.running ? "none" : "good";
+  return w.num >= q ? "good" : w.running ? "none" : "bad";
+ }
+ var p = w.prev ? w.prev.num : null; if (p == null) return "none";
+ if (w.num === p) return w.running ? "none" : "same";
+ var up = w.num > p;
+ if (w.running && !up) return "none"; // a running week only grows: a lower number is not final yet
+ return (low ? !up : up) ? "good" : "bad";
 }
 function alisaMetrics(tab, today){
  if (!tab) return null;
  var H = tab.header;
- var ci = {metric:colIndex(H,["Metric","Метрика"]), week:colIndex(H,["Week (Mon DD.MM.YYYY)","Week","Неделя"]), value:colIndex(H,["Result","Value","Результат"]),
-  comment:colIndex(H,["Comment","Комментарий"]), owner:colIndex(H,["Owner","Кто"])};
+ var ci = {metric:colIndex(H,["Metric","Метрика"]), week:colIndex(H,["Week (Mon DD.MM.YYYY)","Week","Неделя (пн ДД.ММ.ГГГГ)","Неделя"]), value:colIndex(H,["Result","Value","Результат","Число"]),
+  comment:colIndex(H,["Comment","Комментарий"]), owner:colIndex(H,["Owner","Кто"]), quota:colIndex(H,["Quota","Квота"])};
  var cell = function(r, k){ return ci[k] >= 0 && r[ci[k]] != null ? String(r[ci[k]]).trim() : ""; };
  var order = [], by = {};
  tab.rows.forEach(function(r, i){
   var n = cell(r,"metric"), d = parseDay(cell(r,"week"), today); if (!n || d == null) return;
   var k = norm(n); if (!by[k]){ by[k] = {name:n, kind:amKind(n), rows:{}}; order.push(by[k]); }
   var v = cell(r,"value"), mon = mondayOf(d);
-  by[k].rows[mon] = {day:mon, label:amWeek(mon), value:v, num: /^\s*(to fill|unknown|заполнить|нет данных|\?)/i.test(v) ? null : numOf(v), approx:/^\s*(≈|~|about|около|примерно)/i.test(v), comment:cell(r,"comment"), owner:cell(r,"owner"), row:i+2,
-   running: today != null && mon <= today && today < mon+7};
+  by[k].rows[mon] = {day:mon, label:amWeek(mon), value:v, num: /^\s*(to fill|unknown|заполнить|нет данных|неизвестно|\?)/i.test(v) ? null : numOf(v), approx:/^\s*(≈|~|about|около|примерно)/i.test(v),
+   quota:cell(r,"quota"), comment:cell(r,"comment"), owner:cell(r,"owner"), row:i+2, running: today != null && mon <= today && today < mon+7};
  });
+ var curMon = today != null ? mondayOf(today) : null;
  return {metrics: order.map(function(m){
-  var weeks = Object.keys(m.rows).map(Number).sort(function(a, b){ return b - a; }).map(function(k){ return m.rows[k]; }); // newest first
-  weeks.forEach(function(w, i){ var p = weeks[i+1]; w.prev = p && p.day === w.day-7 ? p : null; w.pct = amPct(w.num, w.prev ? w.prev.num : null); });
+  var keys = Object.keys(m.rows).map(Number).sort(function(a, b){ return b - a; });
+  var weeks = keys.map(function(k){ return m.rows[k]; }); // newest first (only weeks that have a row)
+  weeks.forEach(function(w, i){ var p = weeks[i+1]; w.prev = p && p.day === w.day-7 ? p : null; w.pct = amPct(w.num, w.prev ? w.prev.num : null); w.vd = amVerdict(m.kind, w); });
   var cur = weeks.filter(function(w){ return w.num != null; })[0] || null;
-  return {name:m.name, kind:m.kind, label:AM_LABEL[m.kind] || m.name, weeks:weeks, cur:cur};
+  // chart: every week from the oldest row to this week (a week with no row = empty bar), oldest left, at most AM.weeks
+  var chart = [];
+  if (keys.length){
+   var last = Math.max(keys[0], curMon != null ? curMon : keys[0]), first = Math.max(keys[keys.length-1], last - 7*(AM.weeks-1));
+   for (var d = first; d <= last; d += 7) chart.push(m.rows[d] || {day:d, label:amWeek(d), value:"", num:null, quota:"", comment:"", owner:"", row:null, prev:null, pct:null, vd:"none", missing:true,
+    running: today != null && d <= today && today < d+7});
+  }
+  return {name:m.name, kind:m.kind, label:AM_LABEL[m.kind] || m.name, weeks:weeks, chart:chart, cur:cur, quota: weeks.some(function(w){ return numOf(w.quota) != null; })};
  })};
 }
-function amCardsHTML(A){
- if (A === undefined) return "";
- if (!A) return '<div class="amc"><div class="amn">Метрики</div><div class="amw">Не удалось прочитать вкладку «'+esc(AM.tab)+'»</div></div>';
- if (!A.metrics.length) return "";
- return A.metrics.slice(0, 3).map(function(m, i){
-  var w = m.cur, prev = w && w.prev, ch = w ? amChange(m.kind, w.pct) : "";
-  var d = !w ? "пока нет чисел" : ch ? ch+' <span class="sw">к '+esc(prev.label)+'</span>' : '<span class="sw">прошлая неделя: нет данных</span>';
-  return '<div class="amc" data-am="'+i+'" role="button" tabindex="0" title="'+esc(m.label)+': по неделям">'+
-   '<div class="amn">'+esc(m.label)+'</div>'+
-   '<div class="amv">'+esc(amVal(m.kind, w))+'</div>'+
-   '<div class="amw">'+(w ? esc(w.label)+(w.running ? ' · неделя идёт' : '') : '')+'</div>'+
-   '<div class="amd">'+d+'</div>'+
-   '<div class="amm">по неделям ›</div></div>';
- }).join("");
+var AM_T = {period:"Неделя ", of:" при квоте ", none:"нет числа", run:"идёт", empty:"Пока нет чисел", aria:" по неделям"};
+function amChartSVG(m, i){
+ return chartSVG({name:m.label, weeks:m.chart}, 100+i, {t:AM_T, w:360, h:160,
+  verdict:function(w){ return w.vd || "none"; },
+  label:function(w){ var s = amShort(w); if (m.chart.length <= 5 && w.prev && w.prev.num != null && w.num !== w.prev.num) s += w.num > w.prev.num ? " ▲" : " ▼"; return s; },
+  tipVal:function(w){ return amVal(m.kind, w); }});
 }
-function amPopHTML(A, i){
- var m = A && A.metrics[i]; if (!m) return "";
- var sheet = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+AM.gid;
- var chartM = {name:m.label, weeks:m.weeks.slice().reverse().map(function(w){ return {day:w.day, label:w.label, value: w.num == null ? "" : String(w.num), quota:"", comment:w.comment, running:w.running}; })};
- var chart = m.weeks.length ? chartSVG(chartM, 100+i).replace(/>in progress</g, ">идёт<").replace(/Period /g, "Неделя ").replace(/no value/g, "нет данных").replace(/Add the first value/g, "Пока нет чисел") : "";
- var list = m.weeks.map(function(w){
-  return '<div class="amr"><div class="amrh"><b>'+esc(w.label)+'</b><span class="amrv">'+(w.num == null ? '<span class="sw">'+esc(w.value || "нет данных")+'</span>' : esc(amVal(m.kind, w)))+'</span>'+
-   (w.running ? '<span class="sw">неделя идёт</span>' : '')+amChange(m.kind, w.pct)+(w.owner ? '<span class="sw">· '+esc(w.owner)+'</span>' : '')+'</div>'+
-   (w.comment ? '<div class="pct">'+esc(w.comment)+'</div>' : '')+'</div>';
- }).join("");
- return '<div class="pbg" data-amx="1"></div><div class="pop amp" role="dialog" aria-label="'+esc(m.label)+'">'+
+function amLastLine(m){
+ for (var i = m.chart.length-1; i >= 0; i--){ var w = m.chart[i]; if (w.running || w.num == null) continue;
+  var ch = amChange(m.kind, w.pct);
+  return 'Последняя полная неделя ('+esc(w.label)+'): <b>'+esc(amVal(m.kind, w))+'</b>'+(ch ? ' '+ch+' <span class="sw">к неделе раньше</span>' : '');
+ }
+ return 'Полных недель с числом пока нет. Нажмите на неделю, чтобы открыть её.';
+}
+function amChartsHTML(A, hide){
+ if (A === undefined) return "";
+ var head = function(extra){ return '<div class="amh"><b>📊 Главные метрики</b><span class="sw">по неделям (пн–вс)</span>'+(extra||"")+'</div>'; };
+ if (!A) return head() + '<div class="empty">Не удалось прочитать вкладку «'+esc(AM.tab)+'». Попробуем снова через минуту.</div>';
+ if (!A.metrics.length) return head() + '<div class="empty">Добавьте первую строку во вкладку «'+esc(AM.tab)+'».</div>';
+ var ms = A.metrics.slice(0, 3);
+ if (hide) return head('<span class="sw">'+ms.map(function(m){ return esc(m.label)+': '+esc(amVal(m.kind, m.cur)); }).join(' · ')+'</span><button type="button" class="lnk" data-amt="1">Показать графики</button>');
+ var anyQ = ms.some(function(m){ return m.quota; });
+ return head('<button type="button" class="lnk" data-amt="1">Скрыть графики</button>') +
+  '<div class="lg"><span><i style="background:'+C_GOOD+'"></i>лучше, чем неделей раньше</span><span><i style="background:'+C_BAD+'"></i>хуже</span><span><i style="background:'+C_NONE+'"></i>не с чем сравнить</span>'+
+  (anyQ ? '<span><i class="dash"></i>квота</span>' : '')+'<span><i class="strp"></i>неделя идёт</span><span><i class="dot"></i>есть комментарий</span><span class="sw">Нажмите на неделю: из чего сложилось число</span></div>'+
+  '<div class="amg">' + ms.map(function(m, i){
+   var q = m.quota ? 'есть квота' : 'без квоты';
+   return '<div class="cc"><div class="cn">'+esc(m.label)+'</div><div class="cs">'+(m.kind === "budget" ? 'в рупиях · '+q+' · меньше — лучше' : q+' · больше — лучше')+'</div>'+
+    amChartSVG(m, i)+'<div class="cl">'+amLastLine(m)+'</div></div>';
+  }).join("") + '</div>';
+}
+function amPopHTML(A, pop){
+ var m = A && pop && A.metrics[pop.m], w = m && m.chart[pop.w]; if (!w) return "";
+ var sheet = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+AM.gid+(w.row ? '&range=A'+w.row+':F'+w.row : '');
+ var ch = amChange(m.kind, w.pct), q = numOf(w.quota);
+ var val = w.num != null ? '<b>'+esc(amVal(m.kind, w))+'</b>'+(ch ? ' '+ch+' <span class="sw">к '+esc(w.prev.label)+'</span>' : w.prev ? '' : ' <span class="sw">(неделей раньше числа нет)</span>') :
+  '<span class="sw">'+esc(w.missing ? 'нет строки в таблице' : (w.value || 'нет данных'))+'</span>';
+ return '<div class="pbg" data-amx="1"></div><div class="pop" role="dialog" aria-label="Неделя '+dm(w.day)+' – '+dm(w.day+6)+'">'+
   '<button type="button" class="px" data-amx="1" aria-label="Закрыть">×</button>'+
-  '<div class="pt">'+esc(m.label)+'</div><div class="pm">По неделям (пн–вс), новые сверху. Комментарий — из чего сложилось число'+(m.kind === "budget" ? ' и на что потрачены деньги' : '')+'.</div>'+
-  chart + (list || '<div class="empty">Пока нет недель.</div>')+
+  '<div class="pt">Неделя '+dm(w.day)+' – '+dm(w.day+6)+'</div><div class="pm">'+esc(m.label)+' · '+esc(w.label)+(w.running ? ' · неделя ещё идёт' : '')+'</div>'+
+  '<div class="pr"><span>Число</span>'+val+'</div>'+
+  (q != null ? '<div class="pr"><span>Квота</span><b>'+esc(amFmt(q))+'</b></div>' : '')+
+  '<div class="pr pcm"><span>'+(m.kind === "budget" ? 'Из чего сложилось и на что потрачены деньги' : 'Из чего сложилось число')+'</span>'+(w.comment ? '<div class="pct">'+esc(w.comment)+'</div>' : '<span class="sw">комментария нет</span>')+'</div>'+
+  (w.owner ? '<div class="pr"><span>Кто заполняет</span>'+esc(w.owner)+'</div>' : '')+
   '<div class="pb2"><a class="sm" href="'+esc(sheet)+'" target="_blank" rel="noopener">Открыть в таблице ↗</a><button type="button" class="lnk" data-amx="1">Закрыть</button></div></div>';
 }
 
 /* ---------- people tabs (Alisa = the map above; Hilda = week planner + weekly numbers, in English) ---------- */
 var PEOPLE = {
- alisa:{name:"Alisa", kind:"map"},
+ alisa:{name:"Alisa", kind:"map"}, // her tab button and the whole map tab are in Russian (16.12)
  hilda:{name:"Hilda", kind:"tasks", title:"Hilda — week plan and weekly numbers", tasksTab:"Hilda tasks", tasksGid:5100, metricsTab:"Hilda metrics", metricsGid:5101, nopostTab:"Visited, no post", nopostGid:5102},
  artem:{name:"Artem", kind:"todo", title:"Artem — marketing"}
 };
@@ -1047,40 +1097,43 @@ function verdict(w){ // "met" | "missed" | "running" | "none"
  if (v >= q) return "met";
  return w.running ? "running" : "missed";
 }
-function chartSVG(m, mi){
+/* opt (Alisa's Russian charts): t = texts, w/h = size, verdict(w) = "met"|"missed"|"good"|"bad"|"same"|"running"|"none", label(w) = text on the bar, tipVal(w) */
+var CHART_EN = {period:"Period ", of:" of ", none:"no value", run:"in progress", empty:"Add the first value", aria:" by week"};
+function chartSVG(m, mi, opt){
+ opt = opt || {}; var T = opt.t || CHART_EN;
  var weeks = m.weeks; // oldest left, newest right
  var vals = weeks.map(function(w){ return numOf(w.value); });
  var has = vals.some(function(v){ return v != null; });
- var W = 320, H = 170, top = 26, bot = 24, left = 6, right = 6, ph = H - top - bot;
+ var W = opt.w || 320, H = opt.h || 170, top = 26, bot = 24, left = 6, right = 6, ph = H - top - bot;
  var max = 1; weeks.forEach(function(w, i){ var q = numOf(w.quota); if (q != null && q > max) max = q; if (vals[i] != null && vals[i] > max) max = vals[i]; }); max *= 1.12;
  var y = function(v){ return top + ph - (v/max)*ph; };
  var n = Math.max(weeks.length, 1), slot = (W-left-right)/n, bw = Math.min(28, slot*0.58), base = top+ph;
- var o = '<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(m.name)+' by week">'+
+ var o = '<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(m.name)+T.aria+'">'+
   '<defs><pattern id="st'+mi+'" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="3" height="6" fill="currentColor"/></pattern></defs>'+
   '<line x1="'+left+'" x2="'+(W-right)+'" y1="'+base+'" y2="'+base+'" stroke="#d0d7de" stroke-width="1"/>';
  weeks.forEach(function(w, i){ var q = numOf(w.quota); if (q == null) return; var x0 = left+slot*i, yy = y(q).toFixed(1);
   o += '<line x1="'+x0.toFixed(1)+'" x2="'+(x0+slot).toFixed(1)+'" y1="'+yy+'" y2="'+yy+'" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5 4"/>'; });
  weeks.forEach(function(w, i){
-  var v = vals[i], cx = left + slot*i + slot/2, x = cx - bw/2, vd = verdict(w), q = numOf(w.quota), labelY;
-  var tip = 'Period '+dm(w.day)+' – '+dm(w.day+6)+': '+(v == null ? 'no value' : v+(q != null ? ' of '+q : ''))+(w.comment ? '\n💬 '+w.comment : '');
+  var v = vals[i], cx = left + slot*i + slot/2, x = cx - bw/2, vd = opt.verdict ? opt.verdict(w) : verdict(w), q = numOf(w.quota), labelY;
+  var tip = T.period+dm(w.day)+' – '+dm(w.day+6)+': '+(v == null ? T.none : (opt.tipVal ? opt.tipVal(w) : v)+(q != null ? T.of+q : ''))+(w.comment ? '\n💬 '+w.comment : '');
   o += '<g class="bk" data-b="'+mi+':'+i+'"><title>'+esc(tip)+'</title><rect x="'+(left+slot*i).toFixed(1)+'" y="0" width="'+slot.toFixed(1)+'" height="'+H+'" fill="transparent"/>';
   if (v == null){
    var hh = ph*0.3; labelY = base-hh-5;
    o += '<rect x="'+x.toFixed(1)+'" y="'+(base-hh).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="4" fill="none" stroke="#c4cbd3" stroke-dasharray="3 3"/>'+
     (has ? '<text x="'+cx.toFixed(1)+'" y="'+labelY.toFixed(1)+'" class="cv cm">—</text>' : '');
   } else {
-   var col = vd === "met" ? C_GOOD : vd === "missed" ? C_BAD : C_NONE;
+   var col = vd === "met" || vd === "good" ? C_GOOD : vd === "missed" || vd === "bad" ? C_BAD : C_NONE;
    var hgt = Math.max(2, base - y(v)), yy = base - hgt, r = Math.min(4, bw/2, hgt); labelY = yy-5;
    var d = 'M'+x.toFixed(1)+' '+base+' V'+(yy+r).toFixed(1)+' Q'+x.toFixed(1)+' '+yy.toFixed(1)+' '+(x+r).toFixed(1)+' '+yy.toFixed(1)+' H'+(x+bw-r).toFixed(1)+' Q'+(x+bw).toFixed(1)+' '+yy.toFixed(1)+' '+(x+bw).toFixed(1)+' '+(yy+r).toFixed(1)+' V'+base+' Z';
    o += (w.running ? '<path d="'+d+'" fill="url(#st'+mi+')" style="color:'+col+'" opacity="0.6" stroke="'+col+'" stroke-width="1.2"/>' : '<path d="'+d+'" fill="'+col+'"/>')+
-    '<text x="'+cx.toFixed(1)+'" y="'+labelY.toFixed(1)+'" class="cv">'+esc(String(v))+(vd==="met"?' ✓':vd==="missed"?' ✗':'')+'</text>';
+    '<text x="'+cx.toFixed(1)+'" y="'+labelY.toFixed(1)+'" class="cv">'+(opt.label ? esc(opt.label(w)) : esc(String(v))+(vd==="met"?' ✓':vd==="missed"?' ✗':''))+'</text>';
   }
   if (w.comment) o += '<circle class="cmt" cx="'+cx.toFixed(1)+'" cy="'+(Math.min(labelY, base-10)-17).toFixed(1)+'" r="4" fill="'+C_NOTE+'" stroke="#fff" stroke-width="1.5"/>';
   o += '<text x="'+cx.toFixed(1)+'" y="'+(H-11)+'" class="cx'+(w.running?' cr':'')+'">'+dm(w.day)+'</text>';
-  if (w.running) o += '<text x="'+cx.toFixed(1)+'" y="'+(H-1)+'" class="cx cr">in progress</text>';
+  if (w.running) o += '<text x="'+cx.toFixed(1)+'" y="'+(H-1)+'" class="cx cr">'+T.run+'</text>';
   o += '</g>';
  });
- if (!has) o += '<rect x="40" y="'+(top+ph/2-15)+'" width="'+(W-80)+'" height="26" rx="13" fill="#fff" stroke="#e3e6ea" pointer-events="none"/><text x="'+(W/2)+'" y="'+(top+ph/2+3)+'" class="ce" pointer-events="none">Add the first value</text>';
+ if (!has) o += '<rect x="40" y="'+(top+ph/2-15)+'" width="'+(W-80)+'" height="26" rx="13" fill="#fff" stroke="#e3e6ea" pointer-events="none"/><text x="'+(W/2)+'" y="'+(top+ph/2+3)+'" class="ce" pointer-events="none">'+T.empty+'</text>';
  return o + '</svg>';
 }
 function lastFullWeek(m){
@@ -1140,7 +1193,7 @@ function todoHTML(P){
 
 if (typeof module !== "undefined" && module.exports){
  module.exports = {PEOPLE:PEOPLE, personFromHash:personFromHash, parseDay:parseDay, ymdToDay:ymdToDay, mondayOf:mondayOf, weekLabelOf:weekLabelOf, dmy:dmy,
-  parsePlan:parsePlan, weekPlan:weekPlan, parseLinks:parseLinks, guessLinks:guessLinks, taskHTML:taskHTML, parseNopost:parseNopost, nopostHTML:nopostHTML, plannerHTML:plannerHTML, hildaMetrics:hildaMetrics, popupHTML:popupHTML, AM:AM, alisaMetrics:alisaMetrics, amCardsHTML:amCardsHTML, amPopHTML:amPopHTML, amWeek:amWeek, verdict:verdict, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML,
+  parsePlan:parsePlan, weekPlan:weekPlan, parseLinks:parseLinks, guessLinks:guessLinks, taskHTML:taskHTML, parseNopost:parseNopost, nopostHTML:nopostHTML, plannerHTML:plannerHTML, hildaMetrics:hildaMetrics, popupHTML:popupHTML, AM:AM, alisaMetrics:alisaMetrics, amChartsHTML:amChartsHTML, amPopHTML:amPopHTML, amWeek:amWeek, amVerdict:amVerdict, chartSVG:chartSVG, STATUS_WORDS:STATUS_WORDS, isInverse:isInverse, metricName:metricName, ruPlural:ruPlural, verdict:verdict, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML,
   parseGviz:parseGviz, tablesToData:tablesToData, buildTree:buildTree, layout:layout, linkPaths:linkPaths, setInitial:setInitial,
   saveState:saveState, setAll:setAll, setProblems:setProblems, estimateSize:estimateSize, nodeHTML:nodeHTML, nodeClass:nodeClass, progressOf:progressOf,
   visibleKids:visibleKids, shownKids:shownKids, statusKey:statusKey, weekStart:weekStart, weekPct:weekPct, numOf:numOf, TABS:TABS, SHEET_ID:SHEET_ID};
@@ -1167,8 +1220,8 @@ if (typeof document !== "undefined") (function(){
   }).then(function(t){ return {raw:t, tab:parseGviz(t)}; })
   .catch(function(e){ if (required) throw e; return null; });
  }
- function timeNow(){
-  try { return new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit", timeZone:TIME_ZONE}) + " " + TIME_ZONE_NAME; }
+ function timeNow(ru){
+  try { return new Date().toLocaleTimeString(ru ? "ru-RU" : [], {hour:"2-digit", minute:"2-digit", timeZone:TIME_ZONE}) + " " + (ru ? TIME_ZONE_NAME_RU : TIME_ZONE_NAME); }
   catch(e){ return new Date().toLocaleTimeString(); }
  }
  function showErr(msg){ errEl.style.display = msg ? "block" : "none"; errEl.textContent = msg || ""; }
@@ -1216,13 +1269,14 @@ if (typeof document !== "undefined") (function(){
  if (projEl) projEl.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest("[data-proj]") : null; if (t) setProject(t.getAttribute("data-proj")); });
  drawProj();
 
- /* ----- Alisa's 3 top metrics (cards above the map; tap = weeks with comments) ----- */
- var amEl = document.getElementById("am"), amPopEl = document.getElementById("amPop"), amState = {raw:null, today:null, A:undefined, pop:null}, amLoading = false;
+ /* ----- Alisa's 3 top metrics (weekly charts above the map, like Hilda's; tap a bar = that week's comment) ----- */
+ var amEl = document.getElementById("am"), amPopEl = document.getElementById("amPop"), amState = {raw:null, today:null, A:undefined, pop:null, hide:false}, amLoading = false;
+ try { amState.hide = localStorage.getItem("bubaAMHide") === "1"; } catch(e){}
  function drawAM(){
   if (!amEl) return;
   var h0 = barH();
-  amEl.innerHTML = amCardsHTML(amState.A);
-  if (amPopEl) amPopEl.innerHTML = amState.pop != null ? amPopHTML(amState.A, amState.pop) : "";
+  amEl.innerHTML = amChartsHTML(amState.A, amState.hide);
+  if (amPopEl) amPopEl.innerHTML = amState.pop ? amPopHTML(amState.A, amState.pop) : "";
   if (cur === "alisa" && L && barH() !== h0) fit();
  }
  function loadAM(){
@@ -1234,12 +1288,13 @@ if (typeof document !== "undefined") (function(){
    drawAM();
   }).catch(function(){ if (!amState.A){ amState.A = null; drawAM(); } }).then(function(){ amLoading = false; });
  }
- function amOpen(i){ amState.pop = i; drawAM(); }
- function amClose(){ if (amState.pop == null) return; amState.pop = null; drawAM(); }
- if (amEl){
-  amEl.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest("[data-am]") : null; if (t) amOpen(+t.getAttribute("data-am")); });
-  amEl.addEventListener("keydown", function(e){ if (e.key !== "Enter" && e.key !== " ") return; var t = e.target && e.target.closest ? e.target.closest("[data-am]") : null; if (t){ if (e.preventDefault) e.preventDefault(); amOpen(+t.getAttribute("data-am")); } });
- }
+ function amOpen(m, w){ amState.pop = {m:m, w:w}; drawAM(); }
+ function amClose(){ if (!amState.pop) return; amState.pop = null; drawAM(); }
+ if (amEl) amEl.addEventListener("click", function(e){
+  var c = function(sel){ return e.target && e.target.closest ? e.target.closest(sel) : null; }, t;
+  if ((t = c("[data-amt]"))){ amState.hide = !amState.hide; try { localStorage.setItem("bubaAMHide", amState.hide ? "1" : "0"); } catch(er){} drawAM(); return; }
+  if ((t = c("[data-b]"))){ var a = t.getAttribute("data-b").split(":"); amOpen(+a[0]-100, +a[1]); }
+ });
  if (amPopEl) amPopEl.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest("[data-amx]") : null; if (t) amClose(); });
  document.addEventListener("keydown", function(e){ if (e.key === "Escape") amClose(); });
 
@@ -1250,23 +1305,23 @@ if (typeof document !== "undefined") (function(){
    if (cur !== "alisa") return; // switched to another person's tab meanwhile; reloads when Alisa's tab opens again
    var raw = res.map(function(x){ return x ? x.raw.replace(/"(sig|reqId)":"?[^,"}]*"?,?/g,"") : ""; }).join("\u0001");
    var missing = [TABS.metrics, TABS.weekly, TABS.focus].filter(function(_, i){ return !res[i+1]; });
-   updEl.textContent = "Last updated: " + timeNow();
-   showErr(missing.length ? "Could not read the tab(s): " + missing.join(", ") + ". The rest of the map is up to date." : "");
+   updEl.textContent = "Обновлено: " + timeNow(true);
+   showErr(missing.length ? "Не удалось прочитать вкладки: " + missing.join(", ") + ". Остальная схема актуальна." : "");
    if (raw === lastRaw) return;
    lastD = tablesToData({map:res[0].tab, metrics:res[1]&&res[1].tab, weekly:res[2]&&res[2].tab, focus:res[3]&&res[3].tab});
    lastRaw = raw;
    rebuildMap(false);
   }).catch(function(e){
    if (cur !== "alisa") return;
-   showErr("Can't read the sheet right now (" + (e && e.message ? e.message : "no connection") + "). " +
-    (T ? "Showing the last loaded version; it will try again in a minute." : "Check that the sheet is shared as 'anyone with the link can view'."));
-   if (!T && cur === "alisa") document.getElementById("loading").textContent = "The map could not be loaded yet.";
+   showErr("Сейчас не получается прочитать таблицу (" + (e && e.message ? String(e.message).replace(/^the Map tab could not be read$/, "не читается вкладка Map") : "нет связи") + "). " +
+    (T ? "Показываем последнюю загруженную версию; попробуем снова через минуту." : "Проверьте, что таблица открыта по ссылке для всех (просмотр)."));
+   if (!T && cur === "alisa") document.getElementById("loading").textContent = "Схему пока не удалось загрузить.";
   }).then(function(){ loading = false; });
  }
 
  /* ----- person tabs ----- */
  var cur = null, panel = document.getElementById("panel"), ttl = document.getElementById("ttl"), editA = document.getElementById("edit"), hintEl = document.getElementById("hint");
- var MAP_TITLE = ttl.textContent, MAP_DOC_TITLE = document.title, MAP_HINT = hintEl.textContent, MAP_EDIT = editA.href, MAP_EDIT_TEXT = editA.textContent;
+ var bRefEl = document.getElementById("bRef"), MAP_TITLE = ttl.textContent, MAP_DOC_TITLE = document.title, MAP_HINT = hintEl.textContent, MAP_EDIT = editA.href, MAP_EDIT_TEXT = editA.textContent;
  var hState = {raw:null, items:null, M:null, today:null, ui:{wk:null, pop:null, msg:"", adding:null, editing:null, err:""}, loading:false, typing:false};
  var ss = null; try { ss = window.sessionStorage || null; } catch(e){ ss = null; }
  function canWrite(){ return !!SAVE_URL; }
@@ -1294,7 +1349,7 @@ if (typeof document !== "undefined") (function(){
    var raw = res.map(function(x){ return x ? x.raw.replace(/"(sig|reqId)":"?[^,"}]*"?,?/g,"") : ""; }).join("\u0001");
    var today = todayBali();
    if (cur === "hilda"){
-    updEl.textContent = "Last updated: " + timeNow();
+    updEl.textContent = "Last updated: " + timeNow(false);
     showErr(res[1] ? "" : "Could not read the tab: " + P.metricsTab + ". The plan is up to date.");
    }
    if (raw === hState.raw && today === hState.today) return;
@@ -1410,6 +1465,10 @@ if (typeof document !== "undefined") (function(){
   Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function(b){ b.classList.toggle("on", b.getAttribute("data-p") === p); });
   if (!fromHash){ try { history.replaceState(null, "", "#"+p); } catch(e){ location.hash = p; } }
   showErr("");
+  var ru = P.kind === "map"; // Alisa's tab is Russian, Hilda's and Artem's stay English
+  try { if (document.documentElement) document.documentElement.lang = ru ? "ru" : "en"; } catch(e){}
+  bRefEl.textContent = ru ? "Обновить" : "Refresh";
+  updEl.textContent = ru ? "Обновлено: —" : "Last updated: —";
   if (P.kind === "map"){
    document.body.classList.remove("list");
    ttl.textContent = PROJECTS[curProj].title; document.title = MAP_DOC_TITLE; hintEl.textContent = MAP_HINT;
@@ -1520,7 +1579,7 @@ if (typeof document !== "undefined") (function(){
   relayoutKeeping(n);
  }
  var bProb = document.getElementById("bProb");
- function setProbBtn(){ bProb.classList.toggle("on", st.problems); bProb.textContent = st.problems ? "Show all" : "Only problems"; }
+ function setProbBtn(){ bProb.classList.toggle("on", st.problems); bProb.textContent = st.problems ? "Показать всё" : "Только проблемы"; }
  document.getElementById("bRef").addEventListener("click", function(){ lastRaw = null; hState.raw = null; hState.typing = false; load(); });
  document.getElementById("bExp").addEventListener("click", function(){ if (!T) return; st.problems=false; setProbBtn(); setAll(T, true); persist(); render(); fit(); });
  document.getElementById("bCol").addEventListener("click", function(){ if (!T) return; st.problems=false; setProbBtn(); setAll(T, false); persist(); render(); fit(); });
