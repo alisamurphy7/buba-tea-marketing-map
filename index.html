@@ -45,6 +45,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#fbfcfd;color:#24292f;
 .l1 .pl{font-size:11.5px;color:#666;margin-top:2px;white-space:nowrap}
 .ul{border-bottom:2px solid var(--c);padding:3px 4px 2px;max-width:300px;background:rgba(251,252,253,.85)}
 .l2{font-size:14.5px;font-weight:600}
+.l2s{font-size:13.5px}
+.node:not(.root){width:-webkit-max-content;width:max-content}
+.l1{max-width:340px}
 .l2 .mini{font-weight:400;font-size:12px;color:#555;margin-left:4px;white-space:nowrap}
 .l3{font-size:13.5px}
 .sw{font-size:11.5px;color:#777;white-space:nowrap}
@@ -215,6 +218,13 @@ a.sm{font-size:12px;color:#57606a;font-weight:400}
 .empty{font-size:13px;color:#777}
 .foot{font-size:13px;text-align:center;margin-top:4px}
 .foot a{color:#1a5fb4;font-weight:600}
+/* Alisa: project switcher */
+#proj{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 5px}
+#proj:empty,body.list #proj{display:none}
+#proj button{font:inherit;font-size:13px;font-weight:600;padding:4px 11px;border-radius:14px;border:1px solid #c9ced6;background:#fff;color:#24292f;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#proj button.on{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
+#proj .soon{font-weight:400;font-size:11px;color:#8c959f}
+#proj button.on .soon{color:#d8f0df}
 /* Alisa: 3 top metrics (sheet tab "Alisa metrics") */
 #am{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 6px}
 #am:empty{display:none}
@@ -244,6 +254,7 @@ body.list #am{display:none}
 <div id="bar">
  <div id="tabs"><button type="button" data-p="alisa">Alisa</button><button type="button" data-p="hilda">Hilda</button><button type="button" data-p="artem">Artem</button></div>
  <div id="am"></div>
+ <div id="proj"></div>
  <h1 id="ttl">Buba Tea Canggu — marketing map</h1>
  <div id="legend"><span>🟢 working</span><span>🟡 in progress</span><span>🔴 stuck</span><span>⚪ planned</span></div>
  <div id="meta"><span id="upd">Last updated: —</span> · <a id="edit" href="#" target="_blank" rel="noopener">Edit the data ↗</a></div>
@@ -263,6 +274,20 @@ body.list #am{display:none}
 var SHEET_ID = "1x_hVou_2zFN-nK6HHp8DlVqhDIN3nuiOvzuvjve9jec";
 var ROOT_TEXT = "Buba Tea Canggu — marketing (Marta)";
 var TABS = {map:"Map", metrics:"Metrics", weekly:"Weekly metrics", focus:"Focus"};
+/* Projects on Alisa's tab (sheet column "Project"; an empty cell = Canggu). A project with no rows shows "скоро". */
+var PROJECTS = {
+ canggu:{name:"Чангу", title:"Buba Tea Canggu — marketing map", root:"Buba Tea Canggu — marketing", alias:["canggu","чангу"]},
+ ubud:{name:"Убуд", title:"Buba Tea Ubud — marketing map", root:"Buba Tea Ubud — marketing", alias:["ubud","убуд"]},
+ uluwatu:{name:"Улувату", title:"Buba Tea Uluwatu — marketing map", root:"Buba Tea Uluwatu — marketing", alias:["uluwatu","улувату"]},
+ diy:{name:"DIY Journals", title:"DIY Journals — marketing map", root:"DIY Journals — marketing", alias:["diy journals","diy journal","diy"]}
+};
+var PROJECT_ORDER = ["canggu","ubud","uluwatu","diy"];
+function projectOf(s){
+ var k = norm(s); if (!k) return "canggu";
+ for (var i=0;i<PROJECT_ORDER.length;i++){ if (PROJECTS[PROJECT_ORDER[i]].alias.indexOf(k) >= 0) return PROJECT_ORDER[i]; }
+ return k;
+}
+function projectRows(D, proj){ return (D.map||[]).filter(function(r){ return projectOf(r.project) === proj; }); }
 var REFRESH_MS = 60000;
 var TIME_ZONE = "Asia/Makassar", TIME_ZONE_NAME = "Bali time";
 
@@ -311,7 +336,7 @@ function pick(tab, spec){ // spec: {key:[names...]} -> array of objects
 function tablesToData(tabs){
  if (!tabs.map) throw new Error("the Map tab could not be read");
  if (colIndex(tabs.map.header, ["Item","Traffic source"])<0) throw new Error("the Map tab has no 'Item' column");
- var map = pick(tabs.map, {branch:["Branch","Location"], sub:["Sub-branch","Sub branch","Channel group"], item:["Item","Traffic source"], status:["Status"],
+ var map = pick(tabs.map, {project:["Project"], branch:["Branch","Location"], sub:["Section","Sub-branch","Sub branch","Channel group"], group:["Group","Sub-group"], item:["Item","Traffic source"], status:["Status"],
    now:["Now"], weak:["Weak spot","Main problem / weak spot"], next:["Next step","Next"], owner:["Owner"], due:["Due","Due / next check"]})
    .filter(function(r){ return r.item || r.branch; });
  var metrics = pick(tabs.metrics, {name:["Metric"], current:["Current value","Now"], goal:["Goal"], how:["How we measure"], status:["Status"]})
@@ -406,83 +431,64 @@ function weeksOf(g){ // [{week, rows:[]}] newest first
  return order;
 }
 
-function buildTree(D, now){
+function buildTree(D, now, proj){
+ proj = proj || "canggu";
+ var P = PROJECTS[proj] || {root:ROOT_TEXT}, kp = proj === "canggu" ? "" : proj+"|";
  var seq = 0;
- function mk(o){ o.id = "n"+(seq++); o.children = []; o.open = false; return o; }
- var root = mk({kind:"root", text:ROOT_TEXT, depth:0, color:"#7fb069", key:"root"});
+ function mk(o){ o.id = "n"+(seq++); o.children = []; o.open = false; o.key = kp + o.key; return o; }
+ var root = mk({kind:"root", text:P.root || ROOT_TEXT, depth:0, color:"#7fb069", key:"root"});
  var W = groupWeekly(D.weekly||[], now);
  function attachWeekly(n){
   var g = W[norm(n.text)]; if (!g) return;
   g.used = true;
   n.weekly = latestByMetric(g);
-  var bw = mk({kind:"byweek", text:"📅 By week", depth:n.depth+1, color:WEEK_COLOR, key:n.key+"/byweek"});
+  var bw = mk({kind:"byweek", text:"📅 By week", depth:n.depth+1, color:WEEK_COLOR, key:n.key.slice(kp.length)+"/byweek"});
   weeksOf(g).forEach(function(w){
-   bw.children.push(mk({kind:"week", text:w.week, rows:w.rows, depth:n.depth+2, color:WEEK_COLOR, key:bw.key+"/"+norm(w.week)}));
+   bw.children.push(mk({kind:"week", text:w.week, rows:w.rows, depth:n.depth+2, color:WEEK_COLOR, key:bw.key.slice(kp.length)+"/"+norm(w.week)}));
   });
   n.children.push(bw);
  }
- // 1) Metrics branch
  var branches = [];
- if ((D.metrics||[]).length){
-  var met = mk({kind:"met", text:"📊 Metrics", depth:1, color:METRICS_COLOR, key:"b:metrics"});
-  D.metrics.forEach(function(m){
-   var k = statusKey(m.status);
-   var mn = mk({kind:"metric", text:m.name, depth:2, color:METRICS_COLOR, st:k, stWord:statusWord(m.status), key:"b:metrics/"+norm(m.name)});
-   [["Now",m.current],["Goal",m.goal],["How we measure",m.how]].forEach(function(p){
-    if (p[1]) mn.children.push(mk({kind:"det", label:p[0], text:p[1], depth:3, color:METRICS_COLOR, key:mn.key+"/"+norm(p[0])}));
-   });
-   attachWeekly(mn);
-   met.children.push(mn);
-  });
-  branches.push(met);
- }
- // 2) Map branches in order of first appearance
+ // 1) Map branches in order of first appearance: Branch -> Section -> Group -> Item (Section and Group may be empty)
  var bIndex = {}, bOrder = [];
- D.map.forEach(function(r, idx){
+ projectRows(D, proj).forEach(function(r){
+  var idx = D.map.indexOf(r);
   var bname = r.branch || "Other", bk = norm(bname);
   var b = bIndex[bk];
   if (!b){
    b = bIndex[bk] = mk({kind:"br", text:bname, depth:1, color:PALETTE[bOrder.length % PALETTE.length], counts:emptyCounts(), subs:{}, key:"b:"+bk});
    bOrder.push(b);
   }
-  var parent = b;
-  if (r.sub){
-   var sk = norm(r.sub), s = b.subs[sk];
-   if (!s){ s = b.subs[sk] = mk({kind:"sub", text:r.sub, depth:2, color:b.color, counts:emptyCounts(), key:b.key+"/s:"+sk}); b.children.push(s); }
-   parent = s;
-  }
+  var parent = b, chain = [];
+  [r.sub, r.group].forEach(function(name){
+   if (!name) return;
+   var sk = norm(name), s = parent.subs[sk];
+   if (!s){ s = parent.subs[sk] = mk({kind:"sub", text:name, depth:parent.depth+1, color:b.color, counts:emptyCounts(), subs:{}, key:parent.key.slice(kp.length)+"/s:"+sk}); parent.children.push(s); }
+   parent = s; chain.push(s);
+  });
   var k = statusKey(r.status);
-  var src = mk({kind:"src", text:r.item || "(no name)", depth:parent.depth+1, color:b.color, st:k, stWord:statusWord(r.status), row:idx, key:parent.key+"/i:"+norm(r.item)+":"+idx});
+  var src = mk({kind:"src", text:r.item || "(no name)", depth:parent.depth+1, color:b.color, st:k, stWord:statusWord(r.status), row:idx, key:parent.key.slice(kp.length)+"/i:"+norm(r.item)+":"+idx});
   [["Now",r.now],["Weak spot",r.weak],["Next",r.next],["Owner",r.owner],["Due",r.due]].forEach(function(p){
-   if (p[1]) src.children.push(mk({kind:"det", label:p[0], text:p[1], depth:src.depth+1, color:b.color, key:src.key+"/"+norm(p[0])}));
+   if (p[1]) src.children.push(mk({kind:"det", label:p[0], text:p[1], depth:src.depth+1, color:b.color, key:src.key.slice(kp.length)+"/"+norm(p[0])}));
   });
   parent.children.push(src);
-  b.counts[k]++; if (parent !== b) parent.counts[k]++;
+  b.counts[k]++; chain.forEach(function(s){ s.counts[k]++; });
  });
  bOrder.forEach(function(b){
-  delete b.subs;
-  b.children.forEach(function(c){
-   if (c.kind==="sub"){ c.children.forEach(function(i){ attachWeekly(i); }); attachWeekly(c); }
-   else attachWeekly(c);
-  });
+  (function post(n){ delete n.subs; n.children.forEach(function(c){ if (c.kind==="sub" || c.kind==="src") post(c); }); if (n.kind==="sub" || n.kind==="src") attachWeekly(n); })(b);
   attachWeekly(b);
   branches.push(b);
  });
- // 3) weekly rows that match nothing on the map: keep them visible
- var orphan = Object.keys(W).filter(function(k){ return !W[k].used; });
+ // 2) weekly rows that match nothing on the map: keep them visible (Canggu only; the 3 main numbers live in the cards on top)
+ var mainNums = {}; (D.metrics||[]).forEach(function(m){ mainNums[norm(m.name)] = 1; });
+ var orphan = proj === "canggu" ? Object.keys(W).filter(function(k){ return !W[k].used && !mainNums[k]; }) : [];
  if (orphan.length){
   var ob = mk({kind:"br", text:"📅 Weekly numbers (no match on the map)", depth:1, color:WEEK_COLOR, counts:emptyCounts(), key:"b:orphanweekly"});
   orphan.forEach(function(k){
-   var on = mk({kind:"sub", text:W[k].name, depth:2, color:WEEK_COLOR, counts:emptyCounts(), key:ob.key+"/"+k});
+   var on = mk({kind:"sub", text:W[k].name, depth:2, color:WEEK_COLOR, counts:emptyCounts(), key:"b:orphanweekly/"+k});
    attachWeekly(on); ob.children.push(on);
   });
   branches.push(ob);
- }
- // 4) Focus
- if ((D.focus||[]).length){
-  var f = mk({kind:"focus", text:"⚠ Focus this week", sub:D.focusTitle, depth:1, color:FOCUS_COLOR, key:"b:focus"});
-  D.focus.forEach(function(t, i){ f.children.push(mk({kind:"leaf", text:t, depth:2, color:FOCUS_COLOR, key:"b:focus/"+i})); });
-  branches.push(f);
  }
  // numbering + sides (greedy by what shows by default)
  var wR = 0, wL = 0, num = 0;
@@ -498,7 +504,7 @@ function buildTree(D, now){
   n.children.forEach(function(c){ walk(c, n, n.depth===0 ? c : branch); });
  })(root, null, null);
  all.forEach(function(n){ if (n.depth===1) n.branch = n; if (n.branch && n.depth>0) n.side = n.branch.side; });
- return {root:root, all:all, byId:all.reduce(function(m,n){ m[n.id]=n; return m; }, {}), byKey:all.reduce(function(m,n){ m[n.key]=n; return m; }, {})};
+ return {root:root, all:all, proj:proj, byId:all.reduce(function(m,n){ m[n.id]=n; return m; }, {}), byKey:all.reduce(function(m,n){ m[n.key]=n; return m; }, {})};
 }
 function defaultOpen(n){
  if (n.depth===0) return true;
@@ -528,19 +534,21 @@ function setProblems(T){
 }
 
 /* Layout: XMind-like horizontal tree */
+var BADGE_ROOM = 10;
 function hGap(n){ return n.depth===0 ? 70 : n.depth===1 ? 48 : 34; }
 function vGap(n){ return n.depth===0 ? 26 : n.depth===1 ? 10 : n.depth===2 ? 6 : 3; }
 function layout(T, size, st){
  var root = T.root, visible = [];
  function measure(n){
   var s = size(n); n.w = s.w; n.h = s.h;
+  n.eh = n.h + (!isBoxed(n) && shownKids(n, st).length ? BADGE_ROOM : 0); // the open/close badge hangs 10px below underlined items
   var ks = visibleKids(n, st), kh = 0;
   ks.forEach(function(k, i){ kh += measure(k) + (i ? vGap(n) : 0); });
-  n.kh = kh; n.sh = Math.max(n.h, kh);
+  n.kh = kh; n.sh = Math.max(n.eh, kh);
   return n.sh;
  }
  function place(n, x, yc, side){
-  n.side = side; n.x = side>0 ? x : x - n.w; n.y = yc - n.h/2; visible.push(n);
+  n.side = side; n.x = side>0 ? x : x - n.w; n.y = yc - n.eh/2; visible.push(n);
   var ks = visibleKids(n, st); if (!ks.length) return;
   var cx = side>0 ? n.x + n.w + hGap(n) : n.x - hGap(n);
   var y = yc - n.kh/2;
@@ -632,7 +640,7 @@ function nodeHTML(n){
  }
 }
 function nodeClass(n){
- return "node " + ({root:"root", br:"l1", met:"l1", focus:"l1", sub:"ul l2", src:"ul l3", metric:"ul l3", det:"ul l4", byweek:"ul l3", week:"ul l4 wkrow", leaf:"ul leaf big"}[n.kind] || "ul");
+ return "node " + ({root:"root", br:"l1", met:"l1", focus:"l1", sub: n.depth>2 ? "ul l2 l2s" : "ul l2", src:"ul l3", metric:"ul l3", det:"ul l4", byweek:"ul l3", week:"ul l4 wkrow", leaf:"ul leaf big"}[n.kind] || "ul");
 }
 function estimateSize(n){
  var plain = nodeHTML(n).replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ");
@@ -1165,6 +1173,49 @@ if (typeof document !== "undefined") (function(){
  }
  function showErr(msg){ errEl.style.display = msg ? "block" : "none"; errEl.textContent = msg || ""; }
 
+ /* ----- projects on Alisa's tab (Чангу | Убуд | Улувату | DIY Journals) ----- */
+ var lastD = null, projEl = document.getElementById("proj"), curProj = "canggu";
+ try { var sp = localStorage.getItem("bubaProject"); if (sp && PROJECTS[sp]) curProj = sp; } catch(e){}
+ function drawProj(){
+  if (!projEl) return;
+  projEl.innerHTML = PROJECT_ORDER.map(function(k){
+   var has = !lastD || projectRows(lastD, k).length > 0;
+   return '<button type="button" data-proj="'+k+'"'+(k === curProj ? ' class="on"' : '')+'>'+esc(PROJECTS[k].name)+(has ? '' : ' <span class="soon">скоро</span>')+'</button>';
+  }).join("");
+ }
+ function clearMap(){
+  Object.keys(els).forEach(function(k){ els[k].remove(); }); els = {}; sizeCache = {};
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  T = null; L = null;
+ }
+ function rebuildMap(projChanged){
+  if (!lastD) return;
+  drawProj();
+  var P = PROJECTS[curProj], ld = document.getElementById("loading");
+  if (cur === "alisa"){ ttl.textContent = P.title; document.title = P.title + " (live)"; }
+  if (T && !projChanged) persist();
+  if (!projectRows(lastD, curProj).length){
+   clearMap();
+   ld.textContent = P.name + " — скоро. Схема появится здесь, когда в таблице (вкладка Map) будут строки с Project = " + P.alias[0].replace(/^./, function(c){ return c.toUpperCase(); }) + ".";
+   ld.style.display = cur === "alisa" ? "" : "none";
+   return;
+  }
+  T = buildTree(lastD, new Date(), curProj);
+  setInitial(T, saved);
+  if (st.problems) setProblems(T);
+  buildDom(); render();
+  if (!fitted || projChanged){ fit(); fitted = true; }
+  ld.style.display = "none";
+ }
+ function setProject(p){
+  if (!PROJECTS[p] || p === curProj) return;
+  if (T) persist();
+  curProj = p; try { localStorage.setItem("bubaProject", p); } catch(e){}
+  if (lastD) rebuildMap(true); else drawProj();
+ }
+ if (projEl) projEl.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest("[data-proj]") : null; if (t) setProject(t.getAttribute("data-proj")); });
+ drawProj();
+
  /* ----- Alisa's 3 top metrics (cards above the map; tap = weeks with comments) ----- */
  var amEl = document.getElementById("am"), amPopEl = document.getElementById("amPop"), amState = {raw:null, today:null, A:undefined, pop:null}, amLoading = false;
  function drawAM(){
@@ -1202,15 +1253,9 @@ if (typeof document !== "undefined") (function(){
    updEl.textContent = "Last updated: " + timeNow();
    showErr(missing.length ? "Could not read the tab(s): " + missing.join(", ") + ". The rest of the map is up to date." : "");
    if (raw === lastRaw) return;
-   var D = tablesToData({map:res[0].tab, metrics:res[1]&&res[1].tab, weekly:res[2]&&res[2].tab, focus:res[3]&&res[3].tab});
-   if (T) persist();
-   T = buildTree(D, new Date());
-   setInitial(T, saved);
-   if (st.problems) setProblems(T);
+   lastD = tablesToData({map:res[0].tab, metrics:res[1]&&res[1].tab, weekly:res[2]&&res[2].tab, focus:res[3]&&res[3].tab});
    lastRaw = raw;
-   buildDom(); render();
-   if (!fitted){ fit(); fitted = true; }
-   document.getElementById("loading").style.display = "none";
+   rebuildMap(false);
   }).catch(function(e){
    if (cur !== "alisa") return;
    showErr("Can't read the sheet right now (" + (e && e.message ? e.message : "no connection") + "). " +
@@ -1367,11 +1412,11 @@ if (typeof document !== "undefined") (function(){
   showErr("");
   if (P.kind === "map"){
    document.body.classList.remove("list");
-   ttl.textContent = MAP_TITLE; document.title = MAP_DOC_TITLE; hintEl.textContent = MAP_HINT;
+   ttl.textContent = PROJECTS[curProj].title; document.title = MAP_DOC_TITLE; hintEl.textContent = MAP_HINT;
    editA.href = MAP_EDIT; editA.textContent = MAP_EDIT_TEXT; editA.style.display = "";
    panel.innerHTML = "";
    document.getElementById("loading").style.display = T ? "none" : "";
-   if (T){ render(); fit(); }
+   if (T){ render(); fit(); } else if (lastD) rebuildMap(true);
    loadMap();
   } else {
    amState.pop = null; if (amPopEl) amPopEl.innerHTML = "";
@@ -1550,7 +1595,7 @@ if (typeof document !== "undefined") (function(){
 
  setPerson(personFromHash(location.hash), true);
  setInterval(load, REFRESH_MS);
- window.__bubaMap = {amState:amState, amOpen:amOpen, amClose:amClose, loadAM:loadAM, setPerson:setPerson, hState:hState, act:act, getTree:function(){ return T; }, st:st, render:render, fit:fit, toggle:toggle, view:view, load:load, getLayout:function(){ return L; }};
+ window.__bubaMap = {setProject:setProject, getProject:function(){ return curProj; }, amState:amState, amOpen:amOpen, amClose:amClose, loadAM:loadAM, setPerson:setPerson, hState:hState, act:act, getTree:function(){ return T; }, st:st, render:render, fit:fit, toggle:toggle, view:view, load:load, getLayout:function(){ return L; }};
 })();
 </script>
 </body>
