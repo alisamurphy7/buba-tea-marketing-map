@@ -215,14 +215,35 @@ a.sm{font-size:12px;color:#57606a;font-weight:400}
 .empty{font-size:13px;color:#777}
 .foot{font-size:13px;text-align:center;margin-top:4px}
 .foot a{color:#1a5fb4;font-weight:600}
+/* Alisa: 3 top metrics (sheet tab "Alisa metrics") */
+#am{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 6px}
+#am:empty{display:none}
+body.list #am{display:none}
+.amc{border:1px solid #d5e8da;border-radius:10px;background:#f5fbf6;padding:5px 8px 6px;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent}
+.amc:active{background:#e6f4e9}
+.amc .amn{font-size:12px;font-weight:600;color:#2d4a35;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amc .amv{font-size:21px;font-weight:800;line-height:1.15;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amc .amw{font-size:11px;color:#57606a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amc .amd{font-size:11.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amc .amm{font-size:11px;color:#1a5fb4;margin-top:1px}
+.amup{color:#0a7d0a;font-weight:700}.amdn{color:#b42828;font-weight:700}.ameq{color:#57606a;font-weight:700}
+@media (max-width:520px){.amc{padding:4px 6px 5px}.amc .amv{font-size:17px}.amc .amn{font-size:11px;white-space:normal}.amc .amd,.amc .amw{font-size:10.5px;white-space:normal}.amc .amm{display:none}}
+.pop.amp{width:min(560px,calc(100vw - 24px))}
+.amr{border-top:1px solid #eef0f2;padding:8px 0 6px}
+.amr .amrh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14px}
+.amr .amrh b{min-width:110px}
+.amr .amrv{font-weight:700;font-size:15px}
+.amr .pct{margin-top:4px}
 </style>
 </head>
 <body>
 <div id="vp"><div id="stage"><svg id="links" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
 <div id="loading">Loading the map from the sheet…</div>
 <div id="panel"></div>
+<div id="amPop"></div>
 <div id="bar">
  <div id="tabs"><button type="button" data-p="alisa">Alisa</button><button type="button" data-p="hilda">Hilda</button><button type="button" data-p="artem">Artem</button></div>
+ <div id="am"></div>
  <h1 id="ttl">Buba Tea Canggu — marketing map</h1>
  <div id="legend"><span>🟢 working</span><span>🟡 in progress</span><span>🔴 stuck</span><span>⚪ planned</span></div>
  <div id="meta"><span id="upd">Last updated: —</span> · <a id="edit" href="#" target="_blank" rel="noopener">Edit the data ↗</a></div>
@@ -321,7 +342,7 @@ function progressOf(c){ var t=c.g+c.y+c.r+c.w; return t ? (c.g + 0.5*c.y)/t : 0;
 function numOf(s){
  s = String(s||"");
  if (/unknown|to fill|^\s*\?\s*$/i.test(s) && !/\d/.test(s.replace(/unknown.*$/i,""))) return null;
- var m = s.replace(/(\d),(\d{3})\b/g,"$1$2").match(/-?\d+(?:\.\d+)?/);
+ var m = s.replace(/(\d),(?=\d{3}(?!\d))/g,"$1").match(/-?\d+(?:\.\d+)?/);
  return m ? parseFloat(m[0]) : null;
 }
 var MONTHS = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
@@ -621,6 +642,88 @@ function estimateSize(n){
  var maxChars = Math.floor(292/cw), lines = Math.max(1, Math.ceil(plain.length/maxChars)) + (n.weekly ? n.weekly.length : 0);
  return {w: Math.min(300, plain.length*cw+10), h: lines*lh+7};
 }
+/* ---------- Alisa: 3 metrics at the very top of her tab (sheet tab "Alisa metrics", Russian labels) ----------
+   One row per metric per week: Metric | Week (Mon DD.MM.YYYY) | Period | Result | Comment | Owner. Newest first; any order works. */
+var AM = {tab:"Alisa metrics", gid:5103};
+var AM_MON = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+function amKind(name){
+ var n = String(name||"").toLowerCase();
+ return /заказ|order/.test(n) ? "orders" : /охват|просмотр|reach|view/.test(n) ? "reach" : /бюджет|расход|budget|spent|cost/.test(n) ? "budget" : "other";
+}
+var AM_LABEL = {orders:"Заказы в неделю", reach:"Охват маркетинга (просмотры)", budget:"Бюджет маркетинга"};
+function amWeek(mon){
+ var a = dayParts(mon), b = dayParts(mon+6);
+ return a.m===b.m ? a.d+"–"+b.d+" "+AM_MON[b.m-1] : a.d+" "+AM_MON[a.m-1]+" – "+b.d+" "+AM_MON[b.m-1];
+}
+function amFmt(n){ return n == null ? "—" : String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+function amVal(kind, w){
+ if (!w || w.num == null) return "нет данных";
+ return (w.approx ? "≈ " : "") + (kind === "budget" ? "Rp " : "") + amFmt(w.num);
+}
+function amPct(cur, prev){
+ if (cur == null || prev == null || prev === 0) return null;
+ return (cur - prev) / prev;
+}
+function amChange(kind, p){ // html, colour: budget up = red (less spend is better), else up = green
+ if (p == null) return "";
+ var a = Math.abs(p)*100, txt = (a >= 10 ? a.toFixed(0) : a.toFixed(1)).replace(".", ",");
+ if (a < 0.05) return '<span class="ameq">= 0 %</span>';
+ var good = kind === "budget" ? p < 0 : p > 0;
+ return '<span class="'+(good ? "amup" : "amdn")+'">'+(p > 0 ? "▲ +" : "▼ −")+txt+' %</span>';
+}
+function alisaMetrics(tab, today){
+ if (!tab) return null;
+ var H = tab.header;
+ var ci = {metric:colIndex(H,["Metric","Метрика"]), week:colIndex(H,["Week (Mon DD.MM.YYYY)","Week","Неделя"]), value:colIndex(H,["Result","Value","Результат"]),
+  comment:colIndex(H,["Comment","Комментарий"]), owner:colIndex(H,["Owner","Кто"])};
+ var cell = function(r, k){ return ci[k] >= 0 && r[ci[k]] != null ? String(r[ci[k]]).trim() : ""; };
+ var order = [], by = {};
+ tab.rows.forEach(function(r, i){
+  var n = cell(r,"metric"), d = parseDay(cell(r,"week"), today); if (!n || d == null) return;
+  var k = norm(n); if (!by[k]){ by[k] = {name:n, kind:amKind(n), rows:{}}; order.push(by[k]); }
+  var v = cell(r,"value"), mon = mondayOf(d);
+  by[k].rows[mon] = {day:mon, label:amWeek(mon), value:v, num: /^\s*(to fill|unknown|заполнить|нет данных|\?)/i.test(v) ? null : numOf(v), approx:/^\s*(≈|~|about|около|примерно)/i.test(v), comment:cell(r,"comment"), owner:cell(r,"owner"), row:i+2,
+   running: today != null && mon <= today && today < mon+7};
+ });
+ return {metrics: order.map(function(m){
+  var weeks = Object.keys(m.rows).map(Number).sort(function(a, b){ return b - a; }).map(function(k){ return m.rows[k]; }); // newest first
+  weeks.forEach(function(w, i){ var p = weeks[i+1]; w.prev = p && p.day === w.day-7 ? p : null; w.pct = amPct(w.num, w.prev ? w.prev.num : null); });
+  var cur = weeks.filter(function(w){ return w.num != null; })[0] || null;
+  return {name:m.name, kind:m.kind, label:AM_LABEL[m.kind] || m.name, weeks:weeks, cur:cur};
+ })};
+}
+function amCardsHTML(A){
+ if (A === undefined) return "";
+ if (!A) return '<div class="amc"><div class="amn">Метрики</div><div class="amw">Не удалось прочитать вкладку «'+esc(AM.tab)+'»</div></div>';
+ if (!A.metrics.length) return "";
+ return A.metrics.slice(0, 3).map(function(m, i){
+  var w = m.cur, prev = w && w.prev, ch = w ? amChange(m.kind, w.pct) : "";
+  var d = !w ? "пока нет чисел" : ch ? ch+' <span class="sw">к '+esc(prev.label)+'</span>' : '<span class="sw">прошлая неделя: нет данных</span>';
+  return '<div class="amc" data-am="'+i+'" role="button" tabindex="0" title="'+esc(m.label)+': по неделям">'+
+   '<div class="amn">'+esc(m.label)+'</div>'+
+   '<div class="amv">'+esc(amVal(m.kind, w))+'</div>'+
+   '<div class="amw">'+(w ? esc(w.label)+(w.running ? ' · неделя идёт' : '') : '')+'</div>'+
+   '<div class="amd">'+d+'</div>'+
+   '<div class="amm">по неделям ›</div></div>';
+ }).join("");
+}
+function amPopHTML(A, i){
+ var m = A && A.metrics[i]; if (!m) return "";
+ var sheet = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+AM.gid;
+ var chartM = {name:m.label, weeks:m.weeks.slice().reverse().map(function(w){ return {day:w.day, label:w.label, value: w.num == null ? "" : String(w.num), quota:"", comment:w.comment, running:w.running}; })};
+ var chart = m.weeks.length ? chartSVG(chartM, 100+i).replace(/>in progress</g, ">идёт<").replace(/Period /g, "Неделя ").replace(/no value/g, "нет данных").replace(/Add the first value/g, "Пока нет чисел") : "";
+ var list = m.weeks.map(function(w){
+  return '<div class="amr"><div class="amrh"><b>'+esc(w.label)+'</b><span class="amrv">'+(w.num == null ? '<span class="sw">'+esc(w.value || "нет данных")+'</span>' : esc(amVal(m.kind, w)))+'</span>'+
+   (w.running ? '<span class="sw">неделя идёт</span>' : '')+amChange(m.kind, w.pct)+(w.owner ? '<span class="sw">· '+esc(w.owner)+'</span>' : '')+'</div>'+
+   (w.comment ? '<div class="pct">'+esc(w.comment)+'</div>' : '')+'</div>';
+ }).join("");
+ return '<div class="pbg" data-amx="1"></div><div class="pop amp" role="dialog" aria-label="'+esc(m.label)+'">'+
+  '<button type="button" class="px" data-amx="1" aria-label="Закрыть">×</button>'+
+  '<div class="pt">'+esc(m.label)+'</div><div class="pm">По неделям (пн–вс), новые сверху. Комментарий — из чего сложилось число'+(m.kind === "budget" ? ' и на что потрачены деньги' : '')+'.</div>'+
+  chart + (list || '<div class="empty">Пока нет недель.</div>')+
+  '<div class="pb2"><a class="sm" href="'+esc(sheet)+'" target="_blank" rel="noopener">Открыть в таблице ↗</a><button type="button" class="lnk" data-amx="1">Закрыть</button></div></div>';
+}
+
 /* ---------- people tabs (Alisa = the map above; Hilda = week planner + weekly numbers, in English) ---------- */
 var PEOPLE = {
  alisa:{name:"Alisa", kind:"map"},
@@ -1029,7 +1132,7 @@ function todoHTML(P){
 
 if (typeof module !== "undefined" && module.exports){
  module.exports = {PEOPLE:PEOPLE, personFromHash:personFromHash, parseDay:parseDay, ymdToDay:ymdToDay, mondayOf:mondayOf, weekLabelOf:weekLabelOf, dmy:dmy,
-  parsePlan:parsePlan, weekPlan:weekPlan, parseLinks:parseLinks, guessLinks:guessLinks, taskHTML:taskHTML, parseNopost:parseNopost, nopostHTML:nopostHTML, plannerHTML:plannerHTML, hildaMetrics:hildaMetrics, popupHTML:popupHTML, verdict:verdict, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML,
+  parsePlan:parsePlan, weekPlan:weekPlan, parseLinks:parseLinks, guessLinks:guessLinks, taskHTML:taskHTML, parseNopost:parseNopost, nopostHTML:nopostHTML, plannerHTML:plannerHTML, hildaMetrics:hildaMetrics, popupHTML:popupHTML, AM:AM, alisaMetrics:alisaMetrics, amCardsHTML:amCardsHTML, amPopHTML:amPopHTML, amWeek:amWeek, verdict:verdict, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML,
   parseGviz:parseGviz, tablesToData:tablesToData, buildTree:buildTree, layout:layout, linkPaths:linkPaths, setInitial:setInitial,
   saveState:saveState, setAll:setAll, setProblems:setProblems, estimateSize:estimateSize, nodeHTML:nodeHTML, nodeClass:nodeClass, progressOf:progressOf,
   visibleKids:visibleKids, shownKids:shownKids, statusKey:statusKey, weekStart:weekStart, weekPct:weekPct, numOf:numOf, TABS:TABS, SHEET_ID:SHEET_ID};
@@ -1062,7 +1165,35 @@ if (typeof document !== "undefined") (function(){
  }
  function showErr(msg){ errEl.style.display = msg ? "block" : "none"; errEl.textContent = msg || ""; }
 
+ /* ----- Alisa's 3 top metrics (cards above the map; tap = weeks with comments) ----- */
+ var amEl = document.getElementById("am"), amPopEl = document.getElementById("amPop"), amState = {raw:null, today:null, A:undefined, pop:null}, amLoading = false;
+ function drawAM(){
+  if (!amEl) return;
+  var h0 = barH();
+  amEl.innerHTML = amCardsHTML(amState.A);
+  if (amPopEl) amPopEl.innerHTML = amState.pop != null ? amPopHTML(amState.A, amState.pop) : "";
+  if (cur === "alisa" && L && barH() !== h0) fit();
+ }
+ function loadAM(){
+  if (!amEl || amLoading) return; amLoading = true;
+  return Promise.resolve().then(function(){ return getTab(AM.tab, true); }).then(function(x){
+   var raw = x.raw.replace(/"(sig|reqId)":"?[^,"}]*"?,?/g,""), today = todayBali();
+   if (raw === amState.raw && today === amState.today && amState.A) return;
+   amState.raw = raw; amState.today = today; amState.A = alisaMetrics(x.tab, today);
+   drawAM();
+  }).catch(function(){ if (!amState.A){ amState.A = null; drawAM(); } }).then(function(){ amLoading = false; });
+ }
+ function amOpen(i){ amState.pop = i; drawAM(); }
+ function amClose(){ if (amState.pop == null) return; amState.pop = null; drawAM(); }
+ if (amEl){
+  amEl.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest("[data-am]") : null; if (t) amOpen(+t.getAttribute("data-am")); });
+  amEl.addEventListener("keydown", function(e){ if (e.key !== "Enter" && e.key !== " ") return; var t = e.target && e.target.closest ? e.target.closest("[data-am]") : null; if (t){ if (e.preventDefault) e.preventDefault(); amOpen(+t.getAttribute("data-am")); } });
+ }
+ if (amPopEl) amPopEl.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest("[data-amx]") : null; if (t) amClose(); });
+ document.addEventListener("keydown", function(e){ if (e.key === "Escape") amClose(); });
+
  function loadMap(){
+  loadAM();
   if (loading) return; loading = true;
   Promise.all([getTab(TABS.map, true), getTab(TABS.metrics), getTab(TABS.weekly), getTab(TABS.focus)]).then(function(res){
    if (cur !== "alisa") return; // switched to another person's tab meanwhile; reloads when Alisa's tab opens again
@@ -1243,6 +1374,7 @@ if (typeof document !== "undefined") (function(){
    if (T){ render(); fit(); }
    loadMap();
   } else {
+   amState.pop = null; if (amPopEl) amPopEl.innerHTML = "";
    document.body.classList.add("list");
    document.getElementById("loading").style.display = "none";
    ttl.textContent = P.title; document.title = "Buba Tea — " + P.title;
@@ -1418,7 +1550,7 @@ if (typeof document !== "undefined") (function(){
 
  setPerson(personFromHash(location.hash), true);
  setInterval(load, REFRESH_MS);
- window.__bubaMap = {setPerson:setPerson, hState:hState, act:act, getTree:function(){ return T; }, st:st, render:render, fit:fit, toggle:toggle, view:view, load:load, getLayout:function(){ return L; }};
+ window.__bubaMap = {amState:amState, amOpen:amOpen, amClose:amClose, loadAM:loadAM, setPerson:setPerson, hState:hState, act:act, getTree:function(){ return T; }, st:st, render:render, fit:fit, toggle:toggle, view:view, load:load, getLayout:function(){ return L; }};
 })();
 </script>
 </body>
