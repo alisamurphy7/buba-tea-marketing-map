@@ -161,6 +161,13 @@ a.nkc{font-size:11.5px;color:#1a5fb4;margin-left:4px;white-space:nowrap}
 .dbx.done{background:#0ca30c;border-color:#0ca30c;color:#fff}
 .dbx.missed{background:#fff;border-color:#d03b3b;color:#b42828}
 .dbx:disabled{cursor:default;opacity:.85}
+.dbx.na{background:#f0f2f4;border-color:#e3e6ea;color:#9aa1a9}
+.dlb{border:none;background:none;font:inherit;font-size:inherit;color:inherit;padding:0;cursor:pointer;text-decoration:underline dotted #8c959f;text-underline-offset:2px}
+.dlf{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dlf input{font:inherit;font-size:12.5px;padding:2px 4px;border:1px solid #c9ced6;border-radius:5px;max-width:140px}
+.dls{font:inherit;font-size:12px;font-weight:600;background:#1a5fb4;color:#fff;border:none;border-radius:6px;padding:3px 9px;cursor:pointer}
+.nwk{display:inline-block;margin-top:3px;font:inherit;font-size:11.5px;font-weight:600;color:#1a5fb4;background:#eef4fb;border:1px solid #c7d8ee;border-radius:6px;padding:1px 6px;cursor:pointer;white-space:nowrap}
+.pnote{font-size:12.5px;color:#0a6b0a;margin:4px 0}
 .addb{display:block;width:100%;text-align:left;margin-top:4px;font:inherit;font-size:13px;color:#57606a;background:#fff;border:1px dashed #c9ced6;border-radius:6px;padding:7px 10px;cursor:pointer}
 .addf{display:grid;grid-template-columns:2fr 1.5fr 1.5fr;gap:6px;margin-top:4px;padding:8px;border:1px solid #c9ced6;border-radius:8px;background:#f6f8fa}
 .addf input{font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid #c9ced6;border-radius:6px;width:100%}
@@ -843,25 +850,40 @@ function parsePlan(tab, today){
   }
   items.push(it);
  });
- return items;
+ /* A regular action repeats by itself every week, so the same action written again in a later row (a daily copy) is the
+    same action: its ticks join the first row and the copy is not shown (Alisa 18.12: copies piled up in next week's list). */
+ var first = {};
+ items.forEach(function(it){
+  if (!it.routine || it.deleted != null) return;
+  var k = norm(it.task), f = first[k];
+  it.dayIds = {}; Object.keys(it.days).forEach(function(d){ it.dayIds[d] = [it.id]; });
+  if (!f){ first[k] = it; return; }
+  it.copyOf = f.id; f.start = Math.min(f.start, it.start); (f.copies = f.copies || []).push(it.id);
+  Object.keys(it.days).forEach(function(d){ f.days[d] = true; (f.dayIds[d] = f.dayIds[d] || []).push(it.id); });
+ });
+ return items.filter(function(it){ return !it.copyOf; });
 }
+/* "Move to next week": the same weekday in the week after the deadline's week, or after this week if the deadline is already past
+   (e.g. Wed 16.12, missed, today Fri 18.12 -> Wed 23.12). */
+function nextWeekDay(due, today){ return Math.max(mondayOf(due), mondayOf(today)) + 7 + dayParts(due).w; }
 /* One week (Mon W .. Sun W+6) of the plan.
    - a task shows only in the week of its deadline: green = ticked (in that week), red = not ticked and deadline passed, white = not due yet;
    - an unticked task past its deadline is carried into every later week (up to this week) in the Overdue column, one "!" per week late;
      ticked later, it shows green in the Overdue column of the week it was done, then disappears;
-   - a regular action shows in every week from the week of its deadline (= start), with Mon–Fri ticks. */
+   - a regular action shows in every week from the week of its deadline (= start), with Mon–Fri ticks (days before the start: "–");
+     a deleted one (date in "Deleted") is gone from the week it was deleted in, older weeks keep it. */
 function weekPlan(items, W, today){
  var curW = mondayOf(today), secs = {}, order = [], overdue = [];
  function sec(name){ var k = norm(name); if (!secs[k]){ secs[k] = {name:name, routine:isRoutine(name), side:isSide(name), rows:[], done:0}; order.push(secs[k]); } return secs[k]; }
  SECTIONS.forEach(sec); sec(SIDE_SECTION);
  items.forEach(function(it){
   if (it.routine){
-   if (it.deleted != null && (it.deleted < 0 || it.deleted < W)) return;
+   if (it.deleted != null && (it.deleted < 0 || mondayOf(it.deleted) <= W)) return; // gone from the week it was deleted in
    if (mondayOf(it.start) > W) return;
-   var days = [], missed = 0, got = 0;
-   for (var k=0;k<5;k++){ var d = W+k, st = it.days[d] ? "done" : d < today ? "missed" : "open"; if (st==="done") got++; if (st==="missed") missed++; days.push({day:d, st:st}); }
-   var s = sec(it.section); var state = got===5 ? "done" : missed ? "late" : "open";
-   s.rows.push({it:it, routine:true, days:days, got:got, state:state}); if (state==="done") s.done++;
+   var days = [], missed = 0, got = 0, need = 0;
+   for (var k=0;k<5;k++){ var d = W+k, st = it.days[d] ? "done" : d < it.start ? "na" : d < today ? "missed" : "open"; if (st!=="na") need++; if (st==="done") got++; if (st==="missed") missed++; days.push({day:d, st:st}); }
+   var s = sec(it.section); var state = need && got>=need ? "done" : missed ? "late" : "open";
+   s.rows.push({it:it, routine:true, days:days, got:got, need:need, state:state}); if (state==="done") s.done++;
    return;
   }
   if (it.deleted != null) return;
@@ -979,13 +1001,15 @@ function rowHTML(r, o, today){
  if (r.routine){
   last = '<div class="dys">' + r.days.map(function(d){
    var lab = DOW[dayParts(d.day).w].charAt(0);
+   if (d.st==="na") return '<button type="button" class="dbx na" title="'+shortDay(d.day)+': before this action started" disabled>–</button>';
    return '<button type="button" class="dbx '+d.st+'" data-rtick="'+id+':'+d.day+'" title="'+shortDay(d.day)+': '+(d.st==="done"?"done":d.st==="missed"?"not done":"to do")+'"'+
     ((w && d.day <= today) ? '' : ' disabled')+'>'+(d.st==="done" ? '✓' : lab)+'</button>';
-  }).join("") + '</div><div class="dd">'+r.got+' of 5 days</div>';
+  }).join("") + '</div><div class="dd">'+r.got+' of '+(r.need != null ? r.need : 5)+' days</div>';
  } else {
-  last = '<div class="dd">'+shortDay(it.due)+'</div>'+
+  last = '<div class="dd">'+dueHTML(it, o)+'</div>'+
    (r.state==="late" ? '<div class="tag bad">'+(r.lateDone!=null ? 'done late, '+dm(r.lateDone) : 'not done')+'</div>' :
-    r.state==="done" ? '<div class="tag ok">done'+(it.doneOn!=null ? ' '+dm(it.doneOn) : '')+'</div>' : '');
+    r.state==="done" ? '<div class="tag ok">done'+(it.doneOn!=null ? ' '+dm(it.doneOn) : '')+'</div>' : '')+
+   moveHTML(it, o, today);
  }
  return '<div class="tr st-'+r.state+(r.routine?' rt':'')+'">'+
   '<div class="c0">'+tick+'</div>'+
@@ -993,17 +1017,29 @@ function rowHTML(r, o, today){
   '<div class="co">'+esc(it.outcome||"")+'</div><div class="cr">'+esc(it.result||"")+'</div>'+
   '<div class="cd">'+last+'</div></div>';
 }
+/* deadline: tap the date to change it (date picker); "→ next week" on every task not done yet (Alisa 18.12) */
+function dueHTML(it, o, pre){
+ if (!o.canWrite) return (pre||'')+shortDay(it.due);
+ if (o.dlEdit === it.id) return '<span class="dlf"><input type="date" id="dl_d" value="'+isoDay(it.due)+'" aria-label="New deadline"> '+
+  '<button type="button" class="dls" data-dlsave="'+esc(it.id)+'">Save</button> <button type="button" class="lnk" data-cancel="1">Cancel</button></span>';
+ return '<button type="button" class="dlb" data-dl="'+esc(it.id)+'" title="Change the deadline">'+(pre||'')+shortDay(it.due)+' 📅</button>';
+}
+function moveHTML(it, o, today){
+ if (!o.canWrite || it.routine || it.done || o.dlEdit === it.id) return '';
+ var nd = nextWeekDay(it.due, today);
+ return ' <button type="button" class="nwk" data-mv="'+esc(it.id)+'" title="Move the deadline to '+shortDay(nd)+'">→ next week</button>';
+}
 function delTools(id, o){
  return o.delAsk === id ? ' <span class="dq">Delete? <button type="button" class="lnk" data-delyes="'+esc(id)+'">Yes</button> <button type="button" class="lnk" data-delno="1">No</button></span>' :
   ' <button type="button" class="ib del" data-del="'+esc(id)+'" title="Delete (Alisa only)" aria-label="Delete">🗑</button>';
 }
-function sideRowHTML(it, state, bangN, doneOn, o){
+function sideRowHTML(it, state, bangN, doneOn, o, today){
  var id = esc(it.id), w = o.canWrite;
  return '<div class="si st-'+state+'"><div class="oh">'+(bangN ? '<span class="bang" title="'+bangN+(bangN===1?' week':' weeks')+' late">'+bangs(bangN)+'</span>' : '')+
   '<input type="checkbox" class="tk" data-tick="'+id+'" aria-label="Done"'+(it.done ? ' checked' : '')+(w ? '' : ' disabled')+'> <span>'+taskHTML(it)+
   (w ? ' <button type="button" class="ib" data-edit="'+id+'" title="Edit" aria-label="Edit">✎</button>' : '')+(w && o.owner ? delTools(it.id, o) : '')+'</span></div>'+
   (it.result ? '<div class="sr">'+esc(it.result)+'</div>' : '')+
-  '<div class="by">'+(state==="done" ? '<span class="ok">done'+(doneOn!=null ? ' '+dm(doneOn) : '')+'</span> · ' : state==="late" ? '<span class="bad">not done</span> · ' : '')+'deadline '+shortDay(it.due)+'</div></div>';
+  '<div class="by">'+(state==="done" ? '<span class="ok">done'+(doneOn!=null ? ' '+dm(doneOn) : '')+'</span> · ' : state==="late" ? '<span class="bad">not done</span> · ' : '')+dueHTML(it, o, 'deadline ')+moveHTML(it, o, today)+'</div></div>';
 }
 function formHTML(sec, W, today, it){
  var def = it ? (it.routine ? it.start : it.due) : (mondayOf(today) === W ? today : W+4);
@@ -1021,6 +1057,7 @@ function plannerHTML(P, plan, ui, today, o, nop){
   '<button type="button" data-wk="1" aria-label="Next week">▶</button>'+(plan.isCur ? '<span class="sw">this week</span>' : '<button type="button" class="lnk" data-wk="0">back to this week</button>')+'</div>';
  if (!o.canWrite) h += '<div class="ro">Adding tasks and ticking boxes will work here once the page is connected to the sheet. Until then Alisa can <a href="'+sheet+'" target="_blank" rel="noopener">edit in the sheet ↗</a></div>';
  if (ui.err) h += '<div class="pmsg">'+esc(ui.err)+'</div>';
+ else if (ui.note) h += '<div class="pnote">'+esc(ui.note)+'</div>';
  h += '<div class="pl"><div class="plm">';
  plan.sections.forEach(function(s){
   if (s.side) return;
@@ -1043,7 +1080,7 @@ function plannerHTML(P, plan, ui, today, o, nop){
    '<input type="checkbox" class="tk" data-tick="'+esc(it.id)+'" aria-label="Done"'+(it.done ? ' checked' : '')+(o.canWrite ? '' : ' disabled')+'> '+esc(it.task)+
    (o.owner ? (o.delAsk === it.id ? ' <span class="dq">Delete? <button type="button" class="lnk" data-delyes="'+esc(it.id)+'">Yes</button> <button type="button" class="lnk" data-delno="1">No</button></span>' :
     ' <button type="button" class="ib del" data-del="'+esc(it.id)+'" title="Delete (Alisa only)" aria-label="Delete">🗑</button>') : '')+'</div>'+
-   '<div class="by">deadline '+shortDay(it.due)+' · '+esc(it.section)+(x.state==="done" ? ' · <span class="ok">done '+dm(x.doneOn)+'</span>' : '')+'</div></div>';
+   '<div class="by">'+dueHTML(it, o, 'deadline ')+' · '+esc(it.section)+(x.state==="done" ? ' · <span class="ok">done '+dm(x.doneOn)+'</span>' : '')+moveHTML(it, o, today)+'</div></div>';
  });
  plan.sections.forEach(function(s){
   if (!s.side) return;
@@ -1051,8 +1088,8 @@ function plannerHTML(P, plan, ui, today, o, nop){
   var sideOv = sideOver.filter(function(x){ return x.state!=="done" && !x.it.done; }), sideRows = s.rows.filter(function(r){ return r.state!=="done" && !r.it.done; });
   var open = sideRows.length + sideOv.length;
   h += '<div class="sh sd"><b>'+esc(s.name)+'</b><span>'+(open ? open+' open' : '')+'</span></div>';
-  sideOv.forEach(function(x){ h += (ui.editing && ui.editing === x.it.id) ? formHTML(s.name, W, today, x.it) : sideRowHTML(x.it, x.state, x.bangs, x.doneOn, o); });
-  sideRows.forEach(function(r){ h += (ui.editing && ui.editing === r.it.id) ? formHTML(s.name, W, today, r.it) : sideRowHTML(r.it, r.state, 0, r.it.doneOn, o); });
+  sideOv.forEach(function(x){ h += (ui.editing && ui.editing === x.it.id) ? formHTML(s.name, W, today, x.it) : sideRowHTML(x.it, x.state, x.bangs, x.doneOn, o, today); });
+  sideRows.forEach(function(r){ h += (ui.editing && ui.editing === r.it.id) ? formHTML(s.name, W, today, r.it) : sideRowHTML(r.it, r.state, 0, r.it.doneOn, o, today); });
   if (!open && !o.canWrite) h += '<div class="empty">Nothing here this week.</div>';
   if (o.canWrite) h += ui.adding === s.name ? formHTML(s.name, W, today, null) : '<button type="button" class="addb" data-add="'+esc(s.name)+'">+ add new</button>';
  });
@@ -1193,7 +1230,7 @@ function todoHTML(P){
 
 if (typeof module !== "undefined" && module.exports){
  module.exports = {PEOPLE:PEOPLE, personFromHash:personFromHash, parseDay:parseDay, ymdToDay:ymdToDay, mondayOf:mondayOf, weekLabelOf:weekLabelOf, dmy:dmy,
-  parsePlan:parsePlan, weekPlan:weekPlan, parseLinks:parseLinks, guessLinks:guessLinks, taskHTML:taskHTML, parseNopost:parseNopost, nopostHTML:nopostHTML, plannerHTML:plannerHTML, hildaMetrics:hildaMetrics, popupHTML:popupHTML, AM:AM, alisaMetrics:alisaMetrics, amChartsHTML:amChartsHTML, amPopHTML:amPopHTML, amWeek:amWeek, amVerdict:amVerdict, chartSVG:chartSVG, STATUS_WORDS:STATUS_WORDS, isInverse:isInverse, metricName:metricName, ruPlural:ruPlural, verdict:verdict, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML,
+  parsePlan:parsePlan, weekPlan:weekPlan, nextWeekDay:nextWeekDay, rowHTML:rowHTML, parseLinks:parseLinks, guessLinks:guessLinks, taskHTML:taskHTML, parseNopost:parseNopost, nopostHTML:nopostHTML, plannerHTML:plannerHTML, hildaMetrics:hildaMetrics, popupHTML:popupHTML, AM:AM, alisaMetrics:alisaMetrics, amChartsHTML:amChartsHTML, amPopHTML:amPopHTML, amWeek:amWeek, amVerdict:amVerdict, chartSVG:chartSVG, STATUS_WORDS:STATUS_WORDS, isInverse:isInverse, metricName:metricName, ruPlural:ruPlural, verdict:verdict, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML,
   parseGviz:parseGviz, tablesToData:tablesToData, buildTree:buildTree, layout:layout, linkPaths:linkPaths, setInitial:setInitial,
   saveState:saveState, setAll:setAll, setProblems:setProblems, estimateSize:estimateSize, nodeHTML:nodeHTML, nodeClass:nodeClass, progressOf:progressOf,
   visibleKids:visibleKids, shownKids:shownKids, statusKey:statusKey, weekStart:weekStart, weekPct:weekPct, numOf:numOf, TABS:TABS, SHEET_ID:SHEET_ID};
@@ -1328,7 +1365,7 @@ if (typeof document !== "undefined") (function(){
  var memPin = ""; // fallback when the browser blocks sessionStorage (in-app browsers)
  function ownerPin(){ try { return (ss ? ss.getItem("bubaOwnerPin") : "") || memPin; } catch(e){ return memPin; } }
  function setOwnerPin(p){ memPin = p; try { if (ss){ if (p) ss.setItem("bubaOwnerPin", p); else ss.removeItem("bubaOwnerPin"); } } catch(e){} }
- function opts(){ return {canWrite:canWrite(), owner:canWrite() && !!ownerPin(), delAsk:hState.ui.delAsk}; }
+ function opts(){ return {canWrite:canWrite(), owner:canWrite() && !!ownerPin(), delAsk:hState.ui.delAsk, dlEdit:hState.ui.dlEdit}; }
  function todayBali(){
   try { var s = new Date().toLocaleDateString("en-CA", {timeZone:TIME_ZONE}); var m = s.match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return ymdToDay(+m[1], +m[2], +m[3]); } catch(e){}
   var d = new Date(); return ymdToDay(d.getFullYear(), d.getMonth()+1, d.getDate());
@@ -1385,6 +1422,16 @@ if (typeof document !== "undefined") (function(){
  }
  function fail(e){ hState.ui.err = "Not saved: " + (e && e.message ? e.message : "no connection") + ". Please try again."; hState.typing = false; drawHilda(true); return reloadSoon(); }
  function done(){ hState.ui.err = ""; hState.typing = false; return reloadSoon(); }
+ function short(t){ t = String(t||""); return t.length > 60 ? t.slice(0, 57)+"…" : t; }
+ function setDeadline(it, nd){ // save a new deadline through the Apps Script "edit" action (it accepts a deadline alone)
+  var was = it.due; it.due = it.deadline = nd; hState.ui.dlEdit = null; hState.ui.err = ""; hState.typing = false;
+  hState.ui.note = "Saving… “"+short(it.task)+"” → deadline "+shortDay(nd)+".";
+  drawHilda(true); // show it at once
+  return post({action:"edit", id:it.id, deadline:dmy(nd)}).then(function(){
+   hState.ui.note = "Saved: “"+short(it.task)+"” is now due "+shortDay(nd)+(mondayOf(nd) !== mondayOf(was) ? " (week of "+dm(mondayOf(nd))+")" : "")+".";
+   return done();
+  }, function(e){ it.due = it.deadline = was; hState.ui.note = ""; return fail(e); });
+ }
  function val(id){ var el = document.getElementById(id); return el ? String(el.value||"").trim() : ""; }
  function formData(){
   var d = parseDay(val("af_d"), hState.today);
@@ -1405,9 +1452,20 @@ if (typeof document !== "undefined") (function(){
   if ((el = cl("[data-b]"))){ a = el.getAttribute("data-b").split(":"); hState.ui.pop = {m:+a[0], w:+a[1]}; hState.ui.msg = ""; hState.typing = false; drawHilda(true); return; }
   if ((el = cl("[data-wk]"))){
    var step = +el.getAttribute("data-wk"), W = hState.ui.wk != null ? hState.ui.wk : mondayOf(hState.today);
-   hState.ui.wk = step === 0 ? null : W + 7*step; hState.ui.adding = hState.ui.editing = null; hState.typing = false; drawHilda(true); return;
+   hState.ui.wk = step === 0 ? null : W + 7*step; hState.ui.adding = hState.ui.editing = hState.ui.dlEdit = null; hState.ui.note = ""; hState.typing = false; drawHilda(true); return;
   }
   if (!canWrite()) return;
+  if ((el = cl("[data-mv]"))){
+   var mv = findItem(el.getAttribute("data-mv")); if (!mv || mv.routine) return;
+   return setDeadline(mv, nextWeekDay(mv.due, hState.today));
+  }
+  if ((el = cl("[data-dl]"))){ hState.ui.dlEdit = el.getAttribute("data-dl"); hState.ui.adding = hState.ui.editing = null; hState.ui.err = hState.ui.note = ""; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-dlsave]"))){
+   var dl = findItem(el.getAttribute("data-dlsave")), nd = parseDay(val("dl_d"), hState.today); if (!dl) return;
+   if (nd == null){ hState.ui.err = "Please pick a date."; hState.typing = false; drawHilda(true); return; }
+   if (nd === dl.due){ hState.ui.dlEdit = null; hState.typing = false; drawHilda(true); return; }
+   return setDeadline(dl, nd);
+  }
   if ((el = cl("[data-tick]"))){
    var it = findItem(el.getAttribute("data-tick")); if (!it) return;
    var on = !it.done; it.done = on; it.doneOn = on ? hState.today : null; drawHilda(true); // show it at once
@@ -1415,12 +1473,13 @@ if (typeof document !== "undefined") (function(){
   }
   if ((el = cl("[data-rtick]"))){
    a = el.getAttribute("data-rtick").split(":"); var r = findItem(a[0]), day = +a[1]; if (!r) return;
-   var on2 = !r.days[day]; if (on2) r.days[day] = true; else delete r.days[day]; drawHilda(true);
-   return post({action: on2 ? "tick" : "untick", id:r.id, day:dmy(day)}).then(done, fail);
+   var on2 = !r.days[day], ids = on2 ? [r.id] : ((r.dayIds && r.dayIds[day]) || [r.id]);
+   if (on2) r.days[day] = true; else { delete r.days[day]; if (r.dayIds) delete r.dayIds[day]; } drawHilda(true);
+   return Promise.all(ids.map(function(x){ return post({action: on2 ? "tick" : "untick", id:x, day:dmy(day)}); })).then(done, fail);
   }
-  if ((el = cl("[data-add]"))){ hState.ui.adding = el.getAttribute("data-add"); hState.ui.editing = null; hState.ui.err = ""; hState.typing = false; drawHilda(true); return; }
-  if ((el = cl("[data-edit]"))){ hState.ui.editing = el.getAttribute("data-edit"); hState.ui.adding = null; hState.ui.err = ""; hState.typing = false; drawHilda(true); return; }
-  if ((el = cl("[data-cancel]"))){ hState.ui.adding = hState.ui.editing = null; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-add]"))){ hState.ui.adding = el.getAttribute("data-add"); hState.ui.editing = hState.ui.dlEdit = null; hState.ui.note = ""; hState.ui.err = ""; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-edit]"))){ hState.ui.editing = el.getAttribute("data-edit"); hState.ui.adding = hState.ui.dlEdit = null; hState.ui.note = ""; hState.ui.err = ""; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-cancel]"))){ hState.ui.adding = hState.ui.editing = hState.ui.dlEdit = null; hState.ui.err = ""; hState.typing = false; drawHilda(true); return; }
   if ((el = cl("[data-addsave]"))){
    var f = formData(); if (!f.task || !f.deadline){ hState.ui.err = "Please write the task and pick a date."; hState.typing = false; drawHilda(true); return; }
    f.action = "add"; f.section = el.getAttribute("data-addsave"); f.by = myName();
@@ -1436,7 +1495,7 @@ if (typeof document !== "undefined") (function(){
   if ((el = cl("[data-delyes]"))){
    var d = findItem(el.getAttribute("data-delyes")); hState.ui.delAsk = null; if (!d) return;
    d.deleted = true; hState.items = hState.items.filter(function(x){ return x !== d; }); drawHilda(true); // hide it at once
-   return post({action:"delete", id:d.id}, true).then(done, fail);
+   return Promise.all([d.id].concat(d.copies || []).map(function(x){ return post({action:"delete", id:x}, true); })).then(done, fail); // a regular action goes with its copies
   }
   if ((el = cl("[data-owner]"))){
    if (el.getAttribute("data-owner") === "off"){ setOwnerPin(""); drawHilda(true); return; }
@@ -1455,7 +1514,7 @@ if (typeof document !== "undefined") (function(){
     setOwnerPin(p); hState.ui.pinAsk = false; hState.ui.ownErr = ""; hState.typing = false; drawHilda(true);
    }).catch(function(e){ hState.ui.ownErr = e.message || "Wrong delete PIN"; hState.typing = false; drawHilda(true); });
  }
- panel.addEventListener("input", function(){ if (hState.ui.pop || hState.ui.adding || hState.ui.editing || hState.ui.pinAsk) hState.typing = true; });
+ panel.addEventListener("input", function(){ if (hState.ui.pop || hState.ui.adding || hState.ui.editing || hState.ui.dlEdit || hState.ui.pinAsk) hState.typing = true; });
  panel.addEventListener("click", function(e){ return act(e.target); });
  document.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target && e.target.id === "opin"){ ownerOk(); return; } if (e.key === "Escape" && hState.ui.pop){ hState.ui.pop = null; hState.typing = false; drawHilda(true); } });
  function setPerson(p, fromHash){
@@ -1483,7 +1542,7 @@ if (typeof document !== "undefined") (function(){
    document.getElementById("loading").style.display = "none";
    ttl.textContent = P.title; document.title = "Buba Tea — " + P.title;
    if (P.kind === "tasks"){
-    hintEl.textContent = canWrite() ? "Tick boxes, add tasks and type the weekly numbers right here. The page reloads every minute." : "Hilda's week plan and weekly numbers. The page reloads every minute.";
+    hintEl.textContent = canWrite() ? "Tick boxes, add tasks, change a deadline (tap its date) or move a task to next week, and type the weekly numbers right here. The page reloads every minute." : "Hilda's week plan and weekly numbers. The page reloads every minute.";
     editA.href = "https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/edit#gid="+P.tasksGid; editA.textContent = "Open the sheet ↗"; editA.style.display = canWrite() ? "none" : "";
     if (hState.items) drawHilda(true); else panel.innerHTML = '<div class="hp"><div class="empty">Loading Hilda\'s plan…</div></div>';
     loadHilda();
