@@ -1663,15 +1663,16 @@ function chartSVG(m, mi, opt){
   o += '<line x1="'+x0.toFixed(1)+'" x2="'+(x0+slot).toFixed(1)+'" y1="'+yy+'" y2="'+yy+'" stroke="#6F6A5C" stroke-width="1.2" stroke-dasharray="5 4"/>'; });
  weeks.forEach(function(w, i){
   var v = vals[i], cx = left + slot*i + slot/2, x = cx - bw/2, vd = opt.verdict ? opt.verdict(w) : verdict(w), q = numOf(w.quota), labelY;
+  var clear = function(ly){ var yq = q == null ? null : y(q); return yq != null && yq > ly-13 && yq < ly+4 ? yq-5 : ly; }; // the quota line never runs through a number
   var tip = T.period+perLabel(w)+': '+(v == null ? T.none : (opt.tipVal ? opt.tipVal(w) : v)+(q != null ? T.of+q : ''))+(w.comment ? '\n💬 '+w.comment : '');
   o += '<g class="bk" data-b="'+mi+':'+i+'"><title>'+esc(tip)+'</title><rect x="'+(left+slot*i).toFixed(1)+'" y="0" width="'+slot.toFixed(1)+'" height="'+H+'" fill="transparent"/>';
   if (v == null){
-   var hh = ph*0.3; labelY = base-hh-5;
+   var hh = ph*0.3; labelY = clear(base-hh-5);
    o += '<rect x="'+x.toFixed(1)+'" y="'+(base-hh).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="4" fill="none" stroke="#B8AE96" stroke-dasharray="3 3"/>'+
     (has ? '<text x="'+cx.toFixed(1)+'" y="'+labelY.toFixed(1)+'" class="cv cm">—</text>' : '');
   } else {
    var col = vd === "met" || vd === "good" ? C_GOOD : vd === "missed" || vd === "bad" ? C_BAD : C_NONE;
-   var hgt = Math.max(2, base - y(v)), yy = base - hgt, r = Math.min(4, bw/2, hgt); labelY = yy-5;
+   var hgt = Math.max(2, base - y(v)), yy = base - hgt, r = Math.min(4, bw/2, hgt); labelY = clear(yy-5);
    var d = 'M'+x.toFixed(1)+' '+base+' V'+(yy+r).toFixed(1)+' Q'+x.toFixed(1)+' '+yy.toFixed(1)+' '+(x+r).toFixed(1)+' '+yy.toFixed(1)+' H'+(x+bw-r).toFixed(1)+' Q'+(x+bw).toFixed(1)+' '+yy.toFixed(1)+' '+(x+bw).toFixed(1)+' '+(yy+r).toFixed(1)+' V'+base+' Z';
    o += (w.running ? '<path d="'+d+'" fill="url(#st'+mi+')" style="color:'+col+'" opacity="0.6" stroke="'+col+'" stroke-width="1.2"/>' : '<path d="'+d+'" fill="'+col+'"/>')+
     '<text x="'+cx.toFixed(1)+'" y="'+labelY.toFixed(1)+'" class="cv">'+(opt.label ? esc(opt.label(w)) : esc(numText(v))+(vd==="met"?' ✓':vd==="missed"?' ✗':''))+'</text>';
