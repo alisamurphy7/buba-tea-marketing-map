@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap">
-<title>Buba Tea Чангу — схема маркетинга (live)</title>
+<meta name="robots" content="noindex">
+<title>Buba Tea</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#fbfcfd;color:#24292f;
@@ -127,7 +128,7 @@ button.lnk{border:none!important;background:none!important;color:#1a5fb4;font:in
 .pl{display:grid;grid-template-columns:minmax(0,1fr) 270px 260px;gap:12px;align-items:start}
 @media (max-width:1180px){.pl{grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto 1fr}.plm{grid-row:1/3}.plo{grid-column:2;grid-row:1}.plv{grid-column:2;grid-row:2}}
 @media (max-width:860px){.pl{grid-template-columns:1fr;grid-template-rows:none}.plm,.plo,.plv{grid-column:auto;grid-row:auto}.plo{order:-2}.plv{order:-1}}
-/* "came, no post yet" column (sheet tab "Visited, no post", rebuilt daily by Marta) */
+
 .sh.nv{background:#f8d7c9}
 .plv .vs{font-size:11.5px;color:#57606a;margin:4px 2px 2px}
 .vi{border:1px solid #f1d0c4;border-left:4px solid #e4572e;background:#fff;border-radius:6px;padding:6px 8px;margin-top:4px;font-size:13px}
@@ -228,14 +229,14 @@ a.sm{font-size:12px;color:#57606a;font-weight:400}
 .empty{font-size:13px;color:#777}
 .foot{font-size:13px;text-align:center;margin-top:4px}
 .foot a{color:#1a5fb4;font-weight:600}
-/* Alisa: project switcher */
+
 #proj{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 5px}
 #proj:empty,body.list #proj{display:none}
 #proj button{font:inherit;font-size:13px;font-weight:600;padding:4px 11px;border-radius:14px;border:1px solid #c9ced6;background:#fff;color:#24292f;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #proj button.on{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
 #proj .soon{font-weight:400;font-size:11px;color:#8c959f}
 #proj button.on .soon{color:#d8f0df}
-/* Alisa: 3 top metrics (sheet tab "Alisa metrics") = weekly charts in the style of Hilda's (16.12) */
+
 #am{margin:0 0 6px}
 #am:empty{display:none}
 body.list #am{display:none}
@@ -256,7 +257,7 @@ body.list #am{display:none}
 .amr .amrh b{min-width:110px}
 .amr .amrv{font-weight:700;font-size:15px}
 .amr .pct{margin-top:4px}
-/* ===== Alisa: left menu + to-do sheet + content studio (21.12), palette "Green Matcha" ===== */
+
 #atasks,#studio{display:none}
 body.alisa.amain #atasks{display:block;position:fixed;left:0;right:0;bottom:0;top:0;overflow-y:auto;-webkit-overflow-scrolling:touch;pointer-events:none;overscroll-behavior:contain}
 .asp{pointer-events:none}
@@ -452,7 +453,7 @@ body.alisa #greet{display:block;font-size:28px;font-weight:700;line-height:1.15;
 #proj button{border-radius:999px;border-color:#D6CFBF;background:#FBF9F4;color:#424106}
 #proj button.on{background:#424106;border-color:#424106;color:#F3EFE6}
 #proj button.on .soon{color:#DDE3C8}
-/* Alisa's 3 metric cards: soft colour blocks with the big number */
+
 .amh{color:#424106}
 .amg{gap:12px}
 .amg .cc.amc{border:none;border-radius:20px;padding:12px 14px 10px}
@@ -478,7 +479,7 @@ body.alisa #greet{display:block;font-size:28px;font-weight:700;line-height:1.15;
 .bar2{background:#E5E0D4}
 .badge{background:#FBF9F4}
 #loading{color:#8C8572}
-/* cards, lists and buttons everywhere (Hilda / Artem / popups) */
+
 #panel{padding:18px 20px 40px}
 .hs{background:#FBF9F4;border:none;border-radius:20px;box-shadow:0 2px 12px rgba(66,65,6,.06);padding:16px 18px 18px}
 .hs h2{color:#424106;font-size:17px}
@@ -536,7 +537,7 @@ button.lnk,.ro a,.foot a,a.nk,a.nkc,.pop .pb2 a,.vi .vh a,.asheet .lnk,#studio .
 .ahd{color:#424106}
 .ap{max-width:760px}
 .ap .todo{background:#FBF9F4;border-radius:20px;box-shadow:0 2px 12px rgba(66,65,6,.06);padding:14px 18px 18px}
-/* Alisa's to-dos (priorities + list + done) */
+
 .todo .tday{font-size:12px;color:#7A7462;margin:2px 0 0}
 .todo .th{font-size:22px;font-weight:700;color:#2E2A1F;margin:0 0 6px;line-height:1.2}
 .todo .th .sw{font-family:system-ui,sans-serif;font-size:12.5px;font-weight:400}
@@ -704,16 +705,45 @@ body.studio #studio{background:#F3EFE6;padding:20px 22px 60px}
  #panel{padding:12px 10px 40px}
  .sund{grid-template-columns:1fr}
 }
+/* sign-in */
+#login{position:fixed;inset:0;z-index:60;background:#F3EFE6;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto}
+body.out #login{display:flex}
+body.out #side,body.out #bar,body.out #vp,body.out #panel,body.out #atasks,body.out #studio,body.out #loading{visibility:hidden}
+#login form{width:min(380px,100%);background:#fff;border-radius:18px;padding:26px 22px;box-shadow:0 8px 30px rgba(66,65,6,.12);color:#424106}
+#login h1{font-family:Comfortaa,sans-serif;font-size:26px;margin:0 0 8px}
+#login p{font-size:15px;line-height:1.4;margin:0 0 16px}#login p span{color:#7F785A;font-size:13.5px}
+#login label{display:block;font-size:13.5px;font-weight:600;margin-bottom:5px}
+#login input{font:inherit;font-size:17px;width:100%;padding:11px 12px;border:1px solid #CFC8BA;border-radius:10px}
+#lgC{letter-spacing:.3em}
+#lgM{min-height:20px;font-size:13.5px;margin:10px 0;color:#A65A3F}#lgM.ok{color:#5A6638}
+#login button{font:inherit;width:100%;min-height:46px;border-radius:12px;cursor:pointer}
+#lgB{background:#707C4F;color:#fff;border:none;font-weight:700}#lgB:disabled{opacity:.6}
+#lgR{background:none;border:none;color:#5A6638;font-size:13.5px;margin-top:6px}
+#login input:focus-visible,#login button:focus-visible{outline:3px solid #A4B07E;outline-offset:2px}
+#sout{margin:18px 12px 12px;font:inherit;font-size:13px;color:rgba(243,239,230,.75);background:none;border:1px solid rgba(243,239,230,.25);border-radius:10px;min-height:40px;cursor:pointer}
+body.one #side .sgt,body.one #tabs{display:none}
+.pl.n2{grid-template-columns:minmax(0,1fr) 270px}
+@media (max-width:860px){.pl.n2{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body class="out">
 <aside id="side" aria-label="Меню">
  <div class="slogo"><svg class="lg-w" role="img" aria-label="Buba Tea" viewBox="166.56 439.68 746.88 200.64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M460.321 513.515C455.422 510.598 449.889 509.125 443.738 509.125C437.586 509.125 432.013 510.584 427.031 513.515C422.131 516.364 418.223 520.272 415.305 525.24C412.457 530.222 411.039 535.823 411.039 542.058C411.039 548.292 412.346 553.907 414.948 558.875C417.631 563.774 421.264 567.683 425.847 570.6C430.43 573.449 435.604 574.866 441.371 574.866C447.137 574.866 452.312 573.449 456.894 570.6C459.716 568.797 462.165 566.623 464.243 564.063V568.467C464.243 570.201 464.794 571.66 465.909 572.857C467.092 573.958 468.551 574.522 470.285 574.522C472.019 574.522 473.45 573.972 474.551 572.857C475.735 571.674 476.326 570.215 476.326 568.467V542.044C476.326 535.81 474.868 530.195 471.936 525.227C469.088 520.245 465.22 516.336 460.321 513.501V513.515ZM454.514 561.38C451.362 563.279 447.756 564.228 443.738 564.228C439.719 564.228 436.196 563.279 432.962 561.38C429.797 559.412 427.278 556.756 425.379 553.439C423.563 550.04 422.654 546.255 422.654 542.071C422.654 537.888 423.563 534.021 425.379 530.704C427.278 527.305 429.797 524.662 432.962 522.763C436.196 520.795 439.788 519.804 443.738 519.804C447.688 519.804 451.362 520.795 454.514 522.763C457.679 524.662 460.156 527.305 461.973 530.704C463.789 534.021 464.697 537.819 464.697 542.071C464.697 546.324 463.789 550.053 461.973 553.439C460.156 556.756 457.665 559.398 454.514 561.38Z" fill="#F3EFE6"/><path d="M381.526 513.516C376.943 510.599 371.769 509.126 366.003 509.126C361.337 509.126 357.043 510.117 353.094 512.085C349.227 513.984 345.91 516.585 343.144 519.902V487.919C343.144 486.102 342.593 484.643 341.479 483.528C340.378 482.428 338.919 481.863 337.102 481.863C335.286 481.863 333.896 482.414 332.712 483.528C331.611 484.629 331.047 486.102 331.047 487.919V541.949C331.129 548.183 332.588 553.798 335.423 558.766C338.272 563.748 342.139 567.697 347.038 570.615C351.938 573.464 357.47 574.881 363.622 574.881C369.773 574.881 375.43 573.464 380.329 570.615C385.228 567.697 389.095 563.748 391.944 558.766C394.862 553.784 396.334 548.183 396.334 541.949C396.334 535.714 394.986 530.141 392.302 525.241C389.701 520.259 386.095 516.351 381.512 513.516H381.526ZM381.884 553.33C380.067 556.729 377.576 559.413 374.425 561.381C371.26 563.28 367.668 564.229 363.649 564.229C359.631 564.229 356.108 563.28 352.874 561.381C349.708 559.413 347.231 556.715 345.414 553.33C343.598 549.931 342.69 546.146 342.69 541.962C342.69 537.779 343.598 533.911 345.414 530.595C347.231 527.278 349.722 524.677 352.874 522.778C356.108 520.81 359.7 519.819 363.649 519.819C367.599 519.819 371.273 520.81 374.425 522.778C377.59 524.677 380.067 527.278 381.884 530.595C383.783 533.911 384.733 537.71 384.733 541.962C384.733 546.215 383.783 549.944 381.884 553.33Z" fill="#F3EFE6"/><path d="M303.724 509.494C301.99 509.494 300.517 510.045 299.334 511.159C298.233 512.26 297.682 513.733 297.682 515.55V548.964C297.682 551.813 296.898 554.372 295.315 556.671C293.733 558.955 291.6 560.772 288.916 562.12C286.315 563.469 283.301 564.13 279.916 564.13C276.53 564.13 273.158 563.455 270.323 562.12C267.475 560.703 265.231 558.57 263.566 555.721C261.901 552.804 261.075 549.129 261.075 544.698V515.55C261.075 513.816 260.484 512.384 259.3 511.283C258.199 510.1 256.768 509.508 255.034 509.508C253.3 509.508 251.827 510.1 250.644 511.283C249.543 512.384 248.992 513.816 248.992 515.55V544.698C248.992 551.248 250.217 556.781 252.667 561.281C255.199 565.781 258.598 569.222 262.851 571.589C267.199 573.873 272.085 575.029 277.535 575.029C282.985 575.029 287.526 573.887 291.627 571.589C293.912 570.336 295.921 568.823 297.669 567.075V568.382C297.669 570.116 298.219 571.575 299.32 572.772C300.504 573.873 301.962 574.438 303.71 574.438C305.458 574.438 306.986 573.887 308.087 572.772C309.188 571.589 309.752 570.13 309.752 568.382V515.536C309.752 513.719 309.201 512.26 308.087 511.146C306.986 510.045 305.527 509.48 303.71 509.48L303.724 509.494Z" fill="#F3EFE6"/><path d="M217.452 513.516C212.869 510.599 207.694 509.126 201.928 509.126C197.263 509.126 192.969 510.117 189.019 512.085C185.152 513.984 181.836 516.585 179.069 519.902V487.919C179.069 486.102 178.519 484.643 177.418 483.528C176.317 482.428 174.858 481.863 173.042 481.863C171.225 481.863 169.835 482.414 168.665 483.528C167.564 484.629 167 486.102 167 487.919V541.949C167.083 548.183 168.541 553.798 171.39 558.766C174.239 563.748 178.106 567.697 183.005 570.615C187.905 573.464 193.437 574.881 199.589 574.881C205.74 574.881 211.396 573.464 216.296 570.615C221.195 567.697 225.062 563.748 227.911 558.766C230.829 553.784 232.287 548.183 232.287 541.949C232.287 535.714 230.939 530.141 228.255 525.241C225.654 520.259 222.048 516.351 217.479 513.516H217.452ZM217.81 553.33C215.993 556.729 213.502 559.413 210.351 561.381C207.185 563.28 203.593 564.229 199.575 564.229C195.556 564.229 192.033 563.28 188.799 561.381C185.634 559.413 183.157 556.715 181.34 553.33C179.523 549.931 178.615 546.146 178.615 541.962C178.615 537.779 179.523 533.911 181.34 530.595C183.157 527.278 185.648 524.677 188.799 522.778C192.033 520.81 195.625 519.819 199.575 519.819C203.525 519.819 207.199 520.81 210.351 522.778C213.516 524.677 215.993 527.278 217.81 530.595C219.709 533.911 220.658 537.71 220.658 541.962C220.658 546.215 219.709 549.944 217.81 553.33Z" fill="#F3EFE6"/><path d="M813.183 440H642.478C587.471 440 542.703 484.754 542.703 539.775C542.703 594.796 587.457 639.55 642.478 639.55H813.183C868.19 639.55 912.958 594.796 912.958 539.775C912.958 484.754 868.204 440 813.183 440ZM813.183 628.004H642.478C593.829 628.004 554.236 588.424 554.236 539.761C554.236 491.099 593.816 451.519 642.478 451.519H813.183C861.832 451.519 901.426 491.099 901.426 539.761C901.426 588.424 861.846 628.004 813.183 628.004Z" fill="#F3EFE6"/><path d="M806.282 514.066C801.383 511.148 795.85 509.676 789.699 509.676C783.547 509.676 777.973 511.135 772.992 514.066C768.092 516.915 764.184 520.823 761.266 525.791C758.417 530.773 757 536.374 757 542.608C757 548.843 758.307 554.458 760.908 559.426C763.592 564.325 767.225 568.233 771.808 571.151C776.391 574 781.565 575.417 787.332 575.417C793.098 575.417 798.273 574 802.855 571.151C805.677 569.348 808.126 567.174 810.204 564.614V569.018C810.204 570.752 810.755 572.211 811.869 573.408C813.053 574.509 814.512 575.073 816.246 575.073C817.98 575.073 819.411 574.523 820.512 573.408C821.696 572.224 822.287 570.766 822.287 569.018V542.595C822.287 536.36 820.829 530.746 817.897 525.777C815.048 520.796 811.181 516.887 806.282 514.052V514.066ZM800.488 561.93C797.323 563.83 793.731 564.779 789.712 564.779C785.694 564.779 782.171 563.83 778.937 561.93C775.771 559.962 773.253 557.306 771.354 553.99C769.537 550.59 768.629 546.806 768.629 542.622C768.629 538.439 769.537 534.571 771.354 531.255C773.253 527.855 775.771 525.213 778.937 523.314C782.171 521.346 785.763 520.355 789.712 520.355C793.662 520.355 797.337 521.346 800.488 523.314C803.653 525.213 806.131 527.855 807.947 531.255C809.764 534.571 810.672 538.37 810.672 542.622C810.672 546.875 809.764 550.604 807.947 553.99C806.131 557.306 803.64 559.949 800.488 561.93Z" fill="#F3EFE6"/><path d="M733.581 513.834C729.164 511.068 723.865 509.691 717.7 509.691C711.535 509.691 705.933 511.109 701.117 513.958C696.3 516.724 692.502 520.591 689.735 525.573C687.052 530.472 685.703 536.156 685.703 542.638C685.703 549.12 687.121 554.721 689.969 559.703C692.887 564.602 696.878 568.469 701.942 571.318C707.076 574.084 712.925 575.46 719.475 575.46C723.108 575.46 726.893 574.786 730.843 573.451C734.875 572.102 738.233 570.368 740.917 568.235C742.265 567.203 742.885 565.978 742.816 564.561C742.733 563.143 742.031 561.836 740.683 560.652C739.65 559.785 738.426 559.386 737.008 559.469C735.659 559.469 734.407 559.909 733.21 560.776C731.627 561.96 729.535 563.033 726.934 563.969C724.402 564.836 721.925 565.276 719.475 565.276C714.975 565.276 710.984 564.286 707.502 562.318C704.02 560.35 701.296 557.652 699.328 554.267C698.006 551.996 697.139 549.505 696.699 546.808H741.742C743.325 546.808 744.619 546.34 745.651 545.39C746.683 544.358 747.192 543.106 747.192 541.606C747.192 535.371 746.009 529.88 743.642 525.132C741.343 520.316 737.999 516.559 733.568 513.875L733.581 513.834ZM706.099 522.834C709.333 520.866 713.214 519.875 717.714 519.875C721.663 519.875 725.021 520.784 727.788 522.6C730.554 524.417 732.687 526.908 734.187 530.059C735.247 532.247 735.935 534.656 736.293 537.284H696.892C697.305 535.041 697.938 532.936 698.887 531.009C700.552 527.527 702.961 524.802 706.112 522.834H706.099Z" fill="#F3EFE6"/><path d="M669.101 563.117H665.068C662.536 563.117 660.403 562.057 658.669 559.924C656.935 557.791 656.068 555.149 656.068 551.983V522.725H666.142C667.793 522.725 669.142 522.257 670.174 521.308C671.206 520.358 671.715 519.175 671.715 517.757C671.715 516.174 671.206 514.908 670.174 513.973C669.142 513.023 667.807 512.555 666.142 512.555H656.068V495.49C656.068 493.756 655.517 492.325 654.416 491.224C653.315 490.123 651.884 489.559 650.15 489.559C648.416 489.559 646.985 490.109 645.884 491.224C644.783 492.325 644.219 493.756 644.219 495.49V512.555H638.769C637.104 512.555 635.769 513.023 634.737 513.973C633.705 514.922 633.195 516.188 633.195 517.757C633.195 519.175 633.705 520.358 634.737 521.308C635.769 522.257 637.104 522.725 638.769 522.725H644.219V551.983C644.219 556.332 645.127 560.241 646.944 563.709C648.76 567.191 651.251 569.943 654.403 572.007C657.568 573.975 661.119 574.966 665.068 574.966H667.201C669.252 574.966 670.917 574.416 672.183 573.301C673.518 572.2 674.193 570.769 674.193 569.035C674.193 567.301 673.683 565.869 672.651 564.768C671.702 563.667 670.518 563.103 669.101 563.103V563.117Z" fill="#F3EFE6"/></svg></div>
  <div class="sgrp sga">Разделы</div>
- <nav id="amenu" aria-label="Разделы Алисы"></nav>
+ <nav id="amenu" aria-label="Разделы"></nav>
  <div class="sgrp sgt">Команда</div>
- <div id="tabs"><button type="button" data-p="alisa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.6-3.8 3.7-5.7 7.5-5.7s6.9 1.9 7.5 5.7"/></svg>Алиса</button><button type="button" data-p="hilda"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.6-3.8 3.7-5.7 7.5-5.7s6.9 1.9 7.5 5.7"/></svg>Hilda</button><button type="button" data-p="artem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.6-3.8 3.7-5.7 7.5-5.7s6.9 1.9 7.5 5.7"/></svg>Artem</button></div>
+ <div id="tabs"></div>
+<button type="button" id="sout">Выйти / Sign out</button>
 </aside>
+<div id="login" role="dialog" aria-modal="true" aria-labelledby="lgT"><form id="lgF" novalidate>
+ <h1 id="lgT">Buba Tea</h1>
+ <p id="lgP">Введите почту, и мы пришлём код.<br><span>Enter your email and we will send you a code.</span></p>
+ <div id="lg1"><label for="lgE">Почта / Email</label><input id="lgE" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"></div>
+ <div id="lg2" hidden><label for="lgC">Код из письма / Code from the email</label><input id="lgC" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+ <div id="lgM" role="status"></div>
+ <button type="submit" id="lgB">Получить код / Get a code</button>
+ <button type="button" id="lgR" hidden>Другая почта или новый код / Another email or a new code</button>
+</form></div>
 <div id="sideBg"></div>
 <div id="vp"><div id="stage"><svg id="links" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
 <div id="loading">Загружаем схему из таблицы…</div>
@@ -743,10 +773,10 @@ body.studio #studio{background:#F3EFE6;padding:20px 22px 60px}
 <script>
 "use strict";
 /* ---------- settings ---------- */
-var SHEET_ID = "1x_hVou_2zFN-nK6HHp8DlVqhDIN3nuiOvzuvjve9jec";
+var SHEET_ID = ""; // filled in after the sign-in, for the owner only
 var ROOT_TEXT = "Buba Tea Чангу — маркетинг";
 var TABS = {map:"Map", metrics:"Metrics", weekly:"Weekly metrics", focus:"Focus"};
-/* Projects on Alisa's tab (sheet column "Project"; an empty cell = Canggu). A project with no rows shows "скоро". */
+
 var PROJECTS = {
  canggu:{name:"Чангу", title:"Buba Tea Чангу — схема маркетинга", root:"Buba Tea Чангу — маркетинг", alias:["canggu","чангу"]},
  ubud:{name:"Убуд", title:"Buba Tea Убуд — схема маркетинга", root:"Buba Tea Убуд — маркетинг", alias:["ubud","убуд"]},
@@ -767,7 +797,7 @@ var TIME_ZONE = "Asia/Makassar", TIME_ZONE_NAME = "Bali time", TIME_ZONE_NAME_RU
 var STATUS_ORDER = ["g","y","r","w"];
 var STATUS_EMO = {g:"🟢", y:"🟡", r:"🔴", w:"⚪"};
 function stDot(k){ return '<i class="sdot s-'+k+'" aria-hidden="true"></i>'; } // drawn status dot, muted to the Green Matcha palette (21.12)
-/* Alisa's map is in Russian since 16.12; English status words still work */
+
 var STATUS_WORDS = {g:["working","done","ok","работает","готово","сделано"], y:["in progress","weak","waiting","paused","в процессе","в работе","слабо","ждём","ждем","пауза","на паузе"],
  r:["stuck","not started","stopped","unknown","blocked","застряло","не начато","остановлено","неизвестно","заблокировано"], w:["planned","idea","в планах","запланировано","план","идея"]};
 var PALETTE = ["#707C4F","#6D4930","#8E9A5E","#A67C52","#424106","#9C8A5A","#5E6B3C","#8C6D4F"]; // Green Matcha (21.12)
@@ -1127,10 +1157,7 @@ function estimateSize(n){
  var maxChars = Math.floor(292/cw), lines = Math.max(1, Math.ceil(plain.length/maxChars)) + (n.weekly ? n.weekly.length : 0);
  return {w: Math.min(300, plain.length*cw+10), h: lines*lh+7};
 }
-/* ---------- Alisa: 3 metrics at the very top of her tab (sheet tab "Alisa metrics", Russian) ----------
-   One row per metric per week: Metric | Week (Mon DD.MM.YYYY) | Period | Result | Comment | Owner (+ optional Quota). Any row order works.
-   Drawn like Hilda's weekly numbers (16.12): one chart per metric, a bar per week, tap a bar = that week's comment.
-   No quota: a bar is green when the week is better than the week before (orders / reach up; budget down), red when worse. */
+
 var AM = {tab:"Alisa metrics", gid:5103, weeks:6};
 var AM_MON = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
 function amKind(name){
@@ -1140,7 +1167,7 @@ function amKind(name){
 var AM_LABEL = {orders:"Заказы в неделю", reach:"Охват маркетинга (просмотры)", budget:"Бюджет маркетинга"};
 function amWeek(mon){
  var a = dayParts(mon), b = dayParts(mon+6);
- return a.m===b.m ? a.d+"–"+b.d+" "+AM_MON[b.m-1] : a.d+" "+AM_MON[a.m-1]+" – "+b.d+" "+AM_MON[b.m-1];
+ return a.m===b.m ? a.d+"–"+b.d+" "+AM_monName(b.m-1) : a.d+" "+AM_monName(a.m-1)+" – "+b.d+" "+AM_monName(b.m-1);
 }
 function amFmt(n){ return n == null ? "—" : String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
 function amVal(kind, w){
@@ -1253,18 +1280,27 @@ function amPopHTML(A, pop){
   '<div class="pb2"><a class="sm" href="'+esc(sheet)+'" target="_blank" rel="noopener">Открыть в таблице ↗</a><button type="button" class="lnk" data-amx="1">Закрыть</button></div></div>';
 }
 
-/* ---------- people tabs (Alisa = the map above; Hilda = week planner + weekly numbers, in English) ---------- */
-var PEOPLE = {
- alisa:{name:"Alisa", kind:"map"}, // her tab button and the whole map tab are in Russian (16.12)
- hilda:{name:"Hilda", kind:"tasks", title:"Hilda — week plan and weekly numbers", tasksTab:"Hilda tasks", tasksGid:5100, metricsTab:"Hilda metrics", metricsGid:5101, nopostTab:"Visited, no post", nopostGid:5102},
- artem:{name:"Artem", kind:"todo", title:"Artem — marketing"}
-};
-var PEOPLE_ORDER = ["alisa","hilda","artem"];
+/* ---------- pages: who sees what comes from the script after the sign-in (sheet tab "Access") ---------- */
+var PEOPLE = {}, PEOPLE_ORDER = [], ME = {name:"", owner:false}, LANG = "en";
+var RU_TEXT = {"Repeats every week": "Повторяется каждую неделю", "Delete (owner only)": "Удалить (только владелец)", "Delete? ": "Удалить? ", "Edit": "Изменить", "Yes": "Да", "No": "Нет", "before this action started": "это действие ещё не началось", "not done": "не сделано", "to do": "сделать", "done late, ": "сделано позже, ", "done": "сделано", "Done": "Готово", "Delete": "Удалить", "added by ": "добавлено: ", "New deadline": "Новый срок", "Save": "Сохранить", "Cancel": "Отмена", "Change the deadline": "Изменить срок", "Move the deadline to ": "Перенести срок на ", "→ next week": "→ на след. неделю", "deadline ": "срок ", "Outcome (what should come out of it)": "Что должно получиться", "Outcome": "Что должно получиться", "Result": "Результат", "Task": "Задача", "Starts in the week of": "Начинается с недели", "Deadline": "Срок", "Previous week": "Предыдущая неделя", "Next week": "Следующая неделя", "back to this week": "к текущей неделе", "this week only": "только эта неделя", "this week": "эта неделя", "Total ": "Всего ", "Mon–Fri": "Пн–Пт", "+ add new": "+ добавить", "Nothing here this week.": "На этой неделе пусто.", "Overdue tasks show up here when this week comes.": "Просроченные задачи появятся здесь, когда наступит эта неделя.", "Overdue": "Просрочено", "Nothing overdue. 🎉": "Просроченных нет. 🎉", "Adding tasks and ticking boxes will work here once the page is connected to the sheet.": "Сохранение пока не подключено.", "no value": "нет числа", "No numbers for a full week yet. Tap a week to see it.": "Чисел за полную неделю пока нет. Нажмите на неделю, чтобы открыть её.", "No numbers for a full month yet. Tap a month to see it.": "Чисел за полный месяц пока нет. Нажмите на месяц, чтобы открыть его.", "Last week with a number (": "Последняя неделя с числом (", "Last full week (": "Последняя полная неделя (", "Last full month (": "Последний полный месяц (", "met ✓": "выполнено ✓", "not met ✗": "не выполнено ✗", "less than before ✓": "меньше, чем раньше ✓", "more than before ✗": "больше, чем раньше ✗", "the same as before": "столько же, сколько раньше", "Add the first metric in the sheet.": "Метрик пока нет.", "quota ": "цель ", " / week": " в неделю", " / month": " в месяц", "no quota yet": "цели пока нет", "no quota set": "цель не задана", "less is better": "чем меньше, тем лучше", "quota met ✓": "цель выполнена ✓", "below quota ✗": "ниже цели ✗", "above the limit ✗": "выше лимита ✗", "week in progress": "неделя идёт", "month in progress": "месяц идёт", "Period ": "Период ", "Close": "Закрыть", "Value": "Значение", "Quota (this week only)": "Цель (только эта неделя)", "Quota (this month only)": "Цель (только этот месяц)", "Quota": "Цель", "Comment": "Комментарий", " (default)": " (обычная)", "not set": "не задана", "default": "обычная", "none": "нет", "Typing numbers right here will work once the page is connected to the sheet.": "Сохранение пока не подключено.", "Weekly numbers": "Метрики", "· quotas are set by the owner": "· цели ставит владелец", "quota": "цель", "has a comment": "есть комментарий", "Tap a week to see it": "Нажмите на неделю или месяц, чтобы открыть", "better than before": "лучше, чем раньше", "worse than before": "хуже, чем раньше", "Open the sheet ↗": "Открыть таблицу ↗", " open": " открыто", " of ": " из ", " days": " дн.", " late": "", " week": " нед.", " weeks": " нед.", " · done ": " · сделано ", "in progress": "идёт", "Add the first value": "Добавьте первое число", " by week": " по периодам", "Tasks": "Задачи", "Regular actions": "Повторяющиеся задачи", "Learning": "Обучение", "Refresh": "Обновить", "Last updated: ": "Обновлено: ", "Team": "Команда", "Loading the plan…": "Загружаем план…", "The plan could not be loaded yet.": "План пока не загрузился.", "Can't read the plan right now (": "Не получается прочитать план (", "Showing the last loaded version; it will try again in a minute.": "Показана последняя загруженная версия, попробуем снова через минуту.", "It will try again in a minute.": "Попробуем снова через минуту.", "no connection": "нет связи", "Not saved: ": "Не сохранено: ", ". Please try again.": ". Попробуйте ещё раз.", "Saving… “": "Сохраняем… «", "Saved: “": "Сохранено: «", "” → deadline ": "» → срок ", "” is now due ": "», новый срок ", " (week of ": " (неделя с ", "Please write the task and pick a date.": "Напишите задачу и выберите дату.", "Please pick a date.": "Выберите дату.", "Tick boxes, add tasks, change a deadline (tap its date) or move a task to next week, and type the numbers right here. The page reloads every minute.": "Отмечайте готовое, добавляйте задачи, меняйте срок (нажмите на дату), переносите на следующую неделю и вписывайте числа прямо здесь. Страница обновляется каждую минуту.", "Could not read the numbers. The plan is up to date.": "Не удалось прочитать метрики. План актуален."};
+function trL(s){ return LANG === "ru" && RU_TEXT[s] != null ? RU_TEXT[s] : s; }
+function dowName(i){ return LANG === "ru" ? RU_DOW[i] : DOW[i]; }
+function monName(i){ return LANG === "ru" ? RU_MON[i].slice(0,3).toLowerCase() : MON[i]; }
+function setPeople(me){ // me = the script's answer: {name, owner, sheet, pages:[{key,name,title,kind,tabs}]}
+ PEOPLE = {}; PEOPLE_ORDER = []; ME = {name:me.name || "", owner:!!me.owner, key:me.key || ""}; SHEET_ID = me.sheet || "";
+ (me.pages || []).forEach(function(p){
+  var f = function(re){ return (p.tabs || []).filter(function(t){ return re.test(t); })[0] || ""; }, k = String(p.key);
+  if (PEOPLE[k]) return;
+  PEOPLE[k] = p.kind === "map" ? {name:p.name, kind:"map"} :
+   {name:p.name, kind:"tasks", lang:/ru$/.test(p.kind) ? "ru" : "en", title:p.title || p.name, tasksTab:f(/tasks$/i), metricsTab:f(/metrics$/i), nopostTab:f(/no post/i)};
+  PEOPLE_ORDER.push(k);
+ });
+}
+function firstPage(){ return PEOPLE[ME.key] ? ME.key : PEOPLE_ORDER[0] || ""; }
 var DAY_MS = 864e5, MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-/* Write access goes through a Google Apps Script web app (apps_script_save.gs); only delete needs Alisa's PIN.
-   Empty = the Hilda tab is read-only. Never put a PIN or token in this file. */
-var SAVE_URL = "https://script.google.com/macros/s/AKfycbwVD-UUu011agD0L5IrZrBbNhzds6WDuMRqjLh3KZRA57ABSjbq1btKVfY2_w_-Kjkv/exec";
-function personFromHash(h){ h = String(h||"").replace(/^#/,"").toLowerCase(); return PEOPLE[h] ? h : "alisa"; }
+/* Reading and saving both go through the script; it checks the sign-in and the rights. Never put an email, PIN or token in this file. */
+var SAVE_URL = "https://script.google.com/macros/s/AKfycbxKF8RcyGe_NRSlq1uVwrmirNdfq0il0-tZk8LjzIXTH8BjBdRzGgoMfF3muQb3UA1vog/exec";
+function personFromHash(h){ h = String(h||"").replace(/^#/,"").toLowerCase(); return PEOPLE[h] ? h : firstPage(); }
 function ymdToDay(y, m, d){ return Date.UTC(y, m-1, d) / DAY_MS; } // whole days since epoch
 function parseDay(s, today){ // "15.12.2026", "15.12.26", "15.12", "2026-12-15" -> day number or null
  s = String(s||"").trim(); var m, y;
@@ -1281,17 +1317,17 @@ function dayParts(n){ var t = new Date(n*DAY_MS); return {y:t.getUTCFullYear(), 
 function mondayOf(n){ return n - dayParts(n).w; }
 function weekLabelOf(mon){
  var a = dayParts(mon), b = dayParts(mon+6);
- return a.m===b.m ? a.d+"–"+b.d+" "+MON[b.m-1] : a.d+" "+MON[a.m-1]+"–"+b.d+" "+MON[b.m-1];
+ return a.m===b.m ? a.d+"–"+b.d+" "+monName(b.m-1) : a.d+" "+monName(a.m-1)+"–"+b.d+" "+monName(b.m-1);
 }
 function dm(n){ var p = dayParts(n); return (p.d<10?"0":"")+p.d+"."+(p.m<10?"0":"")+p.m; }
 function dmy(n){ var p = dayParts(n); return dm(n)+"."+p.y; }
 function isoDay(n){ var p = dayParts(n); return p.y+"-"+(p.m<10?"0":"")+p.m+"-"+(p.d<10?"0":"")+p.d; }
-function shortDay(n){ return DOW[dayParts(n).w]+" "+dm(n); }
+function shortDay(n){ return dowName(dayParts(n).w)+" "+dm(n); }
 function isTicked(s){ return /^(true|yes|y|x|v|✓|✔|☑|done|1)$/i.test(String(s||"").trim()); }
 
-/* ----- week planner (sheet "Hilda tasks") ----- */
+
 var SECTIONS = ["Tasks","Regular actions","Learning"];
-var SIDE_SECTION = "Bloggers (from Marta)"; // small list on the right: blogger / partner chats Marta passes on
+var SIDE_SECTION = "Bloggers (from Marta)";
 function isRoutine(sec){ return /regular|routine|daily/i.test(String(sec||"")); }
 function isSide(sec){ return /blogger|from marta/i.test(String(sec||"")) && !isRoutine(sec); }
 function parsePlan(tab, today){
@@ -1314,8 +1350,7 @@ function parsePlan(tab, today){
   }
   items.push(it);
  });
- /* A regular action repeats by itself every week, so the same action written again in a later row (a daily copy) is the
-    same action: its ticks join the first row and the copy is not shown (Alisa 18.12: copies piled up in next week's list). */
+ 
  var first = {};
  items.forEach(function(it){
   if (!it.routine || it.deleted != null) return;
@@ -1336,10 +1371,10 @@ function nextWeekDay(due, today){ return Math.max(mondayOf(due), mondayOf(today)
      ticked later, it shows green in the Overdue column of the week it was done, then disappears;
    - a regular action shows in every week from the week of its deadline (= start), with Mon–Fri ticks (days before the start: "–");
      a deleted one (date in "Deleted") is gone from the week it was deleted in, older weeks keep it. */
-function weekPlan(items, W, today){
+function weekPlan(items, W, today, noSide){
  var curW = mondayOf(today), secs = {}, order = [], overdue = [];
  function sec(name){ var k = norm(name); if (!secs[k]){ secs[k] = {name:name, routine:isRoutine(name), side:isSide(name), rows:[], done:0}; order.push(secs[k]); } return secs[k]; }
- SECTIONS.forEach(sec); sec(SIDE_SECTION);
+ SECTIONS.forEach(sec); if (!noSide) sec(SIDE_SECTION);
  items.forEach(function(it){
   if (it.routine){
    if (it.deleted != null && (it.deleted < 0 || mondayOf(it.deleted) <= W)) return; // gone from the week it was deleted in
@@ -1366,9 +1401,7 @@ function weekPlan(items, W, today){
  overdue.sort(function(a,b){ return b.bangs - a.bangs || a.it.due - b.it.due || a.it.row - b.it.row; });
  return {W:W, sections:order, overdue:overdue, isCur: W===curW, isPast: W < curW, isFuture: W > curW};
 }
-/* ----- blogger nick links (Bloggers (from Marta) tickets) -----
-   The sheet column "Links" lists the nicks of a ticket: "ig:nick, tt:nick" (or a full profile link).
-   Without it the page guesses: @nick, a nick right after IG / TT / TikTok / Instagram, or a nick-looking word (has . _ or a digit). */
+
 function profileUrl(nick, plat){ return plat === "tt" ? "https://www.tiktok.com/@"+nick : "https://www.instagram.com/"+nick+"/"; }
 function platKey(s){ s = String(s||"").toLowerCase(); return /^(tt|tiktok)$/.test(s) ? "tt" : /^(ig|insta|instagram)$/.test(s) ? "ig" : ""; }
 function parseLinks(s){
@@ -1455,155 +1488,169 @@ function nopostHTML(N){
 function bangs(n){ return n > 5 ? "!!!!!+" : new Array(n+1).join("!"); }
 function rowHTML(r, o, today){
  var it = r.it, id = esc(it.id), w = o.canWrite;
- var tick = r.routine ? '<span class="ri" title="Repeats every week">↻</span>' :
-  '<input type="checkbox" class="tk" data-tick="'+id+'" aria-label="Done"'+(it.done ? ' checked' : '')+(w ? '' : ' disabled')+'>';
+ var tick = r.routine ? '<span class="ri" title="'+trL("Repeats every week")+'">↻</span>' :
+  '<input type="checkbox" class="tk" data-tick="'+id+'" aria-label="'+trL("Done")+'"'+(it.done ? ' checked' : '')+(w ? '' : ' disabled')+'>';
  var tools = '';
- if (w) tools += ' <button type="button" class="ib" data-edit="'+id+'" title="Edit" aria-label="Edit">✎</button>';
- if (w && o.owner) tools += o.delAsk === it.id ? ' <span class="dq">Delete? <button type="button" class="lnk" data-delyes="'+id+'">Yes</button> <button type="button" class="lnk" data-delno="1">No</button></span>' :
-  ' <button type="button" class="ib del" data-del="'+id+'" title="Delete (Alisa only)" aria-label="Delete">🗑</button>';
+ if (w) tools += ' <button type="button" class="ib" data-edit="'+id+'" title="'+trL("Edit")+'" aria-label="'+trL("Edit")+'">✎</button>';
+ if (w && o.owner) tools += o.delAsk === it.id ? ' <span class="dq">'+trL("Delete? ")+'<button type="button" class="lnk" data-delyes="'+id+'">'+trL("Yes")+'</button> <button type="button" class="lnk" data-delno="1">'+trL("No")+'</button></span>' :
+  ' <button type="button" class="ib del" data-del="'+id+'" title="'+trL("Delete (owner only)")+'" aria-label="'+trL("Delete")+'">🗑</button>';
  var last;
  if (r.routine){
   last = '<div class="dys">' + r.days.map(function(d){
-   var lab = DOW[dayParts(d.day).w].charAt(0);
-   if (d.st==="na") return '<button type="button" class="dbx na" title="'+shortDay(d.day)+': before this action started" disabled>–</button>';
-   return '<button type="button" class="dbx '+d.st+'" data-rtick="'+id+':'+d.day+'" title="'+shortDay(d.day)+': '+(d.st==="done"?"done":d.st==="missed"?"not done":"to do")+'"'+
+   var lab = dowName(dayParts(d.day).w).charAt(0);
+   if (d.st==="na") return '<button type="button" class="dbx na" title="'+shortDay(d.day)+': '+trL("before this action started")+'" disabled>–</button>';
+   return '<button type="button" class="dbx '+d.st+'" data-rtick="'+id+':'+d.day+'" title="'+shortDay(d.day)+': '+(d.st==="done"?trL("done"):d.st==="missed"?trL("not done"):trL("to do"))+'"'+
     ((w && d.day <= today) ? '' : ' disabled')+'>'+(d.st==="done" ? '✓' : lab)+'</button>';
-  }).join("") + '</div><div class="dd">'+r.got+' of '+(r.need != null ? r.need : 5)+' days</div>';
+  }).join("") + '</div><div class="dd">'+r.got+''+trL(" of ")+''+(r.need != null ? r.need : 5)+''+trL(" days")+'</div>';
  } else {
   last = '<div class="dd">'+dueHTML(it, o)+'</div>'+
-   (r.state==="late" ? '<div class="tag bad">'+(r.lateDone!=null ? 'done late, '+dm(r.lateDone) : 'not done')+'</div>' :
-    r.state==="done" ? '<div class="tag ok">done'+(it.doneOn!=null ? ' '+dm(it.doneOn) : '')+'</div>' : '')+
+   (r.state==="late" ? '<div class="tag bad">'+(r.lateDone!=null ? ''+trL("done late, ")+''+dm(r.lateDone) : ''+trL("not done")+'')+'</div>' :
+    r.state==="done" ? '<div class="tag ok">'+trL("done")+''+(it.doneOn!=null ? ' '+dm(it.doneOn) : '')+'</div>' : '')+
    moveHTML(it, o, today);
  }
  return '<div class="tr st-'+r.state+(r.routine?' rt':'')+'">'+
   '<div class="c0">'+tick+'</div>'+
-  '<div class="ct">'+esc(it.task)+tools+(it.by ? '<div class="by">added by '+esc(it.by)+(it.added!=null ? ', '+dm(it.added) : '')+'</div>' : '')+'</div>'+
+  '<div class="ct">'+esc(it.task)+tools+(it.by ? '<div class="by">'+trL("added by ")+''+esc(it.by)+(it.added!=null ? ', '+dm(it.added) : '')+'</div>' : '')+'</div>'+
   '<div class="co">'+esc(it.outcome||"")+'</div><div class="cr">'+esc(it.result||"")+'</div>'+
   '<div class="cd">'+last+'</div></div>';
 }
-/* deadline: tap the date to change it (date picker); "→ next week" on every task not done yet (Alisa 18.12) */
+
 function dueHTML(it, o, pre){
  if (!o.canWrite) return (pre||'')+shortDay(it.due);
- if (o.dlEdit === it.id) return '<span class="dlf"><input type="date" id="dl_d" value="'+isoDay(it.due)+'" aria-label="New deadline"> '+
-  '<button type="button" class="dls" data-dlsave="'+esc(it.id)+'">Save</button> <button type="button" class="lnk" data-cancel="1">Cancel</button></span>';
- return '<button type="button" class="dlb" data-dl="'+esc(it.id)+'" title="Change the deadline">'+(pre||'')+shortDay(it.due)+' 📅</button>';
+ if (o.dlEdit === it.id) return '<span class="dlf"><input type="date" id="dl_d" value="'+isoDay(it.due)+'" aria-label="'+trL("New deadline")+'"> '+
+  '<button type="button" class="dls" data-dlsave="'+esc(it.id)+'">'+trL("Save")+'</button> <button type="button" class="lnk" data-cancel="1">'+trL("Cancel")+'</button></span>';
+ return '<button type="button" class="dlb" data-dl="'+esc(it.id)+'" title="'+trL("Change the deadline")+'">'+(pre||'')+shortDay(it.due)+' 📅</button>';
 }
 function moveHTML(it, o, today){
  if (!o.canWrite || it.routine || it.done || o.dlEdit === it.id) return '';
  var nd = nextWeekDay(it.due, today);
- return ' <button type="button" class="nwk" data-mv="'+esc(it.id)+'" title="Move the deadline to '+shortDay(nd)+'">→ next week</button>';
+ return ' <button type="button" class="nwk" data-mv="'+esc(it.id)+'" title="'+trL("Move the deadline to ")+''+shortDay(nd)+'">'+trL("→ next week")+'</button>';
 }
 function delTools(id, o){
- return o.delAsk === id ? ' <span class="dq">Delete? <button type="button" class="lnk" data-delyes="'+esc(id)+'">Yes</button> <button type="button" class="lnk" data-delno="1">No</button></span>' :
-  ' <button type="button" class="ib del" data-del="'+esc(id)+'" title="Delete (Alisa only)" aria-label="Delete">🗑</button>';
+ return o.delAsk === id ? ' <span class="dq">'+trL("Delete? ")+'<button type="button" class="lnk" data-delyes="'+esc(id)+'">'+trL("Yes")+'</button> <button type="button" class="lnk" data-delno="1">'+trL("No")+'</button></span>' :
+  ' <button type="button" class="ib del" data-del="'+esc(id)+'" title="'+trL("Delete (owner only)")+'" aria-label="'+trL("Delete")+'">🗑</button>';
 }
 function sideRowHTML(it, state, bangN, doneOn, o, today){
  var id = esc(it.id), w = o.canWrite;
- return '<div class="si st-'+state+'"><div class="oh">'+(bangN ? '<span class="bang" title="'+bangN+(bangN===1?' week':' weeks')+' late">'+bangs(bangN)+'</span>' : '')+
-  '<input type="checkbox" class="tk" data-tick="'+id+'" aria-label="Done"'+(it.done ? ' checked' : '')+(w ? '' : ' disabled')+'> <span>'+taskHTML(it)+
-  (w ? ' <button type="button" class="ib" data-edit="'+id+'" title="Edit" aria-label="Edit">✎</button>' : '')+(w && o.owner ? delTools(it.id, o) : '')+'</span></div>'+
+ return '<div class="si st-'+state+'"><div class="oh">'+(bangN ? '<span class="bang" title="'+bangN+(bangN===1?''+trL(" week")+'':''+trL(" weeks")+'')+''+trL(" late")+'">'+bangs(bangN)+'</span>' : '')+
+  '<input type="checkbox" class="tk" data-tick="'+id+'" aria-label="'+trL("Done")+'"'+(it.done ? ' checked' : '')+(w ? '' : ' disabled')+'> <span>'+taskHTML(it)+
+  (w ? ' <button type="button" class="ib" data-edit="'+id+'" title="'+trL("Edit")+'" aria-label="'+trL("Edit")+'">✎</button>' : '')+(w && o.owner ? delTools(it.id, o) : '')+'</span></div>'+
   (it.result ? '<div class="sr">'+esc(it.result)+'</div>' : '')+
-  '<div class="by">'+(state==="done" ? '<span class="ok">done'+(doneOn!=null ? ' '+dm(doneOn) : '')+'</span> · ' : state==="late" ? '<span class="bad">not done</span> · ' : '')+dueHTML(it, o, 'deadline ')+moveHTML(it, o, today)+'</div></div>';
+  '<div class="by">'+(state==="done" ? '<span class="ok">'+trL("done")+''+(doneOn!=null ? ' '+dm(doneOn) : '')+'</span> · ' : state==="late" ? '<span class="bad">'+trL("not done")+'</span> · ' : '')+dueHTML(it, o, ''+trL("deadline ")+'')+moveHTML(it, o, today)+'</div></div>';
 }
 function formHTML(sec, W, today, it){
  var def = it ? (it.routine ? it.start : it.due) : (mondayOf(today) === W ? today : W+4);
  var key = it ? 'data-editsave="'+esc(it.id)+'"' : 'data-addsave="'+esc(sec)+'"';
  return '<div class="addf">'+
-  '<input id="af_t" placeholder="Task" value="'+esc(it ? it.task : "")+'">'+
-  '<input id="af_o" placeholder="Outcome (what should come out of it)" value="'+esc(it ? it.outcome : "")+'">'+
-  '<input id="af_r" placeholder="Result" value="'+esc(it ? it.result : "")+'">'+
-  '<label class="afd">'+(isRoutine(sec) ? 'Starts in the week of' : 'Deadline')+' <input id="af_d" type="date" value="'+isoDay(def)+'"></label>'+
-  '<div class="afb"><button type="button" class="psave" '+key+'>Save</button> <button type="button" class="lnk" data-cancel="1">Cancel</button></div></div>';
+  '<input id="af_t" placeholder="'+trL("Task")+'" value="'+esc(it ? it.task : "")+'">'+
+  '<input id="af_o" placeholder="'+trL("Outcome (what should come out of it)")+'" value="'+esc(it ? it.outcome : "")+'">'+
+  '<input id="af_r" placeholder="'+trL("Result")+'" value="'+esc(it ? it.result : "")+'">'+
+  '<label class="afd">'+(isRoutine(sec) ? ''+trL("Starts in the week of")+'' : ''+trL("Deadline")+'')+' <input id="af_d" type="date" value="'+isoDay(def)+'"></label>'+
+  '<div class="afb"><button type="button" class="psave" '+key+'>'+trL("Save")+'</button> <button type="button" class="lnk" data-cancel="1">'+trL("Cancel")+'</button></div></div>';
 }
 function plannerHTML(P, plan, ui, today, o, nop){
- var W = plan.W, sheet = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.tasksGid;
- var h = '<div class="wsw"><button type="button" data-wk="-1" aria-label="Previous week">◀</button><span class="wl">'+dmy(W)+' – '+dmy(W+6)+'</span>'+
-  '<button type="button" data-wk="1" aria-label="Next week">▶</button>'+(plan.isCur ? '<span class="sw">this week</span>' : '<button type="button" class="lnk" data-wk="0">back to this week</button>')+'</div>';
- if (!o.canWrite) h += '<div class="ro">Adding tasks and ticking boxes will work here once the page is connected to the sheet. Until then Alisa can <a href="'+sheet+'" target="_blank" rel="noopener">edit in the sheet ↗</a></div>';
+ var W = plan.W;
+ var h = '<div class="wsw"><button type="button" data-wk="-1" aria-label="'+trL("Previous week")+'">◀</button><span class="wl">'+dmy(W)+' – '+dmy(W+6)+'</span>'+
+  '<button type="button" data-wk="1" aria-label="'+trL("Next week")+'">▶</button>'+(plan.isCur ? '<span class="sw">'+trL("this week")+'</span>' : '<button type="button" class="lnk" data-wk="0">'+trL("back to this week")+'</button>')+'</div>';
+ if (!o.canWrite) h += '<div class="ro">'+trL("Adding tasks and ticking boxes will work here once the page is connected to the sheet.")+'</div>';
  if (ui.err) h += '<div class="pmsg">'+esc(ui.err)+'</div>';
  else if (ui.note) h += '<div class="pnote">'+esc(ui.note)+'</div>';
- h += '<div class="pl"><div class="plm">';
+ h += '<div class="pl'+(P.nopostTab ? '' : ' n2')+'"><div class="plm">';
  plan.sections.forEach(function(s){
   if (s.side) return;
   var tot = s.rows.length;
-  h += '<div class="sec"><div class="sh"><b>'+esc(s.name)+'</b><span>'+(tot ? 'Total '+tot+' · done '+s.done : '')+'</span></div>';
-  if (tot) h += '<div class="thead"><span></span><span>Task</span><span>Outcome</span><span>Result</span><span>'+(s.routine ? 'Mon–Fri' : 'Deadline')+'</span></div>';
+  h += '<div class="sec"><div class="sh"><b>'+esc(trL(s.name))+'</b><span>'+(tot ? ''+trL("Total ")+''+tot+''+trL(" · done ")+''+s.done : '')+'</span></div>';
+  if (tot) h += '<div class="thead"><span></span><span>'+trL("Task")+'</span><span>'+trL("Outcome")+'</span><span>'+trL("Result")+'</span><span>'+(s.routine ? ''+trL("Mon–Fri")+'' : ''+trL("Deadline")+'')+'</span></div>';
   s.rows.forEach(function(r){ h += (ui.editing && ui.editing === r.it.id) ? formHTML(s.name, W, today, r.it) : rowHTML(r, o, today); });
-  if (o.canWrite) h += ui.adding === s.name ? formHTML(s.name, W, today, null) : '<button type="button" class="addb" data-add="'+esc(s.name)+'">+ add new</button>';
-  else if (!tot) h += '<div class="empty">Nothing here this week.</div>';
+  if (o.canWrite) h += ui.adding === s.name ? formHTML(s.name, W, today, null) : '<button type="button" class="addb" data-add="'+esc(s.name)+'">'+trL("+ add new")+'</button>';
+  else if (!tot) h += '<div class="empty">'+trL("Nothing here this week.")+'</div>';
   h += '</div>';
  });
  var mainOver = plan.overdue.filter(function(x){ return !isSide(x.it.section); }),
   sideOver = plan.overdue.filter(function(x){ return isSide(x.it.section); });
- h += '</div><div class="plo"><div class="sh od"><b>Overdue</b><span>'+(mainOver.length ? mainOver.filter(function(x){ return x.state!=="done"; }).length+' open' : '')+'</span></div>';
- if (plan.isFuture) h += '<div class="empty">Overdue tasks show up here when this week comes.</div>';
- else if (!mainOver.length) h += '<div class="empty">Nothing overdue. 🎉</div>';
+ h += '</div><div class="plo"><div class="sh od"><b>'+trL("Overdue")+'</b><span>'+(mainOver.length ? mainOver.filter(function(x){ return x.state!=="done"; }).length+''+trL(" open")+'' : '')+'</span></div>';
+ if (plan.isFuture) h += '<div class="empty">'+trL("Overdue tasks show up here when this week comes.")+'</div>';
+ else if (!mainOver.length) h += '<div class="empty">'+trL("Nothing overdue. 🎉")+'</div>';
  mainOver.forEach(function(x){
   var it = x.it;
-  h += '<div class="oi st-'+x.state+'"><div class="oh"><span class="bang" title="'+x.bangs+(x.bangs===1?' week':' weeks')+' late">'+bangs(x.bangs)+'</span>'+
-   '<input type="checkbox" class="tk" data-tick="'+esc(it.id)+'" aria-label="Done"'+(it.done ? ' checked' : '')+(o.canWrite ? '' : ' disabled')+'> '+esc(it.task)+
-   (o.owner ? (o.delAsk === it.id ? ' <span class="dq">Delete? <button type="button" class="lnk" data-delyes="'+esc(it.id)+'">Yes</button> <button type="button" class="lnk" data-delno="1">No</button></span>' :
-    ' <button type="button" class="ib del" data-del="'+esc(it.id)+'" title="Delete (Alisa only)" aria-label="Delete">🗑</button>') : '')+'</div>'+
-   '<div class="by">'+dueHTML(it, o, 'deadline ')+' · '+esc(it.section)+(x.state==="done" ? ' · <span class="ok">done '+dm(x.doneOn)+'</span>' : '')+moveHTML(it, o, today)+'</div></div>';
+  h += '<div class="oi st-'+x.state+'"><div class="oh"><span class="bang" title="'+x.bangs+(x.bangs===1?''+trL(" week")+'':''+trL(" weeks")+'')+''+trL(" late")+'">'+bangs(x.bangs)+'</span>'+
+   '<input type="checkbox" class="tk" data-tick="'+esc(it.id)+'" aria-label="'+trL("Done")+'"'+(it.done ? ' checked' : '')+(o.canWrite ? '' : ' disabled')+'> '+esc(it.task)+
+   (o.owner ? (o.delAsk === it.id ? ' <span class="dq">'+trL("Delete? ")+'<button type="button" class="lnk" data-delyes="'+esc(it.id)+'">'+trL("Yes")+'</button> <button type="button" class="lnk" data-delno="1">'+trL("No")+'</button></span>' :
+    ' <button type="button" class="ib del" data-del="'+esc(it.id)+'" title="'+trL("Delete (owner only)")+'" aria-label="'+trL("Delete")+'">🗑</button>') : '')+'</div>'+
+   '<div class="by">'+dueHTML(it, o, ''+trL("deadline ")+'')+' · '+esc(trL(it.section))+(x.state==="done" ? ' · <span class="ok">'+trL("done")+' '+dm(x.doneOn)+'</span>' : '')+moveHTML(it, o, today)+'</div></div>';
  });
  plan.sections.forEach(function(s){
   if (!s.side) return;
-  // done items leave the list (Alisa 15.12): only open ones stay
+
   var sideOv = sideOver.filter(function(x){ return x.state!=="done" && !x.it.done; }), sideRows = s.rows.filter(function(r){ return r.state!=="done" && !r.it.done; });
   var open = sideRows.length + sideOv.length;
-  h += '<div class="sh sd"><b>'+esc(s.name)+'</b><span>'+(open ? open+' open' : '')+'</span></div>';
+  h += '<div class="sh sd"><b>'+esc(s.name)+'</b><span>'+(open ? open+''+trL(" open")+'' : '')+'</span></div>';
   sideOv.forEach(function(x){ h += (ui.editing && ui.editing === x.it.id) ? formHTML(s.name, W, today, x.it) : sideRowHTML(x.it, x.state, x.bangs, x.doneOn, o, today); });
   sideRows.forEach(function(r){ h += (ui.editing && ui.editing === r.it.id) ? formHTML(s.name, W, today, r.it) : sideRowHTML(r.it, r.state, 0, r.it.doneOn, o, today); });
-  if (!open && !o.canWrite) h += '<div class="empty">Nothing here this week.</div>';
-  if (o.canWrite) h += ui.adding === s.name ? formHTML(s.name, W, today, null) : '<button type="button" class="addb" data-add="'+esc(s.name)+'">+ add new</button>';
+  if (!open && !o.canWrite) h += '<div class="empty">'+trL("Nothing here this week.")+'</div>';
+  if (o.canWrite) h += ui.adding === s.name ? formHTML(s.name, W, today, null) : '<button type="button" class="addb" data-add="'+esc(s.name)+'">'+trL("+ add new")+'</button>';
  });
- h += '</div><div class="plv">'+nopostHTML(nop)+'</div></div>';
- if (o.canWrite) h += '<div class="own">'+(o.owner ? 'Delete mode is on (Alisa): tap 🗑 next to a task. <button type="button" class="lnk" data-owner="off">Turn off</button>' :
-  ui.pinAsk ? '<input type="password" id="opin" placeholder="Alisa\'s delete PIN" autocomplete="off" style="width:150px"> <button type="button" class="lnk" data-ownerok="1">OK</button> <button type="button" class="lnk" data-ownerno="1">Cancel</button>'+(ui.ownErr ? '<div class="pmsg">'+esc(ui.ownErr)+'</div>' : '') :
-  '<button type="button" class="lnk" data-owner="on">Alisa: turn on delete mode</button>')+'</div>';
+ h += '</div>'+(P.nopostTab ? '<div class="plv">'+nopostHTML(nop)+'</div>' : '')+'</div>';
  return h;
 }
 
-/* ----- weekly numbers (sheet "Hilda metrics", one row per metric per week) ----- */
+
 var CHART_WEEKS = 8;
+/* Right-hand columns of the numbers tab: Metric (default quota) | Default quota | Period (week / month) | Better (higher / lower) | Unit.
+   A monthly metric keeps its number on the 1st of the month. "lower" = less is better; without a quota it is compared with the period before. */
+function monthOf(n){ var p = dayParts(n); return ymdToDay(p.y, p.m, 1); }
+function monthBack(n, k){ var p = dayParts(n), m = p.y*12 + p.m-1 - k; return ymdToDay(Math.floor(m/12), m%12 + 1, 1); }
 function hildaMetrics(tab, today){
  if (!tab) return null;
  var H = tab.header;
  var ci = {metric:colIndex(H,["Metric"]), week:colIndex(H,["Week (Mon DD.MM.YYYY)","Week"]), value:colIndex(H,["Value"]),
-  quota:colIndex(H,["Quota (empty = default)","Quota"]), comment:colIndex(H,["Comment"]), dm:colIndex(H,["Metric (default quota)"]), dq:colIndex(H,["Default quota"])};
+  quota:colIndex(H,["Quota (empty = default)","Quota"]), comment:colIndex(H,["Comment"]), dm:colIndex(H,["Metric (default quota)"]), dq:colIndex(H,["Default quota"]),
+  per:colIndex(H,["Period"]), better:colIndex(H,["Better"]), unit:colIndex(H,["Unit"])};
  var cell = function(r, k){ return ci[k] >= 0 && r[ci[k]] != null ? String(r[ci[k]]).trim() : ""; };
  var order = [], by = {};
- function get(name){ var k = norm(name); if (!by[k]){ by[k] = {name:name, quota:"", rows:{}}; order.push(by[k]); } return by[k]; }
- tab.rows.forEach(function(r){ var n = cell(r,"dm"); if (n) get(n).quota = cell(r,"dq"); });
+ function get(name){ var k = norm(name); if (!by[k]){ by[k] = {name:name, quota:"", month:false, lower:false, unit:"", rows:{}}; order.push(by[k]); } return by[k]; }
+ tab.rows.forEach(function(r){ var n = cell(r,"dm"), m; if (!n) return; m = get(n); m.quota = cell(r,"dq"); m.month = /month|мес/i.test(cell(r,"per")); m.lower = /lower|less|меньше/i.test(cell(r,"better")); m.unit = cell(r,"unit"); });
  tab.rows.forEach(function(r, i){
   var n = cell(r,"metric"), d = parseDay(cell(r,"week"), today); if (!n || d == null) return;
-  get(n).rows[mondayOf(d)] = {value:cell(r,"value"), qo:cell(r,"quota"), comment:cell(r,"comment"), row:i+2};
+  var m = get(n); m.rows[m.month ? monthOf(d) : mondayOf(d)] = {value:cell(r,"value"), qo:cell(r,"quota"), comment:cell(r,"comment"), row:i+2};
  });
- var end = today != null ? mondayOf(today) : null;
- if (end == null){ order.forEach(function(m){ Object.keys(m.rows).forEach(function(k){ if (end == null || +k > end) end = +k; }); }); }
+ var last = today;
+ if (last == null) order.forEach(function(m){ Object.keys(m.rows).forEach(function(k){ if (last == null || +k > last) last = +k; }); });
  return {metrics: order.map(function(m){
-  var weeks = [];
-  for (var k = CHART_WEEKS-1; k >= 0 && end != null; k--){
-   var mon = end - 7*k, x = m.rows[mon] || {value:"", qo:"", comment:"", row:null}, hasQo = numOf(x.qo) != null;
-   weeks.push({day:mon, label:weekLabelOf(mon), value:x.value, quota: hasQo ? x.qo : m.quota, qOverride:hasQo, comment:x.comment, row:x.row,
-    running: today != null && mon <= today && today < mon+7});
+  var weeks = [], prev = null;
+  for (var k = CHART_WEEKS-1; k >= 0 && last != null; k--){
+   var st = m.month ? monthBack(monthOf(last), k) : mondayOf(last) - 7*k, end = (m.month ? monthBack(st, -1) : st+7) - 1;
+   var x = m.rows[st] || {value:"", qo:"", comment:"", row:null}, hasQo = numOf(x.qo) != null, p = dayParts(st);
+   var w = {day:st, end:end, month:m.month, lower:m.lower, label: m.month ? monName(p.m-1)+" "+p.y : weekLabelOf(st), value:x.value, quota: hasQo ? x.qo : m.quota, qOverride:hasQo, comment:x.comment, row:x.row,
+    running: today != null && st <= today && today <= end, prev:prev};
+   if (metVal(w) != null) prev = metVal(w);
+   weeks.push(w);
   }
-  return {name:m.name, quota:m.quota, weeks:weeks};
+  return {name:m.name, quota:m.quota, month:m.month, lower:m.lower, unit:m.unit, weeks:weeks};
  })};
 }
+function metVal(w){ var v = numOf(w.value); return v != null && w.lower ? Math.abs(v) : v; } // a loss may be typed with or without the minus
+function perLabel(w){ return w.month ? w.label : dm(w.day)+' – '+dm(w.end != null ? w.end : w.day+6); }
+function numText(v){ // 1250000 -> 1.25M / 1,25 млн (short text above a bar)
+ var a = Math.abs(v), f = function(x){ var s = String(Math.round(x*100)/100); return LANG === "ru" ? s.replace(".", ",") : s; };
+ return a >= 1e6 ? f(v/1e6)+(LANG === "ru" ? "м" : "M") : a >= 1e4 ? f(Math.round(v/100)/10)+(LANG === "ru" ? "т" : "k") : String(v);
+}
+function fullNum(v){ return Math.abs(v) >= 1e4 ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, " ") : String(v); }
 var C_GOOD = "#707C4F", C_BAD = "#A65A3F", C_NONE = "#D4CB8C", C_NOTE = "#6D4930"; // better / worse (muted terracotta) / nothing to compare
-function verdict(w){ // "met" | "missed" | "running" | "none"
- var v = numOf(w.value), q = numOf(w.quota);
- if (v == null || q == null) return "none";
+function verdict(w){ // "met" | "missed" | "running" | "none"; less is better without a quota: "good" | "bad" | "same"
+ var v = metVal(w), q = numOf(w.quota);
+ if (v == null) return "none";
+ if (q == null) return !w.lower || w.prev == null ? "none" : w.running ? "running" : v < w.prev ? "good" : v > w.prev ? "bad" : "same";
+ if (w.lower) return v > q ? "missed" : w.running ? "running" : "met";
  if (v >= q) return "met";
  return w.running ? "running" : "missed";
 }
-/* opt (Alisa's Russian charts): t = texts, w/h = size, verdict(w) = "met"|"missed"|"good"|"bad"|"same"|"running"|"none", label(w) = text on the bar, tipVal(w) */
-var CHART_EN = {period:"Period ", of:" of ", none:"no value", run:"in progress", empty:"Add the first value", aria:" by week"};
+
+function chartText(){ return {period:trL("Period "), of:trL(" of "), none:trL("no value"), run:trL("in progress"), empty:trL("Add the first value"), aria:trL(" by week")}; }
 function chartSVG(m, mi, opt){
- opt = opt || {}; var T = opt.t || CHART_EN;
+ opt = opt || {}; var T = opt.t || chartText();
  var weeks = m.weeks; // oldest left, newest right
- var vals = weeks.map(function(w){ return numOf(w.value); });
+ var vals = weeks.map(metVal);
  var has = vals.some(function(v){ return v != null; });
  var W = opt.w || 320, H = opt.h || 170, top = 26, bot = 24, left = 6, right = 6, ph = H - top - bot;
  var max = 1; weeks.forEach(function(w, i){ var q = numOf(w.quota); if (q != null && q > max) max = q; if (vals[i] != null && vals[i] > max) max = vals[i]; }); max *= 1.12;
@@ -1616,7 +1663,7 @@ function chartSVG(m, mi, opt){
   o += '<line x1="'+x0.toFixed(1)+'" x2="'+(x0+slot).toFixed(1)+'" y1="'+yy+'" y2="'+yy+'" stroke="#6F6A5C" stroke-width="1.2" stroke-dasharray="5 4"/>'; });
  weeks.forEach(function(w, i){
   var v = vals[i], cx = left + slot*i + slot/2, x = cx - bw/2, vd = opt.verdict ? opt.verdict(w) : verdict(w), q = numOf(w.quota), labelY;
-  var tip = T.period+dm(w.day)+' – '+dm(w.day+6)+': '+(v == null ? T.none : (opt.tipVal ? opt.tipVal(w) : v)+(q != null ? T.of+q : ''))+(w.comment ? '\n💬 '+w.comment : '');
+  var tip = T.period+perLabel(w)+': '+(v == null ? T.none : (opt.tipVal ? opt.tipVal(w) : v)+(q != null ? T.of+q : ''))+(w.comment ? '\n💬 '+w.comment : '');
   o += '<g class="bk" data-b="'+mi+':'+i+'"><title>'+esc(tip)+'</title><rect x="'+(left+slot*i).toFixed(1)+'" y="0" width="'+slot.toFixed(1)+'" height="'+H+'" fill="transparent"/>';
   if (v == null){
    var hh = ph*0.3; labelY = base-hh-5;
@@ -1627,10 +1674,10 @@ function chartSVG(m, mi, opt){
    var hgt = Math.max(2, base - y(v)), yy = base - hgt, r = Math.min(4, bw/2, hgt); labelY = yy-5;
    var d = 'M'+x.toFixed(1)+' '+base+' V'+(yy+r).toFixed(1)+' Q'+x.toFixed(1)+' '+yy.toFixed(1)+' '+(x+r).toFixed(1)+' '+yy.toFixed(1)+' H'+(x+bw-r).toFixed(1)+' Q'+(x+bw).toFixed(1)+' '+yy.toFixed(1)+' '+(x+bw).toFixed(1)+' '+(yy+r).toFixed(1)+' V'+base+' Z';
    o += (w.running ? '<path d="'+d+'" fill="url(#st'+mi+')" style="color:'+col+'" opacity="0.6" stroke="'+col+'" stroke-width="1.2"/>' : '<path d="'+d+'" fill="'+col+'"/>')+
-    '<text x="'+cx.toFixed(1)+'" y="'+labelY.toFixed(1)+'" class="cv">'+(opt.label ? esc(opt.label(w)) : esc(String(v))+(vd==="met"?' ✓':vd==="missed"?' ✗':''))+'</text>';
+    '<text x="'+cx.toFixed(1)+'" y="'+labelY.toFixed(1)+'" class="cv">'+(opt.label ? esc(opt.label(w)) : esc(numText(v))+(vd==="met"?' ✓':vd==="missed"?' ✗':''))+'</text>';
   }
   if (w.comment) o += '<circle class="cmt" cx="'+cx.toFixed(1)+'" cy="'+(Math.min(labelY, base-10)-17).toFixed(1)+'" r="4" fill="'+C_NOTE+'" stroke="#fff" stroke-width="1.5"/>';
-  o += '<text x="'+cx.toFixed(1)+'" y="'+(H-11)+'" class="cx'+(w.running?' cr':'')+'">'+dm(w.day)+'</text>';
+  o += '<text x="'+cx.toFixed(1)+'" y="'+(H-11)+'" class="cx'+(w.running?' cr':'')+'">'+(w.month ? monName(dayParts(w.day).m-1) : dm(w.day))+'</text>';
   if (w.running) o += '<text x="'+cx.toFixed(1)+'" y="'+(H-1)+'" class="cx cr">'+T.run+'</text>';
   o += '</g>';
  });
@@ -1638,74 +1685,68 @@ function chartSVG(m, mi, opt){
  return o + '</svg>';
 }
 function lastFullWeek(m){
- for (var i=m.weeks.length-1;i>=0;i--){ var w = m.weeks[i]; if (w.running) continue; var v = numOf(w.value), q = numOf(w.quota); if (v == null) continue;
-  if (q == null) return 'Last week with a number ('+esc(w.label)+'): '+v;
-  return 'Last full week ('+esc(w.label)+'): '+v+' of '+q+' — '+(v>=q ? '<span class="ok">met ✓</span>' : '<span class="bad">not met ✗</span>');
+ for (var i=m.weeks.length-1;i>=0;i--){ var w = m.weeks[i]; if (w.running) continue; var v = metVal(w), q = numOf(w.quota), vd = verdict(w); if (v == null) continue;
+  if (q == null && !m.lower) return ''+trL("Last week with a number (")+''+esc(w.label)+'): '+v;
+  var h = (m.month ? ''+trL("Last full month (")+'' : ''+trL("Last full week (")+'')+esc(w.label)+'): '+fullNum(v);
+  if (q == null) return h+(vd === "good" ? ' — <span class="ok">'+trL("less than before ✓")+'</span>' : vd === "bad" ? ' — <span class="bad">'+trL("more than before ✗")+'</span>' : vd === "same" ? ' — '+trL("the same as before")+'' : '');
+  return h+''+trL(" of ")+''+q+' — '+(vd === "met" ? '<span class="ok">'+trL("met ✓")+'</span>' : '<span class="bad">'+trL("not met ✗")+'</span>');
  }
- return 'No numbers for a full week yet. Tap a week to see it.';
+ return m.month ? ''+trL("No numbers for a full month yet. Tap a month to see it.")+'' : ''+trL("No numbers for a full week yet. Tap a week to see it.")+'';
 }
 function metricsHTML(M){
- if (!M || !M.metrics.length) return '<div class="empty">Add the first metric in the sheet.</div>';
+ if (!M || !M.metrics.length) return '<div class="empty">'+trL("Add the first metric in the sheet.")+'</div>';
  return '<div class="cgrid">' + M.metrics.map(function(m, i){
   var q = numOf(m.quota);
-  return '<div class="cc"><div class="cn">'+esc(m.name)+'</div><div class="cs">'+(q!=null ? 'quota '+esc(String(q))+' / week' : 'no quota set')+'</div>'+
+  return '<div class="cc"><div class="cn">'+esc(m.name)+(m.unit ? ', '+esc(m.unit) : '')+'</div><div class="cs">'+(q!=null ? ''+trL("quota ")+''+esc(String(q))+(m.month ? ''+trL(" / month")+'' : ''+trL(" / week")+'') : m.lower ? ''+trL("less is better")+''+' · '+''+trL("no quota yet")+'' : ''+trL("no quota set")+'')+'</div>'+
    chartSVG(m, i)+'<div class="cl">'+lastFullWeek(m)+'</div></div>';
  }).join("") + '</div>';
 }
-function sheetLink(P, w){ return 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.metricsGid+(w && w.row ? '&range=C'+w.row+':E'+w.row : ''); }
 function popupHTML(P, M, pop, canWrite, msg){
  if (!pop || !M) return "";
  var m = M.metrics[pop.m], w = m && m.weeks[pop.w]; if (!w) return "";
- var vd = verdict(w), v = numOf(w.value), q = numOf(w.quota);
- var st = vd==="met" ? '<span class="ok">quota met ✓</span>' : vd==="missed" ? '<span class="bad">below quota ✗</span>' : vd==="running" ? '<span class="sw">week in progress</span>' : '';
- var h = '<div class="pbg" data-x="1"></div><div class="pop" role="dialog" aria-label="Period '+dm(w.day)+' – '+dm(w.day+6)+'">'+
-  '<button type="button" class="px" data-x="1" aria-label="Close">×</button>'+
-  '<div class="pt">Period '+dm(w.day)+' – '+dm(w.day+6)+'</div><div class="pm">'+esc(m.name)+'</div>';
+ var vd = verdict(w), v = metVal(w), q = numOf(w.quota);
+ var st = vd==="met" ? '<span class="ok">'+trL("quota met ✓")+'</span>' : vd==="missed" ? '<span class="bad">'+(w.lower ? ''+trL("above the limit ✗")+'' : ''+trL("below quota ✗")+'')+'</span>' : vd==="running" ? '<span class="sw">'+(w.month ? ''+trL("month in progress")+'' : ''+trL("week in progress")+'')+'</span>' :
+  vd==="good" ? '<span class="ok">'+trL("less than before ✓")+'</span>' : vd==="bad" ? '<span class="bad">'+trL("more than before ✗")+'</span>' : '';
+ var h = '<div class="pbg" data-x="1"></div><div class="pop" role="dialog" aria-label="'+trL("Period ")+''+perLabel(w)+'">'+
+  '<button type="button" class="px" data-x="1" aria-label="'+trL("Close")+'">×</button>'+
+  '<div class="pt">'+trL("Period ")+''+perLabel(w)+'</div><div class="pm">'+esc(m.name)+'</div>';
  if (canWrite){
-  h += '<label class="pr"><span>Value</span><input id="pv" inputmode="numeric" value="'+esc(v==null?"":String(v))+'"></label>'+
-   '<label class="pr"><span>Quota (this week only)</span><input id="pq" inputmode="numeric" value="'+esc(w.qOverride ? w.quota : "")+'" placeholder="'+esc(m.quota ? m.quota+' (default)' : '')+'"></label>'+
-   '<label class="pr"><span>Comment</span><textarea id="pc" rows="3">'+esc(w.comment||"")+'</textarea></label>'+
+  h += '<label class="pr"><span>'+trL("Value")+'</span><input id="pv" inputmode="numeric" value="'+esc(v==null?"":String(v))+'"></label>'+
+   '<label class="pr"><span>'+(w.month ? ''+trL("Quota (this month only)")+'' : ''+trL("Quota (this week only)")+'')+'</span><input id="pq" inputmode="numeric" value="'+esc(w.qOverride ? w.quota : "")+'" placeholder="'+esc(m.quota ? m.quota+''+trL(" (default)")+'' : '')+'"></label>'+
+   '<label class="pr"><span>'+trL("Comment")+'</span><textarea id="pc" rows="3">'+esc(w.comment||"")+'</textarea></label>'+
    (msg ? '<div class="pmsg">'+esc(msg)+'</div>' : '')+
-   '<div class="pb2"><button type="button" class="lnk" data-x="1">Cancel</button><button type="button" class="psave" data-save="1">Save</button></div>';
+   '<div class="pb2"><button type="button" class="lnk" data-x="1">'+trL("Cancel")+'</button><button type="button" class="psave" data-save="1">'+trL("Save")+'</button></div>';
  } else {
-  h += '<div class="pr"><span>Value</span><b>'+(v==null ? '<span class="sw">no value</span>' : esc(String(v)))+'</b> '+st+'</div>'+
-   '<div class="pr"><span>Quota</span><b>'+(q==null ? '<span class="sw">not set</span>' : esc(String(q)))+'</b> <span class="sw">'+(w.qOverride ? 'this week only' : 'default')+'</span></div>'+
-   '<div class="pr pcm"><span>Comment</span>'+(w.comment ? '<div class="pct">'+esc(w.comment)+'</div>' : '<span class="sw">none</span>')+'</div>'+
-   '<div class="ro">Typing numbers right here will work once the page is connected to the sheet.</div>'+
-   '<div class="pb2"><a class="sm" href="'+esc(sheetLink(P, w))+'" target="_blank" rel="noopener">Alisa: edit in the sheet ↗</a></div>';
+  h += '<div class="pr"><span>'+trL("Value")+'</span><b>'+(v==null ? '<span class="sw">'+trL("no value")+'</span>' : esc(String(v)))+'</b> '+st+'</div>'+
+   '<div class="pr"><span>'+trL("Quota")+'</span><b>'+(q==null ? '<span class="sw">'+trL("not set")+'</span>' : esc(String(q)))+'</b> <span class="sw">'+(w.qOverride ? ''+trL("this week only")+'' : ''+trL("default")+'')+'</span></div>'+
+   '<div class="pr pcm"><span>'+trL("Comment")+'</span>'+(w.comment ? '<div class="pct">'+esc(w.comment)+'</div>' : '<span class="sw">'+trL("none")+'</span>')+'</div>'+
+   '<div class="ro">'+trL("Typing numbers right here will work once the page is connected to the sheet.")+'</div>'+
+   '';
  }
  return h + '</div>';
 }
 function hildaHTML(P, items, M, ui, today, o, nop){
  var W = ui.wk != null ? ui.wk : mondayOf(today);
- var plan = weekPlan(items, W, today);
- var editM = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+P.metricsGid;
+ var plan = weekPlan(items, W, today, !P.nopostTab);
  return '<div class="hp">'+
   '<div class="hs">'+plannerHTML(P, plan, ui, today, o, nop)+'</div>'+
-  '<div class="hs"><h2>📊 Weekly numbers <span class="sw">· quotas are set by Alisa</span></h2>'+
-   '<div class="lg"><span><i style="background:'+C_GOOD+'"></i>quota met ✓</span><span><i style="background:'+C_BAD+'"></i>below quota ✗</span><span><i class="dash"></i>quota</span><span><i class="strp"></i>week in progress</span><span><i class="dot"></i>has a comment</span><span class="sw">Tap a week to see it</span></div>'+
+  '<div class="hs"><h2>📊 <b>'+trL("Weekly numbers")+'</b> <span class="sw">'+trL("· quotas are set by the owner")+'</span></h2>'+
+   '<div class="lg"><span><i style="background:'+C_GOOD+'"></i>'+trL("quota met ✓")+'</span><span><i style="background:'+C_BAD+'"></i>'+trL("below quota ✗")+'</span><span><i class="dash"></i>'+trL("quota")+'</span><span><i class="strp"></i>'+trL("week in progress")+'</span><span><i class="dot"></i>'+trL("has a comment")+'</span>'+(M && M.metrics.some(function(m){ return m.lower && numOf(m.quota) == null; }) ? '<span><i style="background:'+C_GOOD+'"></i>'+trL("better than before")+'</span><span><i style="background:'+C_BAD+'"></i>'+trL("worse than before")+'</span>' : '')+'<span class="sw">'+trL("Tap a week to see it")+'</span></div>'+
    metricsHTML(M)+'</div>'+
-  '<div class="foot"><a href="'+editM+'" target="_blank" rel="noopener">Open the weekly numbers in the sheet ↗</a></div>'+
+  (SHEET_ID ? '<div class="foot"><a href="https://docs.google.com/spreadsheets/d/'+esc(SHEET_ID)+'/edit" target="_blank" rel="noopener">'+trL("Open the sheet ↗")+'</a></div>' : '')+
  '</div>' + popupHTML(P, M, ui.pop, o.canWrite, ui.msg);
 }
-function todoHTML(P){
- return '<div class="hp"><div class="hs"><h2>'+esc(P.title)+'</h2><div class="empty">Artem\'s part of the map is not set up yet. Alisa will say what goes here (his tasks and weekly numbers).</div></div></div>';
-}
 
-/* ---------- Alisa: left menu (Основное | Instagram + TikTok | Threads), her to-do list and the content studio (21.12) ----------
-   Sheet tabs: "Alisa tasks" (same columns as "Hilda tasks" + "Today" = 1 / empty), "Studio posts", "Studio hooks", "Studio dump", "Studio results".
-   Saving goes through the same Apps Script (v2 adds tab = 'Alisa tasks' and the studio actions). An older script answers
-   {action:"version"} with an error, so the page then saves nothing and says «Сохранение заработает после обновления скрипта».
-   The page is public: no money from inside the café (budgets, ad spend, blogger costs, sales) goes into the studio. */
+
 var A_ICONS = { // small line icons for the sidebar
  main:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg>',
  igtt:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17" cy="7" r=".9"/></svg>',
  threads:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.4 6.9"/></svg>'};
-/* greeting at the top of Alisa's tab, by the time of day in Bali */
-function greetText(h){ return (h >= 5 && h < 12 ? "Доброе утро" : h >= 12 && h < 17 ? "Добрый день" : h >= 17 && h < 23 ? "Добрый вечер" : "Доброй ночи") + ", Алиса"; }
+
+function greetText(h){ return (h >= 5 && h < 12 ? "Доброе утро" : h >= 12 && h < 17 ? "Добрый день" : h >= 17 && h < 23 ? "Добрый вечер" : "Доброй ночи") + (ME.name ? ", " + ME.name : ""); }
 var A_SECS = [{k:"main", name:"Основное", icon:"🗺️"}, {k:"igtt", name:"Instagram + TikTok", icon:"📸"}, {k:"threads", name:"Threads", icon:"🧵"}];
 var A_TASKS = {tab:"Alisa tasks", gid:5104, section:"Дела"};
-var STUDIO = {posts:"Studio posts", postsGid:5105, hooks:"Studio hooks", hooksGid:5106, dump:"Studio dump", dumpGid:5107, results:"Studio results", resultsGid:5108, feed:"Studio feed", feedGid:5109};
+var STUDIO = {posts:"Studio posts", postsGid:5105, hooks:"Studio hooks", hooksGid:5106, dump:"Studio dump", dumpGid:5107, results:"Studio results", resultsGid:5108, feed:"Studio feed", feedGid:5109, rules:"Studio rules"};
 var S_PLAT_NAME = {IG:"Instagram", TT:"TikTok", Threads:"Threads"};
 var S_SEC_PLATS = {igtt:["IG","TT"], threads:["Threads"]};
 var S_SEC_TITLE = {igtt:"Instagram + TikTok — контент-студия", threads:"Threads — контент-студия"};
@@ -1715,14 +1756,7 @@ var PILLARS = [{k:"drip", name:"DRIP напитки", short:"DRIP", color:"#A4B0
  {k:"cups", name:"Рисунки на стаканах", short:"Рисунки", color:"#D4CB8C"}, {k:"diy", name:"DIY Journals", short:"DIY", color:"#424106"}];
 var STAGES = ["идея","сценарий","снято","смонтировано","запланировано","опубликовано"];
 var S_QUEUE = [1, 2]; // «Очередь съёмки» = posts at stage сценарий / снято
-var STUDIO_RULES = [
- "Говорим только «Drip»: Matcha Drip или Coffee Drip.",
- "Drip стоит IDR 190K.",
- "Drip подаём в декабре и январе.",
- "Никогда не пишем «IV» — только «Drip».",
- "В комментариях — без ссылок на Google Maps.",
- "Трубка одноразовая."
-];
+var STUDIO_RULES = []; // from the sheet tab "Studio rules", one rule per row
 var S_OLD_NOTE = "Сохранение заработает после обновления скрипта";
 var RU_DOW = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
 var RU_MON = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
@@ -1738,7 +1772,7 @@ function sPillar(s){
 }
 function sStage(s){ var k = String(s||"").trim().toLowerCase(), i = STAGES.indexOf(k); return i < 0 ? 0 : i; }
 
-/* ----- Alisa's to-do list (sheet "Alisa tasks") ----- */
+
 function parseATasks(tab, today){
  if (!tab) return null;
  var rows = pick(tab, {id:["ID"], section:["Section"], task:["Task"], outcome:["Outcome"], result:["Result"], deadline:["Deadline (DD.MM.YYYY)","Deadline"], done:["Done"],
@@ -1774,7 +1808,7 @@ function aTools(it, o, kind){ // kind: "top" (priorities) | "list" | "done"
  if (kind === "list") h += '<button type="button" class="tib" data-atoday="'+id+'" title="В приоритеты (3 главных дела на сегодня)" aria-label="В приоритеты">↑</button>';
  if (kind === "top") h += '<button type="button" class="tib" data-atoday="'+id+'" title="Из приоритетов обратно в список" aria-label="Из приоритетов">↓</button>';
  h += o.delAsk === it.id ? '<span class="dq">Удалить? <button type="button" class="lnk" data-adelyes="'+id+'">Да</button> <button type="button" class="lnk" data-adelno="1">Нет</button></span>' :
-  '<button type="button" class="tib" data-adel="'+id+'" title="Удалить (PIN Алисы)" aria-label="Удалить">×</button>';
+  '<button type="button" class="tib" data-adel="'+id+'" title="Удалить" aria-label="Удалить">×</button>';
  return h + '</span>';
 }
 function aItemHTML(it, o, today, kind){
@@ -1793,17 +1827,13 @@ function aFormHTML(it, today, top){
   '<label class="afd">Срок <input id="at_d" type="date" value="'+(it ? (it.deadline != null ? isoDay(it.deadline) : '') : '')+'"> <label class="atd"><input type="checkbox" id="at_td"'+((it ? it.today : top) ? ' checked' : '')+'> в приоритеты</label></label>'+
   '<div class="afb"><button type="button" class="psave" '+key+'>Сохранить</button> <button type="button" class="lnk" data-acancel="1">Отмена</button></div></div>';
 }
-function aOwnerHTML(o, ui, pfx){
- if (!o.canWrite) return '';
- return '<div class="own">'+(o.owner ? 'Удаление включено (Алиса). <button type="button" class="lnk" data-'+pfx+'owner="off">Выключить</button>' :
-  ui.pinAsk ? (ui.ownErr ? '<div class="pmsg">'+esc(ui.ownErr)+'</div>' : '')+'<input type="password" id="'+pfx+'_pin" placeholder="PIN Алисы для удаления" autocomplete="off"> <button type="button" class="pbtn sm" data-'+pfx+'ownerok="1">OK</button> <button type="button" class="lnk" data-'+pfx+'ownerno="1">Отмена</button>' :
-  '<button type="button" class="lnk" data-'+pfx+'owner="on">Алиса: включить удаление</button>')+'</div>';
+function aOwnerHTML(){ return ''; // the owner is known from the sign-in, no PIN
 }
 function aMsgHTML(ui){
  return ui.old ? '<div class="snote">'+esc(S_OLD_NOTE)+'. Данные на странице видны как обычно; пока можно менять их в таблице.</div>' :
   ui.err ? '<div class="pmsg">'+esc(ui.err)+'</div>' : ui.note ? '<div class="pnote">'+esc(ui.note)+'</div>' : '';
 }
-/* Alisa's to-dos: «Твои приоритеты» (3 главных дела на сегодня) + «Список дел» + «Готово» (under the map and in the studio's right column) */
+
 function aTasksHTML(items, ui, today, o){
  var sheet = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+A_TASKS.gid;
  if (items === undefined) return '<div class="todo"><div class="empty">Загружаем дела…</div></div>';
@@ -2024,9 +2054,9 @@ function sIdeasHTML(undated, ui, today, o){
 }
 function sDumpHTML(dump, ui, o){
  var open = (dump||[]).filter(function(d){ return !d.sorted; });
- var h = '<div class="dlab">Всё из головы</div><h2>Что у тебя в голове?</h2><div class="sw dtx">Пишите всё подряд: идеи, дела, мысли. Марта разберёт их по задачам и постам.</div>';
+ var h = '<div class="dlab">Всё из головы</div><h2>Что у тебя в голове?</h2><div class="sw dtx">Пишите всё подряд: идеи, дела, мысли. Команда разберёт их по задачам и постам.</div>';
  if (o.canWrite) h += '<textarea id="st_dump" rows="3" placeholder="Например: снять бариста крупно, спросить про новые стаканы…"></textarea><div class="afb"><button type="button" class="pbtn" data-dsave="1">Разобрать</button></div>';
- if (open.length) h += '<div class="sw dl">Ждут разбора у Марты: '+open.length+'</div>'+open.slice(-5).reverse().map(function(d){ return '<div class="dmp">'+esc(d.text)+(d.added != null ? ' <span class="sw">· '+dm(d.added)+'</span>' : '')+'</div>'; }).join("");
+ if (open.length) h += '<div class="sw dl">Ждут разбора: '+open.length+'</div>'+open.slice(-5).reverse().map(function(d){ return '<div class="dmp">'+esc(d.text)+(d.added != null ? ' <span class="sw">· '+dm(d.added)+'</span>' : '')+'</div>'; }).join("");
  else h += '<div class="sw dl">Всё разобрано.</div>';
  return h;
 }
@@ -2190,7 +2220,7 @@ function sPopHTML(pop, D, sec, today, o){
 
 if (typeof module !== "undefined" && module.exports){
  module.exports = {PEOPLE:PEOPLE, personFromHash:personFromHash, parseDay:parseDay, ymdToDay:ymdToDay, mondayOf:mondayOf, weekLabelOf:weekLabelOf, dmy:dmy,
-  parsePlan:parsePlan, weekPlan:weekPlan, nextWeekDay:nextWeekDay, rowHTML:rowHTML, parseLinks:parseLinks, guessLinks:guessLinks, taskHTML:taskHTML, parseNopost:parseNopost, nopostHTML:nopostHTML, plannerHTML:plannerHTML, hildaMetrics:hildaMetrics, popupHTML:popupHTML, AM:AM, alisaMetrics:alisaMetrics, amChartsHTML:amChartsHTML, amPopHTML:amPopHTML, amWeek:amWeek, amVerdict:amVerdict, chartSVG:chartSVG, STATUS_WORDS:STATUS_WORDS, isInverse:isInverse, metricName:metricName, ruPlural:ruPlural, verdict:verdict, hildaHTML:hildaHTML, todoHTML:todoHTML, metricsHTML:metricsHTML,
+  parsePlan:parsePlan, weekPlan:weekPlan, nextWeekDay:nextWeekDay, rowHTML:rowHTML, parseLinks:parseLinks, guessLinks:guessLinks, taskHTML:taskHTML, parseNopost:parseNopost, nopostHTML:nopostHTML, plannerHTML:plannerHTML, hildaMetrics:hildaMetrics, popupHTML:popupHTML, AM:AM, alisaMetrics:alisaMetrics, amChartsHTML:amChartsHTML, amPopHTML:amPopHTML, amWeek:amWeek, amVerdict:amVerdict, chartSVG:chartSVG, STATUS_WORDS:STATUS_WORDS, isInverse:isInverse, metricName:metricName, ruPlural:ruPlural, verdict:verdict, hildaHTML:hildaHTML, metricsHTML:metricsHTML,
   parseGviz:parseGviz, tablesToData:tablesToData, buildTree:buildTree, layout:layout, linkPaths:linkPaths, setInitial:setInitial,
   saveState:saveState, setAll:setAll, setProblems:setProblems, estimateSize:estimateSize, nodeHTML:nodeHTML, nodeClass:nodeClass, progressOf:progressOf,
   visibleKids:visibleKids, shownKids:shownKids, statusKey:statusKey, weekStart:weekStart, weekPct:weekPct, numOf:numOf, TABS:TABS, SHEET_ID:SHEET_ID};
@@ -2211,15 +2241,25 @@ if (typeof document !== "undefined") (function(){
  try { saved = JSON.parse(localStorage.getItem("bubaMapOpen")||"null"); } catch(e){ saved = null; }
  function persist(){ if (!T) return; saved = saveState(T); try { localStorage.setItem("bubaMapOpen", JSON.stringify(saved)); } catch(e){} }
 
- function gvizUrl(tab){
-  return "https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json&headers=1&sheet="+encodeURIComponent(tab)+"&_="+Date.now();
+ /* ----- the script: every request carries the sign-in; the tabs asked for in one go travel in one request ----- */
+ var TOKEN = ""; try { TOKEN = localStorage.getItem("bubaSession") || ""; } catch(e){}
+ function setToken(t){ TOKEN = t || ""; try { if (TOKEN) localStorage.setItem("bubaSession", TOKEN); else localStorage.removeItem("bubaSession"); } catch(e){} }
+ function api(body){
+  var tk = TOKEN; if (tk) body.token = tk;
+  return fetch(SAVE_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)})
+   .then(function(r){ if (!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+   .then(function(j){ if (j && j.auth && tk === TOKEN) signedOut(); return j; });
  }
+ var queue = null;
  function getTab(tab, required){
-  return fetch(gvizUrl(tab), {cache:"no-store"}).then(function(r){
-   if (!r.ok) throw new Error("HTTP "+r.status);
-   return r.text();
-  }).then(function(t){ return {raw:t, tab:parseGviz(t)}; })
-  .catch(function(e){ if (required) throw e; return null; });
+  if (!tab || !TOKEN) return required ? Promise.reject(new Error("no such tab")) : Promise.resolve(null);
+  if (!queue){
+   var q = queue = {tabs:[]};
+   q.p = Promise.resolve().then(function(){ queue = null; return api({action:"read", tabs:q.tabs}); }).then(function(j){ if (!j || !j.ok) throw new Error(j && j.error || "no answer"); return j.tabs; });
+  }
+  if (queue.tabs.indexOf(tab) < 0) queue.tabs.push(tab);
+  return queue.p.then(function(t){ t = t[tab]; if (!t || t.error) throw new Error(t && t.error || "not found"); return {raw:JSON.stringify(t), tab:{header:t.header, rows:t.rows}}; })
+   .catch(function(e){ if (required) throw e; return null; });
  }
  function timeNow(ru){
   try { return new Date().toLocaleTimeString(ru ? "ru-RU" : [], {hour:"2-digit", minute:"2-digit", timeZone:TIME_ZONE}) + " " + (ru ? TIME_ZONE_NAME_RU : TIME_ZONE_NAME); }
@@ -2227,7 +2267,7 @@ if (typeof document !== "undefined") (function(){
  }
  function showErr(msg){ errEl.style.display = msg ? "block" : "none"; errEl.textContent = msg || ""; }
 
- /* ----- projects on Alisa's tab (Чангу | Убуд | Улувату | DIY Journals) ----- */
+ 
  var lastD = null, projEl = document.getElementById("proj"), curProj = "canggu";
  try { var sp = localStorage.getItem("bubaProject"); if (sp && PROJECTS[sp]) curProj = sp; } catch(e){}
  function drawProj(){
@@ -2246,12 +2286,12 @@ if (typeof document !== "undefined") (function(){
   if (!lastD) return;
   drawProj();
   var P = PROJECTS[curProj], ld = document.getElementById("loading");
-  if (cur === "alisa" && aSec === "main"){ ttl.textContent = P.title; document.title = P.title + " (live)"; }
+  if (isMap() && aSec === "main"){ ttl.textContent = P.title; document.title = P.title + " (live)"; }
   if (T && !projChanged) persist();
   if (!projectRows(lastD, curProj).length){
    clearMap();
    ld.textContent = P.name + " — скоро. Схема появится здесь, когда в таблице (вкладка Map) будут строки с Project = " + P.alias[0].replace(/^./, function(c){ return c.toUpperCase(); }) + ".";
-   ld.style.display = cur === "alisa" && aSec === "main" ? "" : "none";
+   ld.style.display = isMap() && aSec === "main" ? "" : "none";
    return;
   }
   T = buildTree(lastD, new Date(), curProj);
@@ -2270,7 +2310,7 @@ if (typeof document !== "undefined") (function(){
  if (projEl) projEl.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest("[data-proj]") : null; if (t) setProject(t.getAttribute("data-proj")); });
  drawProj();
 
- /* ----- Alisa's 3 top metrics (weekly charts above the map, like Hilda's; tap a bar = that week's comment) ----- */
+ 
  var amEl = document.getElementById("am"), amPopEl = document.getElementById("amPop"), amState = {raw:null, today:null, A:undefined, pop:null, hide:false}, amLoading = false;
  try { amState.hide = localStorage.getItem("bubaAMHide") === "1"; } catch(e){}
  function drawAM(){
@@ -2278,7 +2318,7 @@ if (typeof document !== "undefined") (function(){
   var h0 = barH();
   amEl.innerHTML = amChartsHTML(amState.A, amState.hide);
   if (amPopEl) amPopEl.innerHTML = amState.pop ? amPopHTML(amState.A, amState.pop) : "";
-  if (cur === "alisa" && L && barH() !== h0) fit();
+  if (isMap() && L && barH() !== h0) fit();
  }
  function loadAM(){
   if (!amEl || amLoading) return; amLoading = true;
@@ -2303,7 +2343,7 @@ if (typeof document !== "undefined") (function(){
   loadAM();
   if (loading) return; loading = true;
   Promise.all([getTab(TABS.map, true), getTab(TABS.metrics), getTab(TABS.weekly), getTab(TABS.focus)]).then(function(res){
-   if (cur !== "alisa") return; // switched to another person's tab meanwhile; reloads when Alisa's tab opens again
+   if (!isMap()) return; // switched to another person's tab meanwhile; reloads when Alisa's tab opens again
    var raw = res.map(function(x){ return x ? x.raw.replace(/"(sig|reqId)":"?[^,"}]*"?,?/g,"") : ""; }).join("\u0001");
    var missing = [TABS.metrics, TABS.weekly, TABS.focus].filter(function(_, i){ return !res[i+1]; });
    updEl.textContent = "Обновлено: " + timeNow(true);
@@ -2313,86 +2353,76 @@ if (typeof document !== "undefined") (function(){
    lastRaw = raw;
    rebuildMap(false);
   }).catch(function(e){
-   if (cur !== "alisa") return;
+   if (!isMap()) return;
    showErr("Сейчас не получается прочитать таблицу (" + (e && e.message ? String(e.message).replace(/^the Map tab could not be read$/, "не читается вкладка Map") : "нет связи") + "). " +
-    (T ? "Показываем последнюю загруженную версию; попробуем снова через минуту." : "Проверьте, что таблица открыта по ссылке для всех (просмотр)."));
-   if (!T && cur === "alisa") document.getElementById("loading").textContent = "Схему пока не удалось загрузить.";
+    (T ? "Показываем последнюю загруженную версию; попробуем снова через минуту." : "Попробуем снова через минуту."));
+   if (!T && isMap()) document.getElementById("loading").textContent = "Схему пока не удалось загрузить.";
   }).then(function(){ loading = false; });
  }
 
  /* ----- person tabs ----- */
- var cur = null, panel = document.getElementById("panel"), ttl = document.getElementById("ttl"), editA = document.getElementById("edit"), hintEl = document.getElementById("hint");
+ var cur = null;
+ function isMap(){ return !!PEOPLE[cur] && PEOPLE[cur].kind === "map"; }
+ function isPlan(){ return !!PEOPLE[cur] && PEOPLE[cur].kind === "tasks"; }
+ var panel = document.getElementById("panel"), ttl = document.getElementById("ttl"), editA = document.getElementById("edit"), hintEl = document.getElementById("hint");
  var bRefEl = document.getElementById("bRef"), MAP_TITLE = ttl.textContent, MAP_DOC_TITLE = document.title, MAP_HINT = hintEl.textContent, MAP_EDIT = editA.href, MAP_EDIT_TEXT = editA.textContent;
- var hState = {raw:null, items:null, M:null, today:null, ui:{wk:null, pop:null, msg:"", adding:null, editing:null, err:""}, loading:false, typing:false};
- var ss = null; try { ss = window.sessionStorage || null; } catch(e){ ss = null; }
+ function newState(){ return {raw:null, items:null, M:null, today:null, ui:{wk:null, pop:null, msg:"", adding:null, editing:null, err:""}, loading:false, typing:false}; }
+ var hState = newState(), hStates = {};
  function canWrite(){ return !!SAVE_URL; }
- var memPin = ""; // fallback when the browser blocks sessionStorage (in-app browsers)
- function ownerPin(){ try { return (ss ? ss.getItem("bubaOwnerPin") : "") || memPin; } catch(e){ return memPin; } }
- function setOwnerPin(p){ memPin = p; try { if (ss){ if (p) ss.setItem("bubaOwnerPin", p); else ss.removeItem("bubaOwnerPin"); } } catch(e){} }
+ function ownerPin(){ return ME.owner ? "1" : ""; } // the owner may delete; the script checks it again
+ function setOwnerPin(){}
  function opts(){ return {canWrite:canWrite(), owner:canWrite() && !!ownerPin(), delAsk:hState.ui.delAsk, dlEdit:hState.ui.dlEdit}; }
  function todayBali(){
   try { var s = new Date().toLocaleDateString("en-CA", {timeZone:TIME_ZONE}); var m = s.match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return ymdToDay(+m[1], +m[2], +m[3]); } catch(e){}
   var d = new Date(); return ymdToDay(d.getFullYear(), d.getMonth()+1, d.getDate());
  }
  function placePanel(){ panel.style.top = barH()+"px"; aPlace(); }
- function drawHilda(force){
-  if (cur !== "hilda" || !hState.items) return;
+ function drawPlan(force){
+  if (!isPlan() || !hState.items) return;
   if (hState.typing && !force) return; // don't wipe a form someone is typing in
   var y = panel.scrollTop;
-  panel.innerHTML = hildaHTML(PEOPLE.hilda, hState.items, hState.M, hState.ui, hState.today, opts(), hState.nop);
+  panel.innerHTML = hildaHTML(PEOPLE[cur], hState.items, hState.M, hState.ui, hState.today, opts(), hState.nop);
   panel.scrollTop = y;
   placePanel();
  }
- function loadHilda(){
-  if (hState.loading) return; hState.loading = true;
-  var P = PEOPLE.hilda;
+ function loadPlan(){
+  var hState = hStates[cur], P = PEOPLE[cur], who = cur; // this person's own state, also if another tab is opened meanwhile
+  if (!P || !hState || hState.loading) return; hState.loading = true;
   return Promise.all([getTab(P.tasksTab, true), getTab(P.metricsTab), getTab(P.nopostTab)]).then(function(res){
    var raw = res.map(function(x){ return x ? x.raw.replace(/"(sig|reqId)":"?[^,"}]*"?,?/g,"") : ""; }).join("\u0001");
    var today = todayBali();
-   if (cur === "hilda"){
-    updEl.textContent = "Last updated: " + timeNow(false);
-    showErr(res[1] ? "" : "Could not read the tab: " + P.metricsTab + ". The plan is up to date.");
+   if (cur === who){
+    updEl.textContent = trL("Last updated: ") + timeNow(LANG === "ru");
+    showErr(res[1] || !P.metricsTab ? "" : trL("Could not read the numbers. The plan is up to date."));
    }
    if (raw === hState.raw && today === hState.today) return;
    hState.raw = raw; hState.today = today;
    hState.items = parsePlan(res[0].tab, today);
    hState.M = hildaMetrics(res[1] && res[1].tab, today);
    hState.nop = parseNopost(res[2] && res[2].tab, today);
-   drawHilda();
+   if (cur === who) drawPlan();
   }).catch(function(e){
-   if (cur !== "hilda") return;
-   showErr("Can't read Hilda's plan right now (" + (e && e.message ? e.message : "no connection") + "). " +
-    (hState.items ? "Showing the last loaded version; it will try again in a minute." : "It will try again in a minute."));
-   if (!hState.items) panel.innerHTML = '<div class="hp"><div class="empty">Hilda\'s plan could not be loaded yet.</div></div>';
+   if (cur !== who) return;
+   showErr(trL("Can't read the plan right now (") + (e && e.message ? e.message : trL("no connection")) + "). " +
+    (hState.items ? trL("Showing the last loaded version; it will try again in a minute.") : trL("It will try again in a minute.")));
+   if (!hState.items && cur === who) panel.innerHTML = '<div class="hp"><div class="empty">'+trL("The plan could not be loaded yet.")+'</div></div>';
   }).then(function(){ hState.loading = false; });
  }
- function reloadSoon(){ hState.raw = null; hState.loading = false; return loadHilda(); }
+ function reloadSoon(){ hState.raw = null; hState.loading = false; return loadPlan(); }
  /* ----- saving through the Apps Script web app ----- */
- function myName(){
-  var n = ""; try { n = localStorage.getItem("bubaName") || ""; } catch(e){}
-  if (!n){ n = (window.prompt ? window.prompt("Your name (shown as 'added by'):", "Hilda") : "") || ""; n = n.trim(); if (n) try { localStorage.setItem("bubaName", n); } catch(e){} }
-  return n;
+ function post(body){ // rights and the name ("added by") come from the sign-in on the script's side
+  var P = PEOPLE[cur] || {}; body.tab = body.action === "metric" ? P.metricsTab : P.tasksTab;
+  return api(body).then(function(j){ if (j && j.ok) return j; throw new Error(j && j.error ? j.error : "not saved"); });
  }
- function post(body, owner){
-  if (owner){ body.pin = ownerPin(); if (!body.pin) return Promise.reject(new Error("no PIN entered")); }
-  return fetch(SAVE_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)})
-   .then(function(r){ return r.json(); })
-   .then(function(j){
-    if (j && j.ok) return j;
-    var msg = j && j.error ? j.error : "not saved";
-    if (owner && /PIN/i.test(msg)) setOwnerPin("");
-    throw new Error(msg);
-   });
- }
- function fail(e){ hState.ui.err = "Not saved: " + (e && e.message ? e.message : "no connection") + ". Please try again."; hState.typing = false; drawHilda(true); return reloadSoon(); }
+ function fail(e){ hState.ui.err = trL("Not saved: ") + (e && e.message ? e.message : trL("no connection")) + trL(". Please try again."); hState.typing = false; drawPlan(true); return reloadSoon(); }
  function done(){ hState.ui.err = ""; hState.typing = false; return reloadSoon(); }
  function short(t){ t = String(t||""); return t.length > 60 ? t.slice(0, 57)+"…" : t; }
  function setDeadline(it, nd){ // save a new deadline through the Apps Script "edit" action (it accepts a deadline alone)
   var was = it.due; it.due = it.deadline = nd; hState.ui.dlEdit = null; hState.ui.err = ""; hState.typing = false;
-  hState.ui.note = "Saving… “"+short(it.task)+"” → deadline "+shortDay(nd)+".";
-  drawHilda(true); // show it at once
+  hState.ui.note = trL("Saving… “")+short(it.task)+trL("” → deadline ")+shortDay(nd)+".";
+  drawPlan(true); // show it at once
   return post({action:"edit", id:it.id, deadline:dmy(nd)}).then(function(){
-   hState.ui.note = "Saved: “"+short(it.task)+"” is now due "+shortDay(nd)+(mondayOf(nd) !== mondayOf(was) ? " (week of "+dm(mondayOf(nd))+")" : "")+".";
+   hState.ui.note = trL("Saved: “")+short(it.task)+trL("” is now due ")+shortDay(nd)+(mondayOf(nd) !== mondayOf(was) ? trL(" (week of ")+dm(mondayOf(nd))+")" : "")+".";
    return done();
   }, function(e){ it.due = it.deadline = was; hState.ui.note = ""; return fail(e); });
  }
@@ -2407,88 +2437,74 @@ if (typeof document !== "undefined") (function(){
   var wk = m.weeks[pop.w];
   return post({action:"metric", metric:m.name, week:dmy(wk.day), value:val("pv"), quota:val("pq"), comment:val("pc")})
    .then(function(){ hState.ui.pop = null; hState.ui.msg = ""; return done(); })
-   .catch(function(e){ hState.typing = false; hState.ui.msg = "Not saved: " + (e && e.message ? e.message : "no connection"); drawHilda(true); });
+   .catch(function(e){ hState.typing = false; hState.ui.msg = trL("Not saved: ") + (e && e.message ? e.message : trL("no connection")); drawPlan(true); });
  }
  function act(t){
   var cl = function(sel){ return t && t.closest ? t.closest(sel) : null; }, a, el;
-  if ((el = cl("[data-x]"))){ hState.ui.pop = null; hState.ui.msg = ""; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-x]"))){ hState.ui.pop = null; hState.ui.msg = ""; hState.typing = false; drawPlan(true); return; }
   if ((el = cl("[data-save]"))) return savePop();
-  if ((el = cl("[data-b]"))){ a = el.getAttribute("data-b").split(":"); hState.ui.pop = {m:+a[0], w:+a[1]}; hState.ui.msg = ""; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-b]"))){ a = el.getAttribute("data-b").split(":"); hState.ui.pop = {m:+a[0], w:+a[1]}; hState.ui.msg = ""; hState.typing = false; drawPlan(true); return; }
   if ((el = cl("[data-wk]"))){
    var step = +el.getAttribute("data-wk"), W = hState.ui.wk != null ? hState.ui.wk : mondayOf(hState.today);
-   hState.ui.wk = step === 0 ? null : W + 7*step; hState.ui.adding = hState.ui.editing = hState.ui.dlEdit = null; hState.ui.note = ""; hState.typing = false; drawHilda(true); return;
+   hState.ui.wk = step === 0 ? null : W + 7*step; hState.ui.adding = hState.ui.editing = hState.ui.dlEdit = null; hState.ui.note = ""; hState.typing = false; drawPlan(true); return;
   }
   if (!canWrite()) return;
   if ((el = cl("[data-mv]"))){
    var mv = findItem(el.getAttribute("data-mv")); if (!mv || mv.routine) return;
    return setDeadline(mv, nextWeekDay(mv.due, hState.today));
   }
-  if ((el = cl("[data-dl]"))){ hState.ui.dlEdit = el.getAttribute("data-dl"); hState.ui.adding = hState.ui.editing = null; hState.ui.err = hState.ui.note = ""; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-dl]"))){ hState.ui.dlEdit = el.getAttribute("data-dl"); hState.ui.adding = hState.ui.editing = null; hState.ui.err = hState.ui.note = ""; hState.typing = false; drawPlan(true); return; }
   if ((el = cl("[data-dlsave]"))){
    var dl = findItem(el.getAttribute("data-dlsave")), nd = parseDay(val("dl_d"), hState.today); if (!dl) return;
-   if (nd == null){ hState.ui.err = "Please pick a date."; hState.typing = false; drawHilda(true); return; }
-   if (nd === dl.due){ hState.ui.dlEdit = null; hState.typing = false; drawHilda(true); return; }
+   if (nd == null){ hState.ui.err = trL("Please pick a date."); hState.typing = false; drawPlan(true); return; }
+   if (nd === dl.due){ hState.ui.dlEdit = null; hState.typing = false; drawPlan(true); return; }
    return setDeadline(dl, nd);
   }
   if ((el = cl("[data-tick]"))){
    var it = findItem(el.getAttribute("data-tick")); if (!it) return;
-   var on = !it.done; it.done = on; it.doneOn = on ? hState.today : null; drawHilda(true); // show it at once
+   var on = !it.done; it.done = on; it.doneOn = on ? hState.today : null; drawPlan(true); // show it at once
    return post({action: on ? "tick" : "untick", id:it.id}).then(done, fail);
   }
   if ((el = cl("[data-rtick]"))){
    a = el.getAttribute("data-rtick").split(":"); var r = findItem(a[0]), day = +a[1]; if (!r) return;
    var on2 = !r.days[day], ids = on2 ? [r.id] : ((r.dayIds && r.dayIds[day]) || [r.id]);
-   if (on2) r.days[day] = true; else { delete r.days[day]; if (r.dayIds) delete r.dayIds[day]; } drawHilda(true);
+   if (on2) r.days[day] = true; else { delete r.days[day]; if (r.dayIds) delete r.dayIds[day]; } drawPlan(true);
    return Promise.all(ids.map(function(x){ return post({action: on2 ? "tick" : "untick", id:x, day:dmy(day)}); })).then(done, fail);
   }
-  if ((el = cl("[data-add]"))){ hState.ui.adding = el.getAttribute("data-add"); hState.ui.editing = hState.ui.dlEdit = null; hState.ui.note = ""; hState.ui.err = ""; hState.typing = false; drawHilda(true); return; }
-  if ((el = cl("[data-edit]"))){ hState.ui.editing = el.getAttribute("data-edit"); hState.ui.adding = hState.ui.dlEdit = null; hState.ui.note = ""; hState.ui.err = ""; hState.typing = false; drawHilda(true); return; }
-  if ((el = cl("[data-cancel]"))){ hState.ui.adding = hState.ui.editing = hState.ui.dlEdit = null; hState.ui.err = ""; hState.typing = false; drawHilda(true); return; }
+  if ((el = cl("[data-add]"))){ hState.ui.adding = el.getAttribute("data-add"); hState.ui.editing = hState.ui.dlEdit = null; hState.ui.note = ""; hState.ui.err = ""; hState.typing = false; drawPlan(true); return; }
+  if ((el = cl("[data-edit]"))){ hState.ui.editing = el.getAttribute("data-edit"); hState.ui.adding = hState.ui.dlEdit = null; hState.ui.note = ""; hState.ui.err = ""; hState.typing = false; drawPlan(true); return; }
+  if ((el = cl("[data-cancel]"))){ hState.ui.adding = hState.ui.editing = hState.ui.dlEdit = null; hState.ui.err = ""; hState.typing = false; drawPlan(true); return; }
   if ((el = cl("[data-addsave]"))){
-   var f = formData(); if (!f.task || !f.deadline){ hState.ui.err = "Please write the task and pick a date."; hState.typing = false; drawHilda(true); return; }
-   f.action = "add"; f.section = el.getAttribute("data-addsave"); f.by = myName();
+   var f = formData(); if (!f.task || !f.deadline){ hState.ui.err = trL("Please write the task and pick a date."); hState.typing = false; drawPlan(true); return; }
+   f.action = "add"; f.section = el.getAttribute("data-addsave");
    return post(f).then(function(){ hState.ui.adding = null; return done(); }, fail);
   }
   if ((el = cl("[data-editsave]"))){
-   var g = formData(); if (!g.task || !g.deadline){ hState.ui.err = "Please write the task and pick a date."; hState.typing = false; drawHilda(true); return; }
+   var g = formData(); if (!g.task || !g.deadline){ hState.ui.err = trL("Please write the task and pick a date."); hState.typing = false; drawPlan(true); return; }
    g.action = "edit"; g.id = el.getAttribute("data-editsave");
    return post(g).then(function(){ hState.ui.editing = null; return done(); }, fail);
   }
-  if ((el = cl("[data-del]"))){ hState.ui.delAsk = el.getAttribute("data-del"); drawHilda(true); return; }
-  if ((el = cl("[data-delno]"))){ hState.ui.delAsk = null; drawHilda(true); return; }
+  if ((el = cl("[data-del]"))){ hState.ui.delAsk = el.getAttribute("data-del"); drawPlan(true); return; }
+  if ((el = cl("[data-delno]"))){ hState.ui.delAsk = null; drawPlan(true); return; }
   if ((el = cl("[data-delyes]"))){
    var d = findItem(el.getAttribute("data-delyes")); hState.ui.delAsk = null; if (!d) return;
-   d.deleted = true; hState.items = hState.items.filter(function(x){ return x !== d; }); drawHilda(true); // hide it at once
-   return Promise.all([d.id].concat(d.copies || []).map(function(x){ return post({action:"delete", id:x}, true); })).then(done, fail); // a regular action goes with its copies
+   d.deleted = true; hState.items = hState.items.filter(function(x){ return x !== d; }); drawPlan(true); // hide it at once
+   return Promise.all([d.id].concat(d.copies || []).map(function(x){ return post({action:"delete", id:x}); })).then(done, fail); // a regular action goes with its copies
   }
-  if ((el = cl("[data-owner]"))){
-   if (el.getAttribute("data-owner") === "off"){ setOwnerPin(""); drawHilda(true); return; }
-   hState.ui.pinAsk = true; hState.ui.ownErr = ""; drawHilda(true);
-   var pi = document.getElementById("opin"); if (pi && pi.focus) pi.focus();
-   return;
-  }
-  if ((el = cl("[data-ownerno]"))){ hState.ui.pinAsk = false; hState.ui.ownErr = ""; hState.typing = false; drawHilda(true); return; }
-  if ((el = cl("[data-ownerok]"))) return ownerOk();
- }
- function ownerOk(){
-  var p = val("opin"); if (!p){ hState.ui.ownErr = "Please type your delete PIN."; hState.typing = false; drawHilda(true); return; }
-  return fetch(SAVE_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"check", role:"owner", pin:p})})
-   .then(function(r){ return r.json(); }).then(function(j){
-    if (!j || !j.ok) throw new Error("Wrong delete PIN. Set it in the sheet: menu Map > Set delete PIN.");
-    setOwnerPin(p); hState.ui.pinAsk = false; hState.ui.ownErr = ""; hState.typing = false; drawHilda(true);
-   }).catch(function(e){ hState.ui.ownErr = e.message || "Wrong delete PIN"; hState.typing = false; drawHilda(true); });
  }
  panel.addEventListener("input", function(){ if (hState.ui.pop || hState.ui.adding || hState.ui.editing || hState.ui.dlEdit || hState.ui.pinAsk) hState.typing = true; });
  panel.addEventListener("click", function(e){ return act(e.target); });
- document.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target && e.target.id === "opin"){ ownerOk(); return; } if (e.key === "Escape" && hState.ui.pop){ hState.ui.pop = null; hState.typing = false; drawHilda(true); } });
+ document.addEventListener("keydown", function(e){ if (e.key === "Escape" && hState.ui.pop){ hState.ui.pop = null; hState.typing = false; drawPlan(true); } });
  function setPerson(p, fromHash){
-  p = PEOPLE[p] ? p : "alisa";
-  if (p === cur) return;
+  p = PEOPLE[p] ? p : firstPage();
+  if (!p || p === cur) return;
   cur = p; var P = PEOPLE[p];
+  LANG = P.lang || "en"; // the map page has its own Russian texts
+  hState = hStates[p] = hStates[p] || newState();
   Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function(b){ b.classList.toggle("on", b.getAttribute("data-p") === p); });
   if (!fromHash){ try { history.replaceState(null, "", "#"+p); } catch(e){ location.hash = p; } }
   showErr("");
-  var ru = P.kind === "map"; // Alisa's tab is Russian, Hilda's and Artem's stay English
+  var ru = P.kind === "map" || P.lang === "ru";
   try { if (document.documentElement) document.documentElement.lang = ru ? "ru" : "en"; } catch(e){}
   bRefEl.textContent = ru ? "Обновить" : "Refresh";
   updEl.textContent = ru ? "Обновлено: —" : "Last updated: —";
@@ -2508,25 +2524,19 @@ if (typeof document !== "undefined") (function(){
    document.getElementById("loading").style.display = "none";
    ttl.textContent = P.title; document.title = "Buba Tea — " + P.title;
    if (P.kind === "tasks"){
-    hintEl.textContent = canWrite() ? "Tick boxes, add tasks, change a deadline (tap its date) or move a task to next week, and type the weekly numbers right here. The page reloads every minute." : "Hilda's week plan and weekly numbers. The page reloads every minute.";
-    editA.href = "https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/edit#gid="+P.tasksGid; editA.textContent = "Open the sheet ↗"; editA.style.display = canWrite() ? "none" : "";
-    if (hState.items) drawHilda(true); else panel.innerHTML = '<div class="hp"><div class="empty">Loading Hilda\'s plan…</div></div>';
-    loadHilda();
-   } else {
-    hintEl.textContent = "Coming soon.";
-    editA.style.display = "none"; updEl.textContent = "";
-    panel.innerHTML = todoHTML(P);
+    hintEl.textContent = trL("Tick boxes, add tasks, change a deadline (tap its date) or move a task to next week, and type the numbers right here. The page reloads every minute.");
+    editA.style.display = "none";
+    if (hState.items) drawPlan(true); else panel.innerHTML = '<div class="hp"><div class="empty">'+esc(trL("Loading the plan…"))+'</div></div>';
+    loadPlan();
    }
   }
   placePanel();
  }
- function load(){ if (cur === "hilda") loadHilda(); else if (cur === "alisa"){ loadMap(); aLoad(); } }
- Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function(b){
-  b.addEventListener("click", function(){ setPerson(b.getAttribute("data-p")); });
- });
- window.addEventListener("hashchange", function(){ setPerson(personFromHash(location.hash), true); });
+ function load(){ if (isPlan()) loadPlan(); else if (isMap()){ loadMap(); aLoad(); } }
+ document.getElementById("tabs").addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest("[data-p]") : null; if (t) setPerson(t.getAttribute("data-p")); });
+ window.addEventListener("hashchange", function(){ if (TOKEN && PEOPLE_ORDER.length) setPerson(personFromHash(location.hash), true); });
 
- /* ----- Alisa: left menu, the to-do sheet under the map, the content studio (21.12) ----- */
+ 
  var amenuEl = document.getElementById("amenu"), atEl = document.getElementById("atasks"), stEl = document.getElementById("studio"), sPopEl = document.getElementById("sPop");
  var aSec = "main"; try { aSec = aSecOf(localStorage.getItem("bubaASec")); } catch(e){}
  var A_PEEK = 58; // px of the to-do sheet that peeks over the bottom of the map
@@ -2539,8 +2549,8 @@ if (typeof document !== "undefined") (function(){
  function baliHour(){ try { return +new Date().toLocaleString("en-GB", {hour:"2-digit", hour12:false, timeZone:TIME_ZONE}).replace(/\D/g, "") % 24; } catch(e){ return new Date().getHours(); } }
  function drawGreet(){ if (greetEl) greetEl.textContent = greetText(baliHour()); }
  function setMcur(){
-  var gt = document.querySelector("#side .sgt"); if (gt) gt.textContent = cur === "alisa" ? "Команда" : "Team"; // Hilda's and Artem's tabs stay English
-  if (!mcurEl) return; var P = PEOPLE[cur] || {}; mcurEl.textContent = cur === "alisa" ? "Алиса · " + (A_SECS.filter(function(x){ return x.k === aSec; })[0] || A_SECS[0]).name : (P.name || ""); }
+  var gt = document.querySelector("#side .sgt"); if (gt) gt.textContent = isMap() ? "Команда" : trL("Team");
+  if (!mcurEl) return; var P = PEOPLE[cur] || {}; mcurEl.textContent = isMap() ? P.name + " · " + (A_SECS.filter(function(x){ return x.k === aSec; })[0] || A_SECS[0]).name : (P.name || ""); }
  function sideOpen(on){ document.body.classList.toggle("sideopen", !!on); }
  (function(){ var mm = document.getElementById("mmenu"), bg = document.getElementById("sideBg");
   if (mm) mm.addEventListener("click", function(){ sideOpen(!document.body.classList.contains("sideopen")); });
@@ -2548,7 +2558,7 @@ if (typeof document !== "undefined") (function(){
   if (sideEl) sideEl.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest("[data-asec],[data-p]") : null; if (t) setTimeout(function(){ sideOpen(false); }, 0); });
  })();
  function mapLeft(){ return menuW(); }
- function mapBottom(){ return cur === "alisa" && aSec === "main" ? A_PEEK : 0; }
+ function mapBottom(){ return isMap() && aSec === "main" ? A_PEEK : 0; }
  function drawMenu(){
   if (!amenuEl) return;
   amenuEl.innerHTML = A_SECS.map(function(s){ return '<button type="button" data-asec="'+s.k+'"'+(s.k === aSec ? ' class="on" aria-current="page"' : '')+'>'+(A_ICONS[s.k] || '')+esc(s.name)+'</button>'; }).join("");
@@ -2586,12 +2596,12 @@ if (typeof document !== "undefined") (function(){
   aSec = k; try { localStorage.setItem("bubaASec", k); } catch(e){}
   sState.pop = null; sState.typing = false; sState.ui.hookAdd = sState.ui.resAdd = false; sState.ui.delAsk = null;
   if (stEl) stEl.scrollTop = 0;
-  if (cur === "alisa") aShow();
+  if (isMap()) aShow();
  }
  if (amenuEl) amenuEl.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest("[data-asec]") : null; if (t) aSetSec(t.getAttribute("data-asec")); });
  function stripRaw(x){ return x ? x.raw.replace(/"(sig|reqId)":"?[^,"}]*"?,?/g,"") : ""; }
  function aLoad(){
-  if (cur !== "alisa") return;
+  if (!isMap()) return;
   drawGreet();
   var pa = null;
   if (!aState.loading){ // Alisa's to-dos: under the map and in the studio's right column
@@ -2604,7 +2614,8 @@ if (typeof document !== "undefined") (function(){
   }
   if (aSec === "main" || sState.loading) return pa;
   sState.loading = true;
-  return Promise.all([getTab(STUDIO.posts), getTab(STUDIO.hooks), getTab(STUDIO.dump), getTab(STUDIO.results), getTab(STUDIO.feed)]).then(function(res){
+  return Promise.all([getTab(STUDIO.posts), getTab(STUDIO.hooks), getTab(STUDIO.dump), getTab(STUDIO.results), getTab(STUDIO.feed), getTab(STUDIO.rules)]).then(function(res){
+   STUDIO_RULES = res[5] ? res[5].tab.rows.map(function(r){ return String(r[0]||"").trim(); }).filter(String) : [];
    var raw = res.map(stripRaw).join("\u0001"), today = todayBali();
    if (raw === sState.raw && today === sState.today && sState.D) return;
    sState.raw = raw; sState.today = today;
@@ -2614,8 +2625,8 @@ if (typeof document !== "undefined") (function(){
  }
  function aOpts(ui){ return {canWrite:canWrite(), owner:canWrite() && !!ownerPin(), delAsk:ui.delAsk}; }
  function aDraw(force){
-  if (cur === "alisa" && aSec !== "main"){ if (aState.typing && !force) return; return sDraw(force || !sState.typing); } // the to-dos live in the studio's right column there
-  if (!atEl || cur !== "alisa" || aSec !== "main") return;
+  if (isMap() && aSec !== "main"){ if (aState.typing && !force) return; return sDraw(force || !sState.typing); } // the to-dos live in the studio's right column there
+  if (!atEl || !isMap() || aSec !== "main") return;
   if (aState.typing && !force) return;
   var V = aState.items ? aTasksView(aState.items, aState.today) : null;
   var sc = atEl.scrollTop, peek = V ? (V.top.length ? V.top.length+' на сегодня' : 'на сегодня не выбрано')+' · открыто '+V.open.length : '';
@@ -2625,7 +2636,7 @@ if (typeof document !== "undefined") (function(){
   aPlace(); atEl.scrollTop = sc;
  }
  function sDraw(force){
-  if (!stEl || cur !== "alisa" || aSec === "main") return;
+  if (!stEl || !isMap() || aSec === "main") return;
   if (sState.typing && !force) return;
   var today = sState.today != null ? sState.today : todayBali(), o = aOpts(sState.ui), sc = stEl.scrollTop;
   stEl.innerHTML = studioHTML(aSec, sState.D, sState.ui, today, o, aTasksHTML(aState.items, aState.ui, aState.today != null ? aState.today : today, aOpts(aState.ui)));
@@ -2634,30 +2645,11 @@ if (typeof document !== "undefined") (function(){
   [stEl, sPopEl].forEach(function(root){ if (root) Array.prototype.forEach.call(root.querySelectorAll("img[data-fb]"), function(im){ // Drive thumbnail failed: try the plain link once
    im.addEventListener("error", function(){ var f = im.getAttribute("data-fb"); im.removeAttribute("data-fb"); if (f && im.src !== f) im.src = f; }); }); });
  }
- /* saving: only through an Apps Script that knows the new actions (v2); an old one would write Alisa's tasks into Hilda's tab */
- /* v2 = to-dos + studio, v3 = + Instagram feed (photos to Drive) */
- var sVer = {v:null, at:0};
- function sReady(min){
-  min = min || 2;
-  if (!SAVE_URL) return Promise.resolve(false);
-  if (sVer.v != null && (sVer.v >= min || Date.now() - sVer.at < 60000)) return Promise.resolve(sVer.v >= min);
-  return fetch(SAVE_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"version"})})
-   .then(function(r){ return r.json(); }).then(function(j){ sVer.v = j && j.ok ? (+j.version || 0) : 0; sVer.at = Date.now(); return sVer.v >= min; });
- }
- function sPost(body, owner){
-  return sReady(/^feed_/.test(body.action) ? 3 : 2).then(function(ok){
-   var e;
-   if (!ok){ e = new Error(S_OLD_NOTE); e.old = true; throw e; }
-   if (owner){ body.pin = ownerPin(); if (!body.pin){ throw new Error("нужен PIN для удаления"); } }
-   return fetch(SAVE_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)})
-    .then(function(r){ return r.json(); }).then(function(j){
-     if (j && j.ok) return j;
-     var msg = j && j.error ? String(j.error) : "не сохранилось";
-     e = new Error(/PIN/i.test(msg) ? "неверный PIN для удаления" : msg);
-     if (/unknown action|not allowed|tab .* not found/i.test(msg)){ e.old = true; sVer.v = 0; sVer.at = Date.now(); }
-     if (owner && /PIN/i.test(msg)) setOwnerPin("");
-     throw e;
-    });
+ function sPost(body){
+  return api(body).then(function(j){
+   if (j && j.ok) return j;
+   var msg = j && j.error ? String(j.error) : "не сохранилось";
+   throw new Error(/photo upload/.test(msg) ? "загрузка фото пока не включена, вставьте ссылку на картинку" : /only the owner/.test(msg) ? "удалять может только владелец" : msg);
   });
  }
  function sFailMsg(ui, e){ ui.note = ""; if (e && e.old){ ui.old = true; ui.err = ""; } else { ui.old = false; ui.err = "Не сохранилось: " + (e && e.message ? e.message : "нет связи") + ". Попробуйте ещё раз."; } }
@@ -2667,29 +2659,9 @@ if (typeof document !== "undefined") (function(){
  function sDone(note){ var u = sState.ui; u.err = ""; u.old = false; u.note = note || ""; sState.typing = false; sState.raw = null; sDraw(true); return aLoad(); }
  function aFind(id){ return (aState.items||[]).filter(function(x){ return x.id === id; })[0]; }
  function aForm(){ var d = parseDay(val("at_d"), aState.today); var td = document.getElementById("at_td"); return {task:val("at_t"), outcome:val("at_o"), result:val("at_r"), deadline: d == null ? "" : dmy(d), today: td && td.checked ? "1" : ""}; }
- function aOwnerOk(pfx, st, draw){
-  var p = val(pfx+"_pin"); if (!p){ st.ui.ownErr = "Введите PIN для удаления."; st.typing = false; draw(true); return; }
-  return fetch(SAVE_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"check", role:"owner", pin:p})})
-   .then(function(r){ return r.json(); }).then(function(j){
-    if (!j || !j.ok) throw new Error("Неверный PIN. Его задают в таблице: меню Map > Set delete PIN.");
-    setOwnerPin(p); st.ui.pinAsk = false; st.ui.ownErr = ""; st.typing = false;
-    if (st.ui.pendDel){ st.ui.delAsk = st.ui.pendDel; st.ui.pendDel = null; }
-    draw(true);
-   }).catch(function(e){ st.ui.ownErr = e.message || "Неверный PIN"; st.typing = false; draw(true); });
- }
- function ownerAct(cl, pfx, st, draw){ // delete-mode switch (shared PIN with Hilda's tab)
-  var el;
-  if ((el = cl("[data-"+pfx+"owner]"))){
-   if (el.getAttribute("data-"+pfx+"owner") === "off"){ setOwnerPin(""); draw(true); return true; }
-   st.ui.pinAsk = true; st.ui.ownErr = ""; draw(true); var pi = document.getElementById(pfx+"_pin"); if (pi && pi.focus) pi.focus(); return true;
-  }
-  if ((el = cl("[data-"+pfx+"ownerno]"))){ st.ui.pinAsk = false; st.ui.ownErr = ""; st.typing = false; draw(true); return true; }
-  if ((el = cl("[data-"+pfx+"ownerok]"))){ aOwnerOk(pfx, st, draw); return true; }
-  return false;
- }
  function aQuick(){
   var u = aState.ui, tx = val("at_q"); if (!tx){ u.err = "Напишите, что нужно сделать."; aState.typing = false; aDraw(true); return; }
-  return sPost({action:"add", tab:A_TASKS.tab, section:A_TASKS.section, task:tx, outcome:"", result:"", deadline:"", today:"", by:"Alisa"}).then(function(){ return aDone("Добавлено."); }, aFail);
+  return sPost({action:"add", tab:A_TASKS.tab, section:A_TASKS.section, task:tx, outcome:"", result:"", deadline:"", today:""}).then(function(){ return aDone("Добавлено."); }, aFail);
  }
  function aAct(t){
   var cl = function(sel){ return t && t.closest ? t.closest(sel) : null; }, el, u = aState.ui;
@@ -2697,7 +2669,6 @@ if (typeof document !== "undefined") (function(){
   if ((el = cl("[data-aclose]"))){ try { atEl.scrollTo({top:0, behavior:"smooth"}); } catch(er){ atEl.scrollTop = 0; } return; }
   if ((el = cl("[data-adone]"))){ u.showDone = !u.showDone; aDraw(true); return; }
   if (!canWrite()) return;
-  if (ownerAct(cl, "a", aState, aDraw)) return;
   if ((el = cl("[data-atick]"))){
    var it = aFind(el.getAttribute("data-atick")); if (!it) return;
    var on = !it.done; it.done = on; it.doneOn = on ? aState.today : null; aDraw(true);
@@ -2713,7 +2684,7 @@ if (typeof document !== "undefined") (function(){
   if ((el = cl("[data-acancel]"))){ u.adding = false; u.editing = null; u.err = ""; aState.typing = false; aDraw(true); return; }
   if ((el = cl("[data-aaddsave]"))){
    var f = aForm(); if (!f.task){ u.err = "Напишите, что нужно сделать."; aState.typing = false; aDraw(true); return; }
-   f.action = "add"; f.tab = A_TASKS.tab; f.section = A_TASKS.section; f.by = "Alisa";
+   f.action = "add"; f.tab = A_TASKS.tab; f.section = A_TASKS.section;
    return sPost(f).then(function(){ u.adding = false; return aDone("Сохранено."); }, aFail);
   }
   if ((el = cl("[data-aeditsave]"))){
@@ -2722,12 +2693,10 @@ if (typeof document !== "undefined") (function(){
    return sPost(g).then(function(){ u.editing = null; return aDone("Сохранено."); }, aFail);
   }
   if ((el = cl("[data-adel]"))){
-   if (!ownerPin()){ u.pinAsk = true; u.pendDel = el.getAttribute("data-adel"); u.ownErr = "Чтобы удалить, введите PIN Алисы."; aState.typing = false; aDraw(true); var ap = document.getElementById("a_pin"); if (ap && ap.focus) ap.focus(); return; }
    u.delAsk = el.getAttribute("data-adel"); aDraw(true); return; }
   if ((el = cl("[data-aquick]"))) return aQuick();
   if ((el = cl("[data-aclear]"))){
    var dn = (aState.items||[]).filter(function(x){ return x.done; }).slice(0, 30); if (!dn.length) return;
-   if (!ownerPin()){ u.pinAsk = true; u.ownErr = "Чтобы очистить готовое, введите PIN Алисы."; aState.typing = false; aDraw(true); return; }
    aState.items = aState.items.filter(function(x){ return !x.done; }); aDraw(true);
    return Promise.all(dn.map(function(x){ return sPost({action:"delete", tab:A_TASKS.tab, id:x.id}, true); })).then(function(){ return aDone("Готовое убрано (в таблице строки остались с датой в «Deleted»)."); }, aFail);
   }
@@ -2813,7 +2782,6 @@ if (typeof document !== "undefined") (function(){
    sState.pop = {kind:"feed", id:ft.id, draft:{url:/^https?:/i.test(ft.url) && !ft.fileId ? ft.url : "", post:ft.post || "", note:ft.note || "", status:ft.status}, msg:"", delAsk:false}; sState.typing = false; sDraw(true); return; }
   if ((el = cl("[data-post]")) && !cl("[data-snext]")){ sOpenPost(el.getAttribute("data-post")); return; }
   if (!canWrite()) return;
-  if (ownerAct(cl, "s", sState, sDraw)) return;
   if ((el = cl("[data-sadd]"))){ var dv = el.getAttribute("data-sadd"); sOpenPost(null, dv === "" ? null : +dv); return; }
   if ((el = cl("[data-huse]"))){ var hk = ((sState.D && sState.D.hooks)||[]).filter(function(x){ return x.id === el.getAttribute("data-huse"); })[0]; sOpenPost(null, null, hk); return; }
   if ((el = cl("[data-snext]"))){ var q = sFind(el.getAttribute("data-snext")); if (!q || q.stage >= STAGES.length-1) return; return sMove(q, "stage", q.stage+1, {action:"post_stage", id:q.id, stage:STAGES[q.stage+1]}); }
@@ -2866,7 +2834,7 @@ if (typeof document !== "undefined") (function(){
   }
   if ((el = cl("[data-dsave]"))){
    var tx = val("st_dump"); if (!tx){ u.err = "Сначала напишите что-нибудь."; sState.typing = false; sDraw(true); return; }
-   return sPost({action:"dump_add", text:tx}).then(function(){ return sDone("Записано. Марта разберёт."); }, sFail);
+   return sPost({action:"dump_add", text:tx}).then(function(){ return sDone("Записано, разберём."); }, sFail);
   }
   if ((el = cl("[data-rsave]"))){
    var rw = parseDay(val("st_rw"), today); if (rw == null){ u.err = "Выберите неделю."; sState.typing = false; sDraw(true); return; }
@@ -2944,11 +2912,9 @@ if (typeof document !== "undefined") (function(){
  }
  document.addEventListener("keydown", function(e){
   if (e.key === "Escape") sideOpen(false);
-  if (cur !== "alisa") return;
+  if (!isMap()) return;
   if (e.key === "Escape" && sState.pop){ sState.pop = null; sState.typing = false; sDraw(true); }
-  if (e.key === "Enter" && e.target && e.target.id === "a_pin") aOwnerOk("a", aState, aDraw);
   if (e.key === "Enter" && e.target && e.target.id === "at_q") aQuick();
-  if (e.key === "Enter" && e.target && e.target.id === "s_pin") aOwnerOk("s", sState, sDraw);
  });
  drawMenu();
 
@@ -3100,12 +3066,52 @@ if (typeof document !== "undefined") (function(){
  ["gesturestart","gesturechange"].forEach(function(t){ document.addEventListener(t, function(e){ e.preventDefault(); }); });
  document.addEventListener("dblclick", function(e){ e.preventDefault(); });
  var rt = null;
- window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ placePanel(); if (cur === "alisa") fit(); }, 150); });
- document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(); });
+ window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ placePanel(); if (isMap()) fit(); }, 150); });
+ document.addEventListener("visibilitychange", function(){ if (!document.hidden && TOKEN) load(); });
 
- setPerson(personFromHash(location.hash), true);
- setInterval(load, REFRESH_MS);
- window.__bubaStudio = {aState:aState, sState:sState, aSetSec:aSetSec, getSec:function(){ return aSec; }, aAct:aAct, sAct:sAct, sDrop:sDrop, aLoad:aLoad, sVer:sVer};
+/* ----- sign-in ----- */
+ var lgE = document.getElementById("lgE"), lgC = document.getElementById("lgC"), lgM = document.getElementById("lgM"), lgB = document.getElementById("lgB"), lgR = document.getElementById("lgR");
+ function lgSay(t, ok){ lgM.textContent = t || ""; lgM.className = ok ? "ok" : ""; }
+ function lgStep(two){
+  document.getElementById("lg1").hidden = two; document.getElementById("lg2").hidden = !two; lgR.hidden = !two;
+  lgB.textContent = two ? "Войти / Sign in" : "Получить код / Get a code"; lgC.value = "";
+  (two ? lgC : lgE).focus();
+ }
+ function signedOut(msg){ // everything read so far leaves the page
+  if (!TOKEN && document.body.classList.contains("out")) return;
+  setToken(""); document.body.classList.add("out"); panel.innerHTML = ""; location.reload();
+ }
+ function enter(me){
+  setPeople(me); MAP_EDIT = SHEET_ID ? "https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/edit" : "#";
+  document.getElementById("tabs").innerHTML = PEOPLE_ORDER.map(function(k){ return '<button type="button" data-p="'+esc(k)+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.6-3.8 3.7-5.7 7.5-5.7s6.9 1.9 7.5 5.7"/></svg>'+esc(PEOPLE[k].name)+'</button>'; }).join("");
+  document.body.classList.toggle("one", PEOPLE_ORDER.length < 2);
+  if (!PEOPLE_ORDER.length){ lgSay("Для вас пока нет страницы. / There is no page for you yet."); return; }
+  document.body.classList.remove("out");
+  setPerson(personFromHash(location.hash), true);
+ }
+ document.getElementById("lgF").addEventListener("submit", function(e){
+  e.preventDefault(); var two = !document.getElementById("lg2").hidden, em = lgE.value.trim();
+  if (!two && !/^\S+@\S+\.\S+$/.test(em)) return lgSay("Проверьте почту. / Please check the email.");
+  if (two && !/^\d{6}$/.test(lgC.value.trim())) return lgSay("В коде 6 цифр. / The code has 6 digits.");
+  lgB.disabled = true; lgSay("Минутку… / One moment…", true);
+  api(two ? {action:"code", email:em, code:lgC.value.trim()} : {action:"login", email:em}).then(function(j){
+   lgB.disabled = false;
+   if (!two){ if (!j.ok) throw new Error(j.error); lgStep(true); lgSay("Если почта есть в списке команды, код уже в пути. Проверьте и «Спам». / If your email is on the team list, the code is on its way. Check Spam too.", true); return; }
+   if (!j.ok){ lgC.value = ""; lgSay("Код не подошёл или устарел. / The code is wrong or too old."); lgC.focus(); return; }
+   setToken(j.token); lgSay(""); enter(j);
+  }).catch(function(){ lgB.disabled = false; lgSay("Нет связи, попробуйте ещё раз. / No connection, please try again."); });
+ });
+ lgR.addEventListener("click", function(){ lgSay(""); lgStep(false); });
+ document.getElementById("sout").addEventListener("click", function(){ api({action:"logout"}).then(function(){ signedOut(); }, function(){ signedOut(); }); });
+ function boot(){
+  if (!TOKEN) return;
+  lgSay("Открываем… / Opening…", true);
+  api({action:"me"}).then(function(j){ if (j && j.ok) enter(j); else if (!j || !j.auth) lgSay("Не открылось, обновите страницу. / Could not open, please reload."); })
+   .catch(function(){ lgSay("Нет связи, обновите страницу. / No connection, please reload."); });
+ }
+ boot();
+ setInterval(function(){ if (!document.hidden && TOKEN) load(); }, REFRESH_MS);
+ window.__bubaStudio = {aState:aState, sState:sState, aSetSec:aSetSec, getSec:function(){ return aSec; }, aAct:aAct, sAct:sAct, sDrop:sDrop, aLoad:aLoad};
  window.__bubaMap = {setProject:setProject, getProject:function(){ return curProj; }, amState:amState, amOpen:amOpen, amClose:amClose, loadAM:loadAM, setPerson:setPerson, hState:hState, act:act, getTree:function(){ return T; }, st:st, render:render, fit:fit, toggle:toggle, view:view, load:load, getLayout:function(){ return L; }};
 })();
 </script>
