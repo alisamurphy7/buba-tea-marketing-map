@@ -1167,7 +1167,7 @@ function amKind(name){
 var AM_LABEL = {orders:"Заказы в неделю", reach:"Охват маркетинга (просмотры)", budget:"Бюджет маркетинга"};
 function amWeek(mon){
  var a = dayParts(mon), b = dayParts(mon+6);
- return a.m===b.m ? a.d+"–"+b.d+" "+AM_monName(b.m-1) : a.d+" "+AM_monName(a.m-1)+" – "+b.d+" "+AM_monName(b.m-1);
+ return a.m===b.m ? a.d+"–"+b.d+" "+AM_MON[b.m-1] : a.d+" "+AM_MON[a.m-1]+" – "+b.d+" "+AM_MON[b.m-1];
 }
 function amFmt(n){ return n == null ? "—" : String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
 function amVal(kind, w){
