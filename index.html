@@ -573,7 +573,10 @@ button.lnk,.ro a,.foot a,a.nk,a.nkc,.pop .pb2 a,.vi .vh a,.asheet .lnk,#studio .
 .tmv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:12.5px}
 .tmv button{font:inherit;color:#2E2A1F;background:#FBF9F4;border:1px solid #D6CFBF;border-radius:999px;padding:5px 11px;cursor:pointer}
 .tmv input{font:inherit;color:#2E2A1F;border:1px solid #D6CFBF;border-radius:8px;padding:3px 6px;background:#fff}
-.tform .atd{display:block;grid-column:1/-1;font-size:13px}
+.tform .atd{display:flex;align-items:center;gap:8px;grid-column:1/-1;margin:0;font-size:13px;white-space:normal}
+.tform .atd input{flex:none;width:auto;margin:0}
+.tform .afb{grid-column:1/-1}
+.tmvb{font:inherit;font-size:11.5px;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;padding:3px 9px;margin-right:2px;opacity:.75;cursor:pointer}
 .tadd{display:flex;gap:8px;margin-top:12px}
 .tadd input{flex:1 1 auto;min-width:0;font:inherit;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid #D6CFBF;background:#fff}
 .tmore{display:block;margin-top:6px;font-size:12.5px}
@@ -1838,7 +1841,7 @@ function aDueHTML(it, today){ return it.deadline == null ? '<span class="sw">б�
 function aTools(it, o, kind){ // kind: "top" (priorities) | "list" | "done"
  if (!o.canWrite) return '';
  var id = esc(it.id), h = '<span class="ttools">';
- if (kind !== "done") h += '<button type="button" class="tib" data-amv="'+id+'" title="Перенести на другой день" aria-label="Перенести">⇢</button><button type="button" class="tib" data-aedit="'+id+'" title="Изменить" aria-label="Изменить">✎</button>';
+ if (kind !== "done") h += '<button type="button" class="tmvb" data-amv="'+id+'" title="Перенести на другой день">перенести</button><button type="button" class="tib" data-aedit="'+id+'" title="Изменить" aria-label="Изменить">✎</button>';
  if (kind === "list") h += '<button type="button" class="tib" data-atoday="'+id+'" title="Сделать сегодня" aria-label="Сделать сегодня">↑</button>';
  if (kind === "top" && it.today) h += '<button type="button" class="tib" data-atoday="'+id+'" title="Убрать из «Сделать сегодня»" aria-label="Убрать из «Сделать сегодня»">↓</button>';
  h += o.delAsk === it.id ? '<span class="dq">'+(it.weekly != null && !it.done ? 'Удалить вместе с повтором? ' : 'Удалить? ')+'<button type="button" class="lnk" data-adelyes="'+id+'">Да</button> <button type="button" class="lnk" data-adelno="1">Нет</button></span>' :
@@ -1890,6 +1893,7 @@ function aTasksHTML(items, ui, today, o){
  h += '<div class="tl twk"><span>Неделя</span></div><div class="wsw"><button type="button" data-awk="-1" aria-label="Прошлая неделя">◀</button><span class="wl">'+dm(W)+' – '+dm(W+6)+'</span><button type="button" data-awk="1" aria-label="Следующая неделя">▶</button>'+
   (W === cur ? '<span class="sw">эта неделя</span>' : '<button type="button" class="lnk" data-awk="0">к этой неделе</button>')+'</div>';
  days.forEach(function(d){
+  if (W === cur && d.day < today && !d.rows.length) return; // empty days that are already over
   h += '<div class="tdh'+(d.day === today ? ' now' : '')+'"><span>'+esc(ruDay(d.day))+(d.day === today ? ' · сегодня' : '')+'</span>'+(o.canWrite && d.day >= today ? '<button type="button" class="tib" data-aaddday="'+d.day+'" title="Добавить дело на этот день" aria-label="Добавить дело: '+esc(ruDay(d.day))+'">+</button>' : '')+'</div>';
   d.rows.forEach(function(x){ h += x.ghost ? aGhostHTML(x.it) : row(x.it, x.it.done ? "done" : "list"); });
   if (o.canWrite && ui.addDay === d.day) h += aFormHTML(null, today, false, d.day);
