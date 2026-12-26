@@ -573,6 +573,10 @@ button.lnk,.ro a,.foot a,a.nk,a.nkc,.pop .pb2 a,.vi .vh a,.asheet .lnk,#studio .
 .tmv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:12.5px}
 .tmv button{font:inherit;color:#2E2A1F;background:#FBF9F4;border:1px solid #D6CFBF;border-radius:999px;padding:5px 11px;cursor:pointer}
 .tmv input{font:inherit;color:#2E2A1F;border:1px solid #D6CFBF;border-radius:8px;padding:3px 6px;background:#fff}
+#studio .trow:not(.done){flex-wrap:wrap}
+#studio .trow:not(.done) .ttx{flex-basis:calc(100% - 40px)}
+#studio .trow:not(.done) .ttools{margin-left:28px}
+@media (max-width:760px){.trow:not(.done){flex-wrap:wrap}.trow:not(.done) .ttx{flex-basis:calc(100% - 40px)}.trow:not(.done) .ttools{margin-left:28px}.tib{padding:7px 10px;font-size:16px}.tmvb{padding:5px 11px;font-size:12.5px}}
 .tform .atd{display:flex;align-items:center;gap:8px;grid-column:1/-1;margin:0;font-size:13px;white-space:normal}
 .tform .atd input{flex:none;width:auto;margin:0}
 .tform .afb{grid-column:1/-1}
