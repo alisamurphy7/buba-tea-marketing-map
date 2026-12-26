@@ -564,6 +564,16 @@ button.lnk,.ro a,.foot a,a.nk,a.nkc,.pop .pb2 a,.vi .vh a,.asheet .lnk,#studio .
 .asheet .addf,#studio .addf{background:#F7F3EA;border-color:#DCD5C6}
 .tl{font-size:13px;font-weight:600;color:#4A4636;margin:18px 0 0;display:flex;justify-content:space-between;gap:8px}
 .tempty{margin-top:6px}
+.todo .wsw{margin:6px 0 0}
+.twk{border-top:1px solid #E2DCCD;padding-top:14px}
+.tdh{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:600;color:#7A7462;margin-top:10px;border-bottom:1px solid #EDE7DA;min-height:26px}
+.tdh.now{color:#424106}
+.trow.ghost{background:transparent;border:1px dashed #C9C1AE;color:#7A7462}
+.tgh{flex:none;width:22px;text-align:center}
+.tmv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:12.5px}
+.tmv button{font:inherit;color:#2E2A1F;background:#FBF9F4;border:1px solid #D6CFBF;border-radius:999px;padding:5px 11px;cursor:pointer}
+.tmv input{font:inherit;color:#2E2A1F;border:1px solid #D6CFBF;border-radius:8px;padding:3px 6px;background:#fff}
+.tform .atd{display:block;grid-column:1/-1;font-size:13px}
 .tadd{display:flex;gap:8px;margin-top:12px}
 .tadd input{flex:1 1 auto;min-width:0;font:inherit;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid #D6CFBF;background:#fff}
 .tmore{display:block;margin-top:6px;font-size:12.5px}
@@ -1747,6 +1757,8 @@ var A_ICONS = { // small line icons for the sidebar
 function greetText(h){ return (h >= 5 && h < 12 ? "Доброе утро" : h >= 12 && h < 17 ? "Добрый день" : h >= 17 && h < 23 ? "Добрый вечер" : "Доброй ночи") + (ME.name ? ", " + ME.name : ""); }
 var A_SECS = [{k:"main", name:"Основное", icon:"🗺️"}, {k:"igtt", name:"Instagram + TikTok", icon:"📸"}, {k:"threads", name:"Threads", icon:"🧵"}];
 var A_TASKS = {tab:"Alisa tasks", gid:5104, section:"Дела"};
+/* A weekly task keeps its weekday in "Section" ("Каждую неделю: Пн"). Ticking it adds the task for the next week; no row = no repeat. */
+var A_WEEKLY = "Каждую неделю";
 var STUDIO = {posts:"Studio posts", postsGid:5105, hooks:"Studio hooks", hooksGid:5106, dump:"Studio dump", dumpGid:5107, results:"Studio results", resultsGid:5108, feed:"Studio feed", feedGid:5109, rules:"Studio rules"};
 var S_PLAT_NAME = {IG:"Instagram", TT:"TikTok", Threads:"Threads"};
 var S_SEC_PLATS = {igtt:["IG","TT"], threads:["Threads"]};
@@ -1782,17 +1794,38 @@ function parseATasks(tab, today){
  rows.forEach(function(r, i){
   if (!r.task || !r.id || r.deleted) return;
   out.push({id:r.id, row:i+2, task:r.task, outcome:r.outcome, result:r.result, deadline:parseDay(r.deadline, today), deadlineRaw:r.deadline,
-   done:isTicked(r.done), doneOn:parseDay(r.doneOn, today), by:r.by, added:parseDay(r.on, today), today:isTicked(r.today)});
+   done:isTicked(r.done), doneOn:parseDay(r.doneOn, today), by:r.by, added:parseDay(r.on, today), today:isTicked(r.today), section:r.section});
+  var it = out[out.length-1]; it.weekly = aWeekday(r.section, it.deadline);
  });
  return out;
 }
+function aWeekday(sec, due){ // null = does not repeat, 0..6 = Mon..Sun
+ if (norm(sec).indexOf(norm(A_WEEKLY)) !== 0) return null;
+ var m = String(sec).match(/:\s*(\S+)/), i = m ? RU_DOW.indexOf(m[1]) : -1;
+ return i >= 0 ? i : due != null ? dayParts(due).w : null;
+}
+function aWeeklySec(day){ return A_WEEKLY+": "+RU_DOW[dayParts(day).w]; }
+function aNextDay(it, today){ var n = mondayOf(it.deadline) + 7 + it.weekly; while (n < today) n += 7; return n; }
+function aCopies(it, items){ return items.filter(function(x){ return x !== it && !x.done && x.weekly != null && x.weekly === it.weekly && norm(x.task) === norm(it.task); }); }
+function aByDue(a, b){ var x = a.deadline == null ? 1e9 : a.deadline, y = b.deadline == null ? 1e9 : b.deadline; return x - y || a.row - b.row; }
 function aTasksView(items, today){
- var byDue = function(a, b){ var x = a.deadline == null ? 1e9 : a.deadline, y = b.deadline == null ? 1e9 : b.deadline; return x - y || a.row - b.row; };
- var open = items.filter(function(it){ return !it.done; }).sort(byDue);
- var topAll = open.filter(function(it){ return it.today; });
+ var open = items.filter(function(it){ return !it.done; }).sort(aByDue);
+ var isNow = function(it){ return it.today || it.deadline === today; };
  var done = items.filter(function(it){ return it.done; }).sort(function(a, b){ return (b.doneOn == null ? -1 : b.doneOn) - (a.doneOn == null ? -1 : a.doneOn) || b.row - a.row; });
- return {top:topAll.slice(0, 3), topMore:Math.max(0, topAll.length-3), topDone:done.filter(function(it){ return it.today && it.doneOn === today; }),
-  open:open, done:done, late:open.filter(function(it){ return it.deadline != null && it.deadline < today; }).length};
+ return {top:open.filter(isNow), late:open.filter(function(it){ return !isNow(it) && it.deadline != null && it.deadline < today; }),
+  free:open.filter(function(it){ return !isNow(it) && it.deadline == null; }), open:open, done:done};
+}
+/* one week (Mon W .. Sun W+6): 7 lists of {it, ghost}; ghost = a weekly task that will come back that day */
+function aWeek(items, W, today){
+ var V = aTasksView(items, today), up = V.top.concat(V.late), days = [], cur = mondayOf(today);
+ for (var i=0;i<7;i++) days.push({day:W+i, rows:[]});
+ items.slice().sort(aByDue).forEach(function(it){
+  var d = it.deadline != null ? it.deadline : it.done ? it.doneOn : null;
+  if (d != null && d >= W && d < W+7 && !(W === cur && up.indexOf(it) >= 0)) days[d-W].rows.push({it:it});
+  if (it.weekly == null || it.done || it.deadline == null || aCopies(it, items).some(function(x){ return x.deadline > it.deadline; })) return;
+  if (W+it.weekly >= aNextDay(it, today)) days[it.weekly].rows.push({it:it, ghost:true});
+ });
+ return days;
 }
 var RU_DOW_FULL = ["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"];
 function ruDayLong(n){ var p = dayParts(n); return RU_DOW_FULL[p.w]+", "+p.d+" "+RU_MON_G[p.m-1]; }
@@ -1805,27 +1838,35 @@ function aDueHTML(it, today){ return it.deadline == null ? '<span class="sw">б�
 function aTools(it, o, kind){ // kind: "top" (priorities) | "list" | "done"
  if (!o.canWrite) return '';
  var id = esc(it.id), h = '<span class="ttools">';
- if (kind !== "done") h += '<button type="button" class="tib" data-aedit="'+id+'" title="Изменить" aria-label="Изменить">✎</button>';
- if (kind === "list") h += '<button type="button" class="tib" data-atoday="'+id+'" title="В приоритеты (3 главных дела на сегодня)" aria-label="В приоритеты">↑</button>';
- if (kind === "top") h += '<button type="button" class="tib" data-atoday="'+id+'" title="Из приоритетов обратно в список" aria-label="Из приоритетов">↓</button>';
- h += o.delAsk === it.id ? '<span class="dq">Удалить? <button type="button" class="lnk" data-adelyes="'+id+'">Да</button> <button type="button" class="lnk" data-adelno="1">Нет</button></span>' :
+ if (kind !== "done") h += '<button type="button" class="tib" data-amv="'+id+'" title="Перенести на другой день" aria-label="Перенести">⇢</button><button type="button" class="tib" data-aedit="'+id+'" title="Изменить" aria-label="Изменить">✎</button>';
+ if (kind === "list") h += '<button type="button" class="tib" data-atoday="'+id+'" title="Сделать сегодня" aria-label="Сделать сегодня">↑</button>';
+ if (kind === "top" && it.today) h += '<button type="button" class="tib" data-atoday="'+id+'" title="Убрать из «Сделать сегодня»" aria-label="Убрать из «Сделать сегодня»">↓</button>';
+ h += o.delAsk === it.id ? '<span class="dq">'+(it.weekly != null && !it.done ? 'Удалить вместе с повтором? ' : 'Удалить? ')+'<button type="button" class="lnk" data-adelyes="'+id+'">Да</button> <button type="button" class="lnk" data-adelno="1">Нет</button></span>' :
   '<button type="button" class="tib" data-adel="'+id+'" title="Удалить" aria-label="Удалить">×</button>';
  return h + '</span>';
 }
 function aItemHTML(it, o, today, kind){
  var late = !it.done && it.deadline != null && it.deadline < today;
  var sub = kind === "done" ? (it.doneOn != null ? ['сделано '+dm(it.doneOn)] : []) : [it.outcome ? esc(it.outcome) : '', it.result ? 'результат: '+esc(it.result) : '', aDueTxt(it, today)].filter(Boolean);
+ if (it.weekly != null) sub.push('↻ каждую неделю, '+RU_DOW[it.weekly].toLowerCase());
  return '<div class="trow '+kind+(late ? ' late' : '')+'">'+
   '<button type="button" class="tcb'+(it.done ? ' on' : '')+'" data-atick="'+esc(it.id)+'" aria-pressed="'+(it.done ? 'true' : 'false')+'" aria-label="'+(it.done ? 'Вернуть в работу' : 'Сделано')+'"'+(o.canWrite ? '' : ' disabled')+'>'+(it.done ? '✓' : '')+'</button>'+
-  '<div class="ttx"><span class="tt1">'+esc(it.task)+'</span>'+(sub.length ? '<div class="tsub">'+sub.join(' · ')+'</div>' : '')+'</div>'+aTools(it, o, kind)+'</div>';
+  '<div class="ttx"><span class="tt1">'+esc(it.task)+'</span>'+(sub.length ? '<div class="tsub">'+sub.join(' · ')+'</div>' : '')+(o.moving === it.id && o.canWrite && !it.done ? aMoveHTML(it, today) : '')+'</div>'+aTools(it, o, kind)+'</div>';
 }
-function aFormHTML(it, today, top){
+function aNextWeek(it, today){ return it.deadline == null ? mondayOf(today)+7 : it.weekly != null ? Math.max(mondayOf(it.deadline), mondayOf(today)) + 7 + it.weekly : nextWeekDay(it.deadline, today); }
+function aMoveHTML(it, today){
+ var b = function(d, t){ return it.deadline === d ? '' : '<button type="button" data-amvto="'+d+'" data-id="'+esc(it.id)+'">'+t+'</button>'; }, nw = aNextWeek(it, today);
+ return '<div class="tmv">'+b(today, 'сегодня')+b(today+1, 'завтра')+b(nw, 'след. неделя, '+ruShort(nw))+
+  '<label>другой день <input type="date" data-amvd="'+esc(it.id)+'" value="'+(it.deadline != null ? isoDay(it.deadline) : '')+'"></label><button type="button" data-amvno="1">отмена</button></div>';
+}
+function aGhostHTML(it){ return '<div class="trow ghost"><span class="tgh">↻</span><div class="ttx"><span class="tt1">'+esc(it.task)+'</span><div class="tsub">появится, когда отметите прошлое</div></div></div>'; }
+function aFormHTML(it, today, top, day){
  var key = it ? 'data-aeditsave="'+esc(it.id)+'"' : 'data-aaddsave="1"';
  return '<div class="addf tform">'+
   '<input id="at_t" placeholder="Дело" value="'+esc(it ? it.task : "")+'">'+
   '<input id="at_o" placeholder="Что должно получиться" value="'+esc(it ? it.outcome : "")+'">'+
   '<input id="at_r" placeholder="Результат" value="'+esc(it ? it.result : "")+'">'+
-  '<label class="afd">Срок <input id="at_d" type="date" value="'+(it ? (it.deadline != null ? isoDay(it.deadline) : '') : '')+'"> <label class="atd"><input type="checkbox" id="at_td"'+((it ? it.today : top) ? ' checked' : '')+'> в приоритеты</label></label>'+
+  '<label class="afd">Срок <input id="at_d" type="date" value="'+(it ? (it.deadline != null ? isoDay(it.deadline) : '') : day != null ? isoDay(day) : '')+'"></label><label class="atd"><input type="checkbox" id="at_w"'+(it && it.weekly != null ? ' checked' : '')+'> повторять каждую неделю</label><label class="atd"><input type="checkbox" id="at_td"'+((it ? it.today : top) ? ' checked' : '')+'> сделать сегодня</label>'+
   '<div class="afb"><button type="button" class="psave" '+key+'>Сохранить</button> <button type="button" class="lnk" data-acancel="1">Отмена</button></div></div>';
 }
 function aOwnerHTML(){ return ''; // the owner is known from the sign-in, no PIN
@@ -1839,17 +1880,28 @@ function aTasksHTML(items, ui, today, o){
  var sheet = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+A_TASKS.gid;
  if (items === undefined) return '<div class="todo"><div class="empty">Загружаем дела…</div></div>';
  if (!items) return '<div class="todo"><div class="empty">Не удалось прочитать вкладку «'+esc(A_TASKS.tab)+'». Попробуем снова через минуту.</div></div>';
- var V = aTasksView(items, today), inTop = {}; V.top.forEach(function(x){ inTop[x.id] = 1; });
- var rest = V.open.filter(function(it){ return !inTop[it.id]; });
- var h = '<div class="todo">' + aMsgHTML(ui) + '<div class="tday">'+esc(ruDayLong(today))+'</div><h2 class="th">Твои приоритеты <span class="sw">· 3 главных дела на сегодня</span></h2>';
- if (!V.top.length) h += '<div class="empty tempty">Пока ничего не выбрано. Нажмите ↑ у дела в списке — оно станет приоритетом.</div>';
- V.top.forEach(function(it){ h += ui.editing === it.id ? aFormHTML(it, today) : aItemHTML(it, o, today, "top"); });
- if (V.topMore) h += '<div class="sw">И ещё '+V.topMore+' '+ruPlural(V.topMore,'дело отмечено','дела отмечены','дел отмечено')+' на сегодня — они в списке ниже.</div>';
- h += '<div class="tl">Список дел <span class="sw">'+(V.open.length ? 'открыто '+V.open.length+(V.late ? ' · просрочено '+V.late : '') : '')+'</span></div>';
- rest.forEach(function(it){ h += ui.editing === it.id ? aFormHTML(it, today) : aItemHTML(it, o, today, "list"); });
- if (!V.open.length) h += '<div class="empty">Открытых дел нет. 🎉</div>';
+ var V = aTasksView(items, today), cur = mondayOf(today), W = cur + 7*(ui.wk || 0), days = aWeek(items, W, today);
+ o.moving = ui.moving;
+ var row = function(it, kind){ return ui.editing === it.id ? aFormHTML(it, today) : aItemHTML(it, o, today, kind); };
+ var h = '<div class="todo">' + aMsgHTML(ui) + '<div class="tday">'+esc(ruDayLong(today))+'</div><h2 class="th">Сделать сегодня'+(V.top.length ? ' <span class="sw">· '+V.top.length+'</span>' : '')+'</h2>';
+ if (!V.top.length) h += '<div class="empty tempty">На сегодня дел нет. Нажмите ↑ у любого дела, и оно встанет сюда.</div>';
+ V.top.forEach(function(it){ h += row(it, "top"); });
+ if (V.late.length){ h += '<div class="tl"><span>Просрочено</span><span class="sw">'+V.late.length+'</span></div>'; V.late.forEach(function(it){ h += row(it, "list"); }); }
+ h += '<div class="tl twk"><span>Неделя</span></div><div class="wsw"><button type="button" data-awk="-1" aria-label="Прошлая неделя">◀</button><span class="wl">'+dm(W)+' – '+dm(W+6)+'</span><button type="button" data-awk="1" aria-label="Следующая неделя">▶</button>'+
+  (W === cur ? '<span class="sw">эта неделя</span>' : '<button type="button" class="lnk" data-awk="0">к этой неделе</button>')+'</div>';
+ days.forEach(function(d){
+  h += '<div class="tdh'+(d.day === today ? ' now' : '')+'"><span>'+esc(ruDay(d.day))+(d.day === today ? ' · сегодня' : '')+'</span>'+(o.canWrite && d.day >= today ? '<button type="button" class="tib" data-aaddday="'+d.day+'" title="Добавить дело на этот день" aria-label="Добавить дело: '+esc(ruDay(d.day))+'">+</button>' : '')+'</div>';
+  d.rows.forEach(function(x){ h += x.ghost ? aGhostHTML(x.it) : row(x.it, x.it.done ? "done" : "list"); });
+  if (o.canWrite && ui.addDay === d.day) h += aFormHTML(null, today, false, d.day);
+ });
+ var later = V.open.filter(function(it){ return it.deadline != null && it.deadline > W+6 && V.top.indexOf(it) < 0; });
+ if (later.length){
+  h += '<button type="button" class="tdone" data-alater="1" aria-expanded="'+(ui.showLater ? 'true' : 'false')+'">'+(ui.showLater ? '▾' : '▸')+' Позже · '+later.length+'</button>';
+  if (ui.showLater) later.forEach(function(it){ h += row(it, "list"); });
+ }
+ if (V.free.length){ h += '<div class="tl"><span>Без срока</span><span class="sw">'+V.free.length+'</span></div>'; V.free.forEach(function(it){ h += row(it, "list"); }); }
  if (o.canWrite) h += ui.adding ? aFormHTML(null, today, false) :
-  '<div class="tadd"><input id="at_q" placeholder="Добавить дело в список" autocomplete="off" aria-label="Новое дело"><button type="button" class="pbtn" data-aquick="1">Добавить</button></div><button type="button" class="lnk tmore" data-aadd="1">+ со сроком и подробностями</button>';
+  '<div class="tadd"><input id="at_q" placeholder="Добавить дело без срока" autocomplete="off" aria-label="Новое дело"><button type="button" class="pbtn" data-aquick="1">Добавить</button></div><button type="button" class="lnk tmore" data-aadd="1">+ со сроком или с повтором</button>';
  else h += '<div class="ro">Добавлять дела можно в <a href="'+sheet+'" target="_blank" rel="noopener">таблице ↗</a></div>';
  if (V.done.length){
   h += '<button type="button" class="tdone" data-adone="1" aria-expanded="'+(ui.showDone ? 'true' : 'false')+'">'+(ui.showDone ? '▾' : '▸')+' Готово · '+V.done.length+'</button>';
@@ -2541,7 +2593,7 @@ if (typeof document !== "undefined") (function(){
  var amenuEl = document.getElementById("amenu"), atEl = document.getElementById("atasks"), stEl = document.getElementById("studio"), sPopEl = document.getElementById("sPop");
  var aSec = "main"; try { aSec = aSecOf(localStorage.getItem("bubaASec")); } catch(e){}
  var A_PEEK = 58; // px of the to-do sheet that peeks over the bottom of the map
- var aState = {raw:null, items:undefined, today:null, loading:false, typing:false, ui:{adding:false, editing:null, delAsk:null, showDone:false, note:"", err:"", old:false, pinAsk:false, ownErr:""}};
+ var aState = {raw:null, items:undefined, today:null, loading:false, typing:false, ui:{wk:0, moving:null, addDay:null, showLater:false, adding:false, editing:null, delAsk:null, showDone:false, note:"", err:"", old:false, pinAsk:false, ownErr:""}};
  var sState = {raw:null, D:null, today:null, loading:false, typing:false, ui:{view:"2w", anchor:null, hookPillar:"", ideaPillar:"", hookAdd:false, resAdd:false, delAsk:null, note:"", err:"", old:false, pinAsk:false, ownErr:""}, pop:null};
  try { var sv = localStorage.getItem("bubaSView"); if (/^(week|2w|month)$/.test(sv)) sState.ui.view = sv; } catch(e){}
  function aIsDesk(){ return (window.innerWidth || 0) >= 900; }
@@ -2630,8 +2682,8 @@ if (typeof document !== "undefined") (function(){
   if (!atEl || !isMap() || aSec !== "main") return;
   if (aState.typing && !force) return;
   var V = aState.items ? aTasksView(aState.items, aState.today) : null;
-  var sc = atEl.scrollTop, peek = V ? (V.top.length ? V.top.length+' на сегодня' : 'на сегодня не выбрано')+' · открыто '+V.open.length : '';
-  atEl.innerHTML = '<div class="asp"></div><div class="asheet"><button type="button" class="ahd" data-aopen="1"><span class="ahg"></span><b>⭐ 3 главных дела на сегодня · 📋 Список дел</b><span class="sw">'+esc(peek)+'</span></button>'+
+  var sc = atEl.scrollTop, peek = V ? 'сегодня '+V.top.length+(V.late.length ? ' · просрочено '+V.late.length : '')+' · открыто '+V.open.length : '';
+  atEl.innerHTML = '<div class="asp"></div><div class="asheet"><button type="button" class="ahd" data-aopen="1"><span class="ahg"></span><b>⭐ Сделать сегодня · 📅 Неделя</b><span class="sw">'+esc(peek)+'</span></button>'+
    '<div class="hp ap">'+aTasksHTML(aState.items, aState.ui, aState.today != null ? aState.today : todayBali(), aOpts(aState.ui))+
    '<div class="foot"><button type="button" class="lnk" data-aclose="1">↑ Наверх, к схеме</button> · <a href="https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+A_TASKS.gid+'" target="_blank" rel="noopener">Дела в таблице ↗</a></div></div></div>';
   aPlace(); atEl.scrollTop = sc;
@@ -2659,7 +2711,16 @@ if (typeof document !== "undefined") (function(){
  function sFail(e){ sFailMsg(sState.ui, e); if (sState.pop) sState.pop.msg = e && e.old ? S_OLD_NOTE : sState.ui.err; sState.typing = false; sState.raw = null; sDraw(true); return aLoad(); }
  function sDone(note){ var u = sState.ui; u.err = ""; u.old = false; u.note = note || ""; sState.typing = false; sState.raw = null; sDraw(true); return aLoad(); }
  function aFind(id){ return (aState.items||[]).filter(function(x){ return x.id === id; })[0]; }
- function aForm(){ var d = parseDay(val("at_d"), aState.today); var td = document.getElementById("at_td"); return {task:val("at_t"), outcome:val("at_o"), result:val("at_r"), deadline: d == null ? "" : dmy(d), today: td && td.checked ? "1" : ""}; }
+ function aForm(){ var d = parseDay(val("at_d"), aState.today); var td = document.getElementById("at_td"), wk = document.getElementById("at_w"); return {task:val("at_t"), day:d, weekly:!!(wk && wk.checked), outcome:val("at_o"), result:val("at_r"), deadline: d == null ? "" : dmy(d), today: td && td.checked ? "1" : ""}; }
+ function aRepeat(f){ // the weekly mark lives in "Section"; false = a message is shown instead of saving
+  if (f.weekly && f.day == null){ aState.ui.err = "Для повтора выберите день: с него и начнём."; aState.typing = false; aDraw(true); return false; }
+  f.section = f.weekly ? aWeeklySec(f.day) : A_TASKS.section; delete f.weekly; delete f.day; return true;
+ }
+ function aMove(id, day){
+  var it = aFind(id), u = aState.ui; if (!it || day == null) return;
+  u.moving = null; u.err = u.note = ""; aState.typing = false; it.deadline = day; if (day !== aState.today) it.today = false; aDraw(true);
+  return sPost({action:"edit", tab:A_TASKS.tab, id:id, deadline:dmy(day), today: it.today ? "1" : ""}).then(function(){ return aDone("Перенесено на "+ruDay(day)+"."); }, aFail);
+ }
  function aQuick(){
   var u = aState.ui, tx = val("at_q"); if (!tx){ u.err = "Напишите, что нужно сделать."; aState.typing = false; aDraw(true); return; }
   return sPost({action:"add", tab:A_TASKS.tab, section:A_TASKS.section, task:tx, outcome:"", result:"", deadline:"", today:""}).then(function(){ return aDone("Добавлено."); }, aFail);
@@ -2669,27 +2730,41 @@ if (typeof document !== "undefined") (function(){
   if ((el = cl("[data-aopen]"))){ var sp = atEl.querySelector(".asp"), y = sp ? sp.offsetHeight : 0; if (atEl.scrollTop < y - 4){ try { atEl.scrollTo({top:y, behavior:"smooth"}); } catch(er){ atEl.scrollTop = y; } } else { try { atEl.scrollTo({top:0, behavior:"smooth"}); } catch(er){ atEl.scrollTop = 0; } } return; }
   if ((el = cl("[data-aclose]"))){ try { atEl.scrollTo({top:0, behavior:"smooth"}); } catch(er){ atEl.scrollTop = 0; } return; }
   if ((el = cl("[data-adone]"))){ u.showDone = !u.showDone; aDraw(true); return; }
+  if ((el = cl("[data-awk]"))){ var aw = +el.getAttribute("data-awk"); u.wk = aw ? (u.wk || 0) + aw : 0; u.addDay = null; u.err = u.note = ""; aState.typing = false; aDraw(true); return; }
+  if ((el = cl("[data-alater]"))){ u.showLater = !u.showLater; aDraw(true); return; }
   if (!canWrite()) return;
   if ((el = cl("[data-atick]"))){
    var it = aFind(el.getAttribute("data-atick")); if (!it) return;
-   var on = !it.done; it.done = on; it.doneOn = on ? aState.today : null; aDraw(true);
-   return sPost({action: on ? "tick" : "untick", tab:A_TASKS.tab, id:it.id}).then(function(){ return aDone(); }, aFail);
+   var on = !it.done; var rep = it.weekly != null && it.deadline != null, copies = rep ? aCopies(it, aState.items).filter(function(x){ return x.deadline > it.deadline; }) : [], next = rep ? aNextDay(it, aState.today) : null;
+   it.done = on; it.doneOn = on ? aState.today : null; aDraw(true);
+   var tick = function(){ return sPost({action: on ? "tick" : "untick", tab:A_TASKS.tab, id:it.id}); }, job;
+   if (rep && on && !copies.length) job = sPost({action:"add", tab:A_TASKS.tab, section:it.section, task:it.task, outcome:it.outcome, result:"", deadline:dmy(next), today:""}).then(tick); // next week first: a lost tick can be repeated, a lost repeat cannot
+   else if (rep && !on && copies.length) job = tick().then(function(){ return Promise.all(copies.map(function(x){ return sPost({action:"delete", tab:A_TASKS.tab, id:x.id}, true); })); });
+   else job = tick();
+   return job.then(function(){ return aDone(rep && on && !copies.length ? "Готово. Снова появится "+ruDay(next)+"." : ""); }, aFail);
   }
+  if ((el = cl("[data-amvto]"))) return aMove(el.getAttribute("data-id"), +el.getAttribute("data-amvto"));
+  if ((el = cl("[data-amvno]"))){ u.moving = null; aState.typing = false; aDraw(true); return; }
+  if ((el = cl("[data-amv]"))){ var mi = el.getAttribute("data-amv"); u.moving = u.moving === mi ? null : mi; u.err = u.note = ""; aDraw(true); return; }
+  if ((el = cl("[data-aaddday]"))){ u.addDay = +el.getAttribute("data-aaddday"); u.adding = false; u.editing = null; u.err = u.note = ""; aState.typing = false; aDraw(true); var ti = document.getElementById("at_t"); if (ti && ti.focus) ti.focus(); return; }
   if ((el = cl("[data-atoday]"))){
    var tt = aFind(el.getAttribute("data-atoday")); if (!tt) return;
    tt.today = !tt.today; aDraw(true);
    return sPost({action:"edit", tab:A_TASKS.tab, id:tt.id, today: tt.today ? "1" : ""}).then(function(){ return aDone(); }, aFail);
   }
-  if ((el = cl("[data-aadd]"))){ u.adding = true; u.editing = null; u.err = u.note = ""; aState.typing = false; aDraw(true); return; }
-  if ((el = cl("[data-aedit]"))){ u.editing = el.getAttribute("data-aedit"); u.adding = false; u.err = u.note = ""; aState.typing = false; aDraw(true); return; }
-  if ((el = cl("[data-acancel]"))){ u.adding = false; u.editing = null; u.err = ""; aState.typing = false; aDraw(true); return; }
+  if ((el = cl("[data-aadd]"))){ u.adding = true; u.addDay = null; u.editing = null; u.err = u.note = ""; aState.typing = false; aDraw(true); return; }
+  if ((el = cl("[data-aedit]"))){ u.editing = el.getAttribute("data-aedit"); u.adding = false; u.addDay = u.moving = null; u.err = u.note = ""; aState.typing = false; aDraw(true); return; }
+  if ((el = cl("[data-acancel]"))){ u.adding = false; u.addDay = null; u.editing = null; u.err = ""; aState.typing = false; aDraw(true); return; }
   if ((el = cl("[data-aaddsave]"))){
    var f = aForm(); if (!f.task){ u.err = "Напишите, что нужно сделать."; aState.typing = false; aDraw(true); return; }
-   f.action = "add"; f.tab = A_TASKS.tab; f.section = A_TASKS.section;
-   return sPost(f).then(function(){ u.adding = false; return aDone("Сохранено."); }, aFail);
+   if (!aRepeat(f)) return;
+   f.action = "add"; f.tab = A_TASKS.tab;
+   return sPost(f).then(function(){ u.adding = false; u.addDay = null; return aDone("Сохранено."); }, aFail);
   }
   if ((el = cl("[data-aeditsave]"))){
    var g = aForm(); if (!g.task){ u.err = "Напишите, что нужно сделать."; aState.typing = false; aDraw(true); return; }
+   var was = aFind(el.getAttribute("data-aeditsave")), same = was && was.weekly != null && g.weekly && was.deadline === g.day; if (!aRepeat(g)) return;
+   if (same) delete g.section; // same date: a moved task keeps its own weekday
    g.action = "edit"; g.tab = A_TASKS.tab; g.id = el.getAttribute("data-aeditsave");
    return sPost(g).then(function(){ u.editing = null; return aDone("Сохранено."); }, aFail);
   }
@@ -2909,8 +2984,9 @@ if (typeof document !== "undefined") (function(){
  if (sPopEl){ sPopEl.addEventListener("click", function(e){ return sAct(e.target); }); sPopEl.addEventListener("input", function(){ sState.typing = true; }); }
  if (atEl){
   atEl.addEventListener("click", function(e){ return aAct(e.target); });
-  atEl.addEventListener("input", function(){ if (aState.ui.adding || aState.ui.editing || aState.ui.pinAsk) aState.typing = true; });
+  atEl.addEventListener("input", function(){ if (aState.ui.adding || aState.ui.addDay != null || aState.ui.editing || aState.ui.pinAsk) aState.typing = true; });
  }
+ [atEl, stEl].forEach(function(root){ if (root) root.addEventListener("change", function(e){ var id = e.target && e.target.getAttribute && e.target.getAttribute("data-amvd"); if (id && canWrite()) return aMove(id, parseDay(e.target.value, aState.today)); }); });
  document.addEventListener("keydown", function(e){
   if (e.key === "Escape") sideOpen(false);
   if (!isMap()) return;
