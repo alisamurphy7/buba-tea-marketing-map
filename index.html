@@ -1438,6 +1438,7 @@ function weekPlan(items, W, today, noSide){
  var curW = mondayOf(today), secs = {}, order = [], overdue = [];
  function sec(name){ var k = norm(name); if (!secs[k]){ secs[k] = {name:name, routine:isRoutine(name), side:isSide(name), rows:[], done:0}; order.push(secs[k]); } return secs[k]; }
  SECTIONS.forEach(sec); if (!noSide) sec(SIDE_SECTION);
+ items.forEach(function(it){ if (it.deleted == null && /^menu$/i.test(it.section)) sec(it.section); }); // a "Menu" block stays every week, also when it is empty
  items.forEach(function(it){
   if (it.routine){
    if (it.deleted != null && (it.deleted < 0 || mondayOf(it.deleted) <= W)) return; // gone from the week it was deleted in
